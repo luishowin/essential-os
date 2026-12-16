@@ -29,10 +29,10 @@ Omarchy.
 | Label | What it means here |
 | --- | --- |
 | Implemented | Ida Core, a Rust launcher at v0.0.1 to v0.0.3. |
-| Prototype | The Essential Desktop assembly; Sam, a local search prototype; 26 interface studies. |
+| Prototype | The bootable preview; the Essential Desktop assembly; Sam, a local search prototype; 26 interface studies. |
 | Planned | Ida Pro and Ida Max tiers; app APIs; model router; the full application suite. |
 | Research | Small action models, embeddings, retrieval, quantisation, local versus external inference. |
-| Open question | GNOME versus KDE Plasma; diagnostic commands as capabilities; partial-input actualisation. |
+| Open question | GNOME, KDE Plasma or an independent shell; diagnostic commands as capabilities; partial-input actualisation. |
 | Direction | SLATE hardware. |
 
 ## Implemented
@@ -50,6 +50,24 @@ bounded planner and verification. It is early and changing.
 
 ## Prototypes
 
+**The bootable preview** is the newest work, from December 2026. Essential OS
+now starts up as an operating system in a virtual machine: it installs from an
+ISO, asks you to log in, and runs a desktop and 23 apps in real windows. It is
+an experiment, not a release.
+
+- It is built from Fedora 45, the Wayfire window manager and an Essential
+  desktop written in Quickshell. This is separate from the KDE Plasma assembly.
+- Files, Settings, Task Manager, Software, Notes and Calculator work on real
+  data. Terminal, Firefox and Flathub apps are existing programs. The other 17
+  apps run on sample data and are labelled Preview.
+- Measured in a virtual machine on one laptop: about 8 seconds to
+  install, about 7 seconds from power-on to login, 1.3 seconds from password to desktop.
+  Apps take about 0.3 seconds to open fully, which misses the 0.2 second target.
+- Missing: disk encryption, updates and rollback, dual boot, and Ida. It has
+  never been tested on a real computer or with accessibility tools.
+- The code and the ISO are not published yet. There is nothing to download.
+- Screenshots: [the preview](#preview). Details: [Built so far](#010-built).
+
 **Essential Desktop** is a Fedora desktop assembly in progress on one machine.
 KDE Plasma is the current direction; GNOME remains an open question. It is not a
 finished desktop and there is nothing to download.
@@ -58,8 +76,9 @@ finished desktop and there is nothing to download.
 GTK4 panel, quick actions and local speech input, running on one workstation. It
 answers questions about the computer itself, such as files, apps, settings,
 memory use or Wi-Fi state. It does not use a generative model, names the source
-of each result and hands off anything outside the computer's domain. It is not
-integrated into Essential OS yet. https://github.com/luishowin/sam
+of each result and hands off anything outside the computer's domain. The
+bootable preview uses its core to search apps and files; full integration into
+Essential OS does not exist yet. https://github.com/luishowin/sam
 
 **Interface studies**: 26 working single-file HTML mockups exist: 23
 applications, a desktop shell, a SLATE keyboard layout study and a battery glyph
@@ -69,7 +88,8 @@ integration are mocked. They are not shipped software. The full list is in the
 
 ## Not built
 
-- There is no Essential OS installer, ISO or downloadable operating system.
+- There is no Essential OS release and nothing to download. The bootable preview
+  has an installer and an ISO, but they are not published.
 - The Essential application suite is a direction, not shipped software.
 - The documented machine interfaces and permissioned app APIs are planned.
 - Ida Pro and Ida Max, memory and multi-step planning, the semantic index and
@@ -83,6 +103,7 @@ integration are mocked. They are not shipped software. The full list is in the
 
 The site is one page with chapters:
 
+- [#preview](#preview): the first screenshots of the system running
 - [#001-what-is](#001-what-is): what Essential OS is
 - [#002-why](#002-why): why it exists
 - [#003-architecture](#003-architecture): the layered architecture
@@ -92,7 +113,7 @@ The site is one page with chapters:
 - [#007-ownership](#007-ownership): recovery and reproducible installs
 - [#008-machine](#008-machine): SLATE
 - [#009-roadmap](#009-roadmap): what is real, plus the intended trajectory
-- [#010-built](#010-built): all 26 interface studies
+- [#010-built](#010-built): the bootable preview and all 26 interface studies
 - [#011-support](#011-support): money, compute and other help
 
 Target release languages, with more to follow: English, Mandarin Chinese,

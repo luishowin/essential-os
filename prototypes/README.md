@@ -1,6 +1,6 @@
 # Prototypes
 
-**Status:** Index and hosted mockups · **Date:** 2026-11-09
+**Status:** Index and hosted mockups · **Date:** 2026-12-16
 
 Where the interface experiments live. The single-file HTML mockups in this
 directory are part of the record: they are the current visual evidence for how
@@ -61,6 +61,7 @@ controls only.
 
 | Prototype | What it is | Where |
 |---|---|---|
+| **Bootable preview** | A spike that installs from an ISO in a virtual machine and runs the studies in this directory as real windows on an independent shell. Asked whether that path is workable and fast. It is, in a virtual machine; see [ADR 0012](../docs/decisions/0012-bootable-preview-spike.md). Alive. | `essential-os-preview` (working tree, not published) |
 | **Ida** | The intelligent system layer. A Rust workspace (`ida-core`, `ida-linux`, `ida`, `ida-voice`). | [`luishowin/ida`](https://github.com/luishowin/ida) |
 | **Essential Desktop** | The Fedora + KDE Plasma assembly: shell, app presentation, visual language, energy policy, interaction model. | `Labs/essential-desktop` (private working tree); the HTML shell study lives in [`desktop/`](desktop/) |
 | **jev-routing-test** | An early TypeScript intent-router experiment. | `Labs/jev-routing-test` |

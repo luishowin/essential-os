@@ -23,6 +23,10 @@ The live site is published from [`site/`](../../site/) at
 - Contact / updates: one sustainable route to follow the project.
 
 ### When a preview exists
+**2026-12-16:** a preview exists but is not published, so the site shows it, its
+measurements and its limits, and says there is nothing to download. The list below
+applies once there is.
+
 Add a Download page with version, date, maturity, checksum, supported hardware,
 VM instructions, installation cautions, known issues and recovery steps. Add
 release notes and a feedback link.
@@ -41,7 +45,8 @@ release notes and a feedback link.
 - [ ] Page is accessible by keyboard and supports readable zoom.
 - [ ] Text is clear about the current maturity (concept, developer preview,
   alpha, beta or stable).
-- [ ] Screenshots match a real build or are clearly marked conceptual.
+- [x] Screenshots match a real build or are clearly marked conceptual. (2026-12-16:
+  all are from the running preview, in `site/preview/`.)
 - [ ] External fonts/assets have redistribution licences; tracking scripts are
   avoided unless necessary and disclosed.
 - [ ] Domain renewal, DNS, HTTPS and account recovery details are recorded

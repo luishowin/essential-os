@@ -1,10 +1,11 @@
 # Build tracker
 
-**Status:** Living record · **Date:** 2026-11-26
+**Status:** Living record · **Date:** 2026-12-16
 
-A visual and tabular record of what has actually been built so far. Every interface study
-listed here is a **single-file HTML mockup**: it runs in a browser, it looks and
-behaves like the intended product, and it is not shipped software.
+A visual and tabular record of what has actually been built so far. Almost
+everything listed here is a **single-file HTML mockup**: it runs in a browser, it
+looks and behaves like the intended product, and it is not shipped software. The
+one exception is the [bootable preview](#bootable-preview), which is a spike.
 
 Published version: <https://luishowin.github.io/essential-os/#010-built>
 
@@ -13,6 +14,7 @@ Published version: <https://luishowin.github.io/essential-os/#010-built>
 | Label | Meaning |
 |---|---|
 | **Prototype** | A working interface study. Interaction is real in the browser; data and system integration are mocked. |
+| **Spike** | Runs for real, built to answer a question. Not released, not supported, not for daily use. |
 | **Iteration** | An earlier direction kept for comparison. Not the current recommendation. |
 | **Tooling** | Supporting material that helps produce or review the work. |
 
@@ -25,6 +27,7 @@ Published version: <https://luishowin.github.io/essential-os/#010-built>
 | Hardware and UI studies | 2 |
 | Kept iterations | 11 |
 | Claude skills | 1 |
+| Bootable previews | 1 spike, not published |
 
 ## Application mockups
 
@@ -62,6 +65,22 @@ Published version: <https://luishowin.github.io/essential-os/#010-built>
 | **Keyboard** | SLATE laptop keyboard layout study | Prototype | 2026-11-02 | [`hardware/keyboard/`](../prototypes/hardware/keyboard/) |
 | **Battery glyphs** | Battery states in context, from empty to charging | Prototype | 2026-11-13 | [`hardware/battery-glyphs/`](../prototypes/hardware/battery-glyphs/) |
 
+## Bootable preview
+
+An ISO that installs in a virtual machine and runs the desktop study and all
+twenty-three app studies as real windows. The code is a separate working tree,
+`essential-os-preview`, and is not published.
+[ADR 0012](decisions/0012-bootable-preview-spike.md) has the reasoning and the
+measurements.
+
+| Part | State |
+|---|---|
+| Installer, login, lock, desktop, dock, launcher, search, notifications | Spike, works in a virtual machine |
+| Files, Settings, Task Manager, Software, Notes, Calculator | Spike, real data |
+| Terminal, Firefox, apps from Flathub | Existing software, integrated |
+| The other seventeen app studies | Prototype, sample data, labelled Preview in the system |
+| Encryption, updates and rollback, dual boot, real hardware, accessibility, Ida | Not attempted |
+
 ## Iteration history
 
 | Prototype | Iterations kept |
@@ -90,8 +109,11 @@ Published version: <https://luishowin.github.io/essential-os/#010-built>
 
 ## What this does not mean
 
-- These are **not** implemented applications. Data, files, media, system
-  integration and persistence beyond local storage are mocked or absent.
+- The mockups are **not** implemented applications. Data, files, media, system
+  integration and persistence beyond local storage are mocked or absent. Five of
+  them have real-data forks in the bootable preview only.
+- The bootable preview is **not** a release. It has run in one virtual machine
+  set-up on one laptop.
 - The desktop shell is an HTML study, not the Fedora/Plasma assembly.
 - A polished mockup does not establish accessibility, performance, security or
   packaging quality.

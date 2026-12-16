@@ -36,8 +36,8 @@ public site. The code lives in dedicated repositories, linked below.
 | Layer | What it is | State |
 |---|---|---|
 | **SLATE** | The eventual hardware: an extremely light, thin, modular ultrabook (999 g, ≤13″, Framework-style modularity). *Simple at rest, powerful on demand.* | **Speculative**, a hardware concept, not a product |
-| **Essential OS** | A Linux-based operating system assembled from excellent existing components (kernel, drivers, desktop, networking, audio, graphics, packaging, security), with our own UX and system services on top. | **Vision + research**, with a real desktop assembly in progress |
-| **Sam** | The native search and retrieval service. A deterministic, non-generative engine over a dense registry of domains, intents, retrieval rules and predefined handlers. It knows the computer and its permitted local information, not the outside world. | **Specified only**, design stage |
+| **Essential OS** | A Linux-based operating system assembled from excellent existing components (kernel, drivers, desktop, networking, audio, graphics, packaging, security), with our own UX and system services on top. | **Prototype**: a preview installs and runs in a virtual machine. Not released |
+| **Sam** | The native search and retrieval service. A deterministic, non-generative engine over a dense registry of domains, intents, retrieval rules and predefined handlers. It knows the computer and its permitted local information, not the outside world. | **Prototype** on one Fedora workstation; its core does the searching in the preview |
 | **Ida** | The personal assistant. Voice-first and local-first: understands intent, resolves context, uses approved tools, executes native actions, converses and escalates complex work to local or cloud models. Uses Sam for local lookup. | **Prototype → early architecture**, Core is real and released |
 
 The relationship should feel like parts of one universe:
@@ -98,6 +98,12 @@ unless it is.
 - A capability registry, an ephemeral context engine, a bounded planner, a
   local action model (Ollama + FunctionGemma), and verification, implemented
   as the `0.0.6` foundation.
+- **A bootable preview**, built as an experiment. It installs from an ISO into a
+  virtual machine, then logs in to an Essential desktop and runs all twenty-three
+  app studies in real windows. Six of them work on real data. It is not a release,
+  it has never run on a real computer, and its code is not published yet.
+  → [ADR 0012](docs/decisions/0012-bootable-preview-spike.md) and
+  [screenshots](https://luishowin.github.io/essential-os/#preview)
 - **Essential Desktop**, a real Fedora + KDE Plasma assembly: shell, app
   presentation, visual language, energy policy and interaction model.
   → `Labs/essential-desktop` (private working tree)
@@ -113,13 +119,13 @@ unless it is.
 ### Being explored
 
 - **Sam**, the native search and retrieval engine: specified in
-  `Essential_OS_Sam_and_Ida_Specification_v1.1` and established as an
-  independent project, with no implementation yet. → [`luishowin/sam`](https://github.com/luishowin/sam)
+  `Essential_OS_Sam_and_Ida_Specification_v1.1` and now a Fedora prototype in its
+  own repository. → [`luishowin/sam`](https://github.com/luishowin/sam)
 - Local AI infrastructure: small action models, embeddings and semantic
   retrieval, model quantisation, and the split between local and external
   inference.
-- The desktop base for Essential OS (GNOME vs KDE Plasma), currently an open
-  question, recorded as an ADR.
+- The desktop base for Essential OS (GNOME, KDE Plasma or an independent shell),
+  currently an open question, recorded as an ADR.
 - How a launcher becomes an interaction runtime, and how partial input can be
   actualised safely as it is typed.
 
@@ -197,7 +203,8 @@ src/           why there is no implementation here
 
 - Ida: <https://github.com/luishowin/ida> (Rust: `ida-core`, `ida-linux`,
   `ida`, `ida-voice`)
-- Sam: <https://github.com/luishowin/sam> (documentation-led; no implementation yet)
+- Sam: <https://github.com/luishowin/sam> (Rust, Fedora prototype)
+- Bootable preview: `essential-os-preview` (working tree, not published yet)
 - Essential Desktop: the Fedora/Plasma assembly (working tree, private)
 - Early intent-router experiments: `Labs/jev-routing-test` (TypeScript)
 

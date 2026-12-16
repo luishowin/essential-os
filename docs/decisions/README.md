@@ -55,6 +55,7 @@ Consequences
 | [0009](0009-desktop-base-open.md) | The desktop base is an open question | Open |
 | [0010](0010-sam-separate-os-search-service.md) | Sam is a separate OS search service, not an Ida tier | Accepted |
 | [0011](0011-sprite-as-site-guide.md) | Sprite is the site guide, with a Worker-held brain | Accepted |
+| [0012](0012-bootable-preview-spike.md) | A bootable preview, built as a spike | Proposed |
 
 ## Decision template
 
@@ -90,7 +91,7 @@ evidence. Several map onto existing ADRs; the rest are still open.
 | Topic | Status |
 |---|---|
 | Fedora image / update model: conventional package image vs image-based atomic | Open |
-| Desktop session architecture: shell on existing foundation vs separate session vs custom compositor | Partly covered by [0009](0009-desktop-base-open.md) |
+| Desktop session architecture: shell on existing foundation vs separate session vs custom compositor | Partly covered by [0009](0009-desktop-base-open.md), with evidence for one path in [0012](0012-bootable-preview-spike.md) |
 | First-party toolkit and component library | Open |
 | Application delivery and theme distribution (RPM, Flatpak, host themes) | Open |
 | User data, logs and privacy | Open |

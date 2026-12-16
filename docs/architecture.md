@@ -87,8 +87,9 @@ A coherent operating system **assembled from excellent existing components**
 rather than written from scratch. Kernel, drivers, utilities, desktop
 infrastructure, networking, audio, graphics, package management and security
 come from the open-source ecosystem. Differentiation lives in the UX,
-orchestration and system services layered on top. **Status: vision + research,
-with a real desktop assembly in progress.**
+orchestration and system services layered on top. **Status: prototype.** A desktop
+assembly is in progress, and a [preview](decisions/0012-bootable-preview-spike.md)
+installs and runs in a virtual machine. Nothing is released.
 
 ### Sam: the OS search and retrieval service
 
@@ -97,8 +98,8 @@ on — files, applications, settings, hardware, devices, networking, processes a
 local documentation — through a versioned registry of domains, intents,
 retrieval rules and predefined handlers. It is deterministic and
 non-generative: no language model, no reasoning, no conversational memory. It
-returns structured results or a typed handoff. **Status: specified only,
-design stage**; no implementation exists.
+returns structured results or a typed handoff. **Status: Fedora prototype** on one
+workstation, in [its own repository](https://github.com/luishowin/sam).
 
 ### Ida: the personal assistant
 
