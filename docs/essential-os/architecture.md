@@ -86,7 +86,7 @@ a typed handoff and the calling layer decides. Sam must work without Ida; Ida
 must work without Sam. They may share read-only OS data services, but their
 registries and responsibilities stay separate.
 
-**Status:** Sam is specified only and has no implementation. Ida Core is
+**Status:** Sam is a Fedora prototype on one workstation. Ida Core is
 implemented and released.
 
 ## The desktop-base question
@@ -122,10 +122,11 @@ holds an execution path.
 |---|---|
 | Foundation | Chosen implicitly (Fedora base) · **Prototype** |
 | System services | Configured · **Prototype** |
-| Desktop infrastructure | Assembled on Plasma · **Prototype** |
+| Desktop infrastructure | Assembled on Plasma, and separately as an independent shell in the [bootable preview](../decisions/0012-bootable-preview-spike.md) · **Prototype** |
 | Experience | Designed and applied · **Prototype** |
 | Intelligence — Ida | Ida Core · **Implemented** (see [`../ida/`](../ida/README.md)) |
-| Intelligence — Sam | Architecture specified · **Design stage**, no implementation (see [`luishowin/sam`](https://github.com/luishowin/sam)) |
+| Intelligence — Sam | Fedora prototype; its core does the searching in the bootable preview · **Prototype** (see [`luishowin/sam`](https://github.com/luishowin/sam)) |
 
-There is no installer, no image and no distribution. **Essential OS is a vision
-and a research project with a real desktop assembly, not a shipping OS.**
+The bootable preview has an installer and an image, for a virtual machine only.
+There is no release and no distribution. **Essential OS is a research project with
+working prototypes, not a shipping OS.**

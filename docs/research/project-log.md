@@ -320,3 +320,50 @@ Cloudflare before the live guide can answer. Fireworks spend and Worker abuse
 need a budget alert and, if traffic warrants it, a per-IP limiter or a custom
 domain with WAF rate limiting. `site/sprite.md` now has to be kept in step with
 the site, and the vendored Sprite copy follows commits until upstream has tags.
+
+## 2026-12-16 · A preview that boots
+
+**What.** Essential OS ran as an operating system for the first time. An ISO
+boots into a setup screen, erases a virtual disk, copies a finished image to it
+and restarts into a login screen, a desktop and all twenty-three app studies in
+real windows. Files, Settings, Task Manager, Software, Notes and Calculator work
+on real data; Terminal, Firefox and Flathub apps are the real things. The other
+seventeen apps run as they do in the browser and are labelled Preview.
+
+**Why.** Mockups cannot show how long setup takes, how an app feels when it
+opens, or what breaks when the design meets a real disk. The independent-shell
+path in ADR 0009's question also had no evidence behind it.
+
+**How.** Fedora 45 packages, the Wayfire compositor, a shell in Quickshell, and
+an app host in Rust with WebKitGTK that gives each app a short list of allowed
+system methods. The image is built in rootless containers and tested by driving
+the virtual machine with real key presses and reading its screen. The code is in
+a separate working tree, so this repository stays the design record.
+
+**What was learned.** The measurements are in
+[ADR 0012](../decisions/0012-bootable-preview-spike.md). Testing as a person
+would found what unit tests did not. The boot picture had never loaded. Setup
+opened in a window too small for it. Apps flashed white in dark mode. Closing the
+virtual machine lost whatever was saved in the last half minute, and could leave
+every app a fifth of a second slower from then on. All five are fixed.
+
+The first person to use it found what the tests could not. The tests sent mouse
+events straight into the virtual machine, so nobody had looked at the pointer in
+the window. It was upside down, and every click landed 61 pixels above the arrow.
+Chasing that also turned up a login that could wait for ever on a busy computer,
+and a first app that took a second and a half on a new system. All are fixed, and
+the install test now checks the pointer.
+
+**What changed in the record.** ADR 0012, the decisions index, the build tracker,
+the prototype index and the roadmap. The README and architecture pages said that
+Sam had no code and Essential OS no image; both are corrected. The site shows its
+first real screenshots, all taken in the running preview, and the guide's facts
+match.
+
+**What did not change.** The preview's code and disc are not published. ADR 0009
+stays open.
+The studies in this repository were not edited.
+
+**Open.** Whether the independent shell is worth its upkeep compared with Plasma
+or GNOME, whether the app forks or the studies lead from here, how it behaves on
+a real computer, and whether the preview should be published.

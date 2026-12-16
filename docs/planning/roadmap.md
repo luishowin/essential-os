@@ -94,6 +94,11 @@ The image can be built from documented steps, booted from a clean VM, logged
 into, used for a short session, shut down and rebuilt after changes. A broken
 build does not corrupt the host or require undocumented manual repair.
 
+### Progress, 2026-12-16
+An early experiment, [ADR 0012](../decisions/0012-bootable-preview-spike.md),
+meets this exit gate on one laptop. It does not finish the phase: the Phase 2
+architecture choice is still open, and accessibility has not been tested.
+
 ## Phase 4 — Alpha vertical slice
 
 **Indicative effort:** 2–4 months.

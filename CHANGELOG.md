@@ -62,9 +62,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
   contact links, and a `hardware` label.
 - `SECURITY.md` and `.github/FUNDING.yml`.
 - ADR 0011: Sprite is the site guide, with a Worker-held brain.
+- ADR 0012: a bootable preview, built as an experiment. Essential OS installs and
+  runs in a virtual machine for the first time.
+- `site/preview/` and a preview section on the site: the first real screenshots,
+  with what was measured and what does not work.
 
 ### Changed
 
+- 2026-12-16: the README, architecture pages, build tracker, roadmap, site and
+  guide say that a preview exists, and that Sam is a prototype rather than only
+  specified.
 - Notes is replaced by a new writing-surface direction; the earlier Quiet
   Editor study is kept as `prototypes/apps/notes/iterations/notes-2nd.html`.
   Maps keeps its first direction as `iterations/maps-1st.html`.
