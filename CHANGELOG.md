@@ -69,6 +69,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ### Changed
 
+- 2026-12-16: ADR 0012, the bootable preview, is accepted. ADR 0009, the desktop
+  base, stays open.
 - 2026-12-16: the README, architecture pages, build tracker, roadmap, site and
   guide say that a preview exists, and that Sam is a prototype rather than only
   specified. The v0.3 specification and documentation guide say the same.

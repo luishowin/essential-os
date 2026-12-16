@@ -1,6 +1,6 @@
 # 0012. A bootable preview, built as a spike
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-16
 
 ## Context
