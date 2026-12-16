@@ -67,10 +67,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 - `site/preview/` and a preview section on the site: the first real screenshots,
   with what was measured and what does not work.
 
+- ADR 0013: Essential OS has its own shell. It supersedes ADR 0009 and says that
+  Plasma and GNOME were not given the same test.
+- `docs/planning/road-to-0.1.md`: targets, stages and the app list for the first
+  Stable release.
+
 ### Changed
 
-- 2026-12-16: ADR 0012, the bootable preview, is accepted. ADR 0009, the desktop
-  base, stays open.
+- 2026-12-16: the release policy gives 0.1 to the first Stable release and 1.0 to
+  the first LTS, with 24 months promised and ten years as the goal. The
+  specification's install time target is 90 seconds, down from 5 minutes.
+- 2026-12-16: ADR 0012, the bootable preview, is accepted.
 - 2026-12-16: the README, architecture pages, build tracker, roadmap, site and
   guide say that a preview exists, and that Sam is a prototype rather than only
   specified. The v0.3 specification and documentation guide say the same.

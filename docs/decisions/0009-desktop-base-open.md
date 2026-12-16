@@ -1,6 +1,6 @@
 # 0009. The desktop base is an open question
 
-- **Status:** Open
+- **Status:** Superseded by [0013](0013-independent-shell.md)
 - **Date:** 2026-10-07
 
 ## Context

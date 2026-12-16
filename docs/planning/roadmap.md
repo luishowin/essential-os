@@ -107,8 +107,10 @@ build does not corrupt the host or require undocumented manual repair.
 
 ### Progress, 2026-12-16
 An early experiment, [ADR 0012](../decisions/0012-bootable-preview-spike.md),
-meets this exit gate on one laptop. It does not finish the phase: the Phase 2
-architecture choice is still open, and accessibility has not been tested.
+meets this exit gate on one laptop. It does not finish the phase, because
+accessibility has not been tested. The Phase 2 architecture choice is made in
+[ADR 0013](../decisions/0013-independent-shell.md). The order of work from here is
+in [the road to 0.1](road-to-0.1.md).
 
 ## Phase 4 — Alpha vertical slice
 

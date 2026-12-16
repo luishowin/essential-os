@@ -32,7 +32,7 @@ Omarchy.
 | Prototype | The bootable preview; the Essential Desktop assembly; Sam, a local search prototype; 26 interface studies. |
 | Planned | Ida Pro and Ida Max tiers; app APIs; model router; the full application suite. |
 | Research | Small action models, embeddings, retrieval, quantisation, local versus external inference. |
-| Open question | GNOME, KDE Plasma or an independent shell; diagnostic commands as capabilities; partial-input actualisation. |
+| Open question | Diagnostic commands as capabilities; partial-input actualisation. |
 | Direction | SLATE hardware. |
 
 ## Implemented
@@ -63,14 +63,21 @@ an experiment, not a release.
 - Measured in a virtual machine on one laptop: about 8 seconds to
   install, about 7 seconds from power-on to login, 1.3 seconds from password to desktop.
   Apps take about 0.3 seconds to open fully, which misses the 0.2 second target.
+- Targets for version 0.1, on real computers: install in 90 seconds, 10 seconds from
+  start-up to login not counting the computer's own firmware, 1 second from password to
+  desktop, at most 4 GB of memory in everyday use, and at most 5 GB for the system. None
+  of these has been measured on a real computer yet.
+- Version 0.1 will be the first stable release. It has no date. It needs ten real
+  computers that pass one checklist. The stages are in
+  https://github.com/luishowin/essential-os/blob/main/docs/planning/road-to-0.1.md
 - Missing: disk encryption, updates and rollback, dual boot, and Ida. It has
   never been tested on a real computer or with accessibility tools.
 - The code and the ISO are not published yet. There is nothing to download.
 - Screenshots: [the preview](#preview). Details: [Built so far](#010-built).
 
 **Essential Desktop** is a Fedora desktop assembly in progress on one machine.
-KDE Plasma is the current direction; GNOME remains an open question. It is not a
-finished desktop and there is nothing to download.
+It is an earlier KDE Plasma experiment, not a finished desktop, and there is nothing
+to download. Essential OS now has its own desktop, the one in the bootable preview.
 
 **Sam** is a deterministic local search service prototype: a Fedora build with a
 GTK4 panel, quick actions and local speech input, running on one workstation. It

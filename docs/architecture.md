@@ -147,7 +147,7 @@ These hold across all layers and are recorded as ADRs:
 | Local-first, not local-only | [0003](decisions/0003-local-first-model-routing.md) |
 | Ephemeral context before persistent memory | [0007](decisions/0007-ephemeral-context-before-persistent-memory.md) |
 | Ida is a runtime, not merely a router | [0002](decisions/0002-ida-runtime-vs-router.md) |
-| The desktop base is an open question | [0009](decisions/0009-desktop-base-open.md) |
+| Essential OS has its own shell | [0013](decisions/0013-independent-shell.md) |
 
 ## Technical architecture plan
 

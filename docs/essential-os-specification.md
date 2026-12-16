@@ -203,7 +203,7 @@ Proposed package groups:
 
 The exact package boundaries remain subject to implementation and dependency testing.
 
-The canonical desktop base and window-management implementation remain subject to a formal architecture decision.
+The desktop is an independent shell on the Wayfire compositor, as decided in [ADR 0013](decisions/0013-independent-shell.md).
 
 ## 6. Desktop experience
 
@@ -528,7 +528,7 @@ The initial image should provide an offline installation experience.
 |---|---:|
 | Preferred ISO size | Approximately 3.0 GB |
 | Maximum ISO size | 5.00 GB |
-| Installation time | Under 5 minutes |
+| Installation time | 90 seconds |
 | Internet required during installation | No |
 | Architecture | x86-64 initially |
 
@@ -693,7 +693,7 @@ The eventual SLATE ultrabook remains a separate, speculative hardware project.
 
 The following require formal decisions and supporting prototypes:
 
-1. Canonical desktop foundation: KDE Plasma, GNOME or a more independent shell built on selected existing infrastructure.
+1. Canonical desktop foundation: settled by [ADR 0013](decisions/0013-independent-shell.md), an independent shell built on selected existing infrastructure.
 2. Compositor and window-management strategy.
 3. First-party application toolkit and shared UI library.
 4. Exact RPM packaging and repository structure.
@@ -714,7 +714,7 @@ Decisions should be documented in the architecture decision record system and sh
 | Project architecture | Documented |
 | Linux/Fedora direction | Chosen as current foundation |
 | Fedora + KDE desktop assembly | Prototype |
-| Canonical desktop base | Open question |
+| Canonical desktop base | Independent shell on Wayfire, [ADR 0013](decisions/0013-independent-shell.md) |
 | Ida Core | Implemented / released |
 | Ida capability and trust architecture | Implemented foundation |
 | Sam architecture and boundary | Specified |

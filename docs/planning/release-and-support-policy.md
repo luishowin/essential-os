@@ -1,8 +1,8 @@
 # Essential OS Release and Support Policy
 
 **Document status:** Draft for project adoption  
-**Version:** 0.1  
-**Last updated:** 31 October 2026  
+**Version:** 0.2  
+**Last updated:** 16 December 2026  
 **Applies to:** Essential OS distributions, desktop components, first-party applications, package repositories, installers and supported release branches
 
 > A stable release should be dependable without becoming technologically frozen.
@@ -30,7 +30,9 @@ A user may remain on a supported LTS release and decline a newer major release. 
 
 ## 3. Versioning
 
-Before the first LTS, use a simple sequential development series: `0.0.NNN`, where `NNN` is an incrementing release number (for example, `0.0.001`, `0.0.014`, `0.0.125`). This allows the project to ship frequent improvements, fixes and feature requests without implying that a long-term support contract already exists. A channel or pre-release suffix may be added where useful, such as `0.0.014-canary`, `0.0.014-beta` or `0.0.014-rc.1`.
+Before the first LTS, test builds use a simple sequential series: `0.0.N`, where `N` is an incrementing number without leading zeros (for example, `0.0.1`, `0.0.14`, `0.0.125`), because package tools do not accept them. This allows the project to ship frequent improvements, fixes and feature requests without implying that a long-term support contract already exists. A channel or pre-release suffix may be added where useful, such as `0.0.14-canary`, `0.0.14-beta` or `0.0.14-rc.1`.
+
+`0.1.0` is the first Stable release. It is for daily use on its published list of computers, and it carries **no LTS promise**. Fixes to it are `0.1.1` and so on, and later Stable releases before the first LTS are `0.2.0`, `0.3.0` and so on. `1.0.0` is the first LTS. The stages that lead to `0.1.0` are in [the road to 0.1](road-to-0.1.md).
 
 Once the first LTS is declared, use a SemVer-inspired product version for supported major release lines. Examples:
 
@@ -43,7 +45,8 @@ Once the first LTS is declared, use a SemVer-inspired product version for suppor
 
 ### 3.1 Version meanings
 
-- **Pre-LTS `0.0.NNN`:** Sequential development and preview releases. They may move through Canary, Beta and Stable channels, but they do not carry an LTS support commitment.
+- **Test builds `0.0.N`:** Sequential development and preview releases in the Canary and Beta channels.
+- **Pre-LTS Stable `0.N.x`:** Stable releases before the first LTS, starting with `0.1.0`. They do not carry an LTS support commitment.
 - **Major:** A new product generation and a new LTS line. May include substantial changes, but must include a migration path for supported users where practical. Every major Stable release is intended to qualify as an LTS.
 - **Minor:** Backward-compatible product features, improvements and integrations within the major release's compatibility commitments.
 - **Patch:** Bug fixes, security fixes and low-risk maintenance changes.
@@ -172,7 +175,9 @@ A zero-bug target is not realistic. The release decision must be based on known 
 
 ### 7.1 Initial policy proposal
 
-**Recommended initial LTS duration: 24 months from the Stable release date.**
+**Initial LTS duration: 24 months from the Stable release date, with ten years as the goal for version 1.**
+
+Only the 24 months are promised. Each year the project owner decides whether the end date can move further out, under the same capacity check. Ten years would mean moving version 1 to a newer Fedora about ten times, because each Fedora release is maintained for about 13 months. The goal may be stated publicly only together with the date that is actually promised.
 
 This is a proposed commitment, not an automatic promise. Before the first LTS release, the project owner must confirm that the package, security and platform maintenance workload can be sustained for the full period.
 
@@ -398,10 +403,10 @@ The following defaults are recommended for planning. They are not binding commit
 |---|---|---|
 | Release channels | Canary, Beta, Stable | Proposed |
 | LTS designation | Every major Stable release may qualify as LTS | Proposed |
-| Pre-LTS release numbering | Sequential `0.0.NNN` releases | Proposed |
+| Pre-LTS release numbering | `0.0.N` test builds, then Stable from `0.1.0` | Accepted 2026-12-16 |
 | LTS qualification observation | Minimum 120 consecutive days without a newly confirmed valid bug report against the candidate | Proposed |
 | Bug-free criterion | A confirmed valid bug report resets the observation clock; no unresolved S0/S1 defects at declaration | Proposed |
-| Initial LTS duration | 24 months | Requires capacity confirmation |
+| Initial LTS duration | 24 months promised, ten years as the goal | Direction accepted 2026-12-16; requires capacity confirmation |
 | Underlying platform | Fedora-based initially; product and platform versions separated | Current development direction; long-term policy open |
 | Platform refreshes | Allowed within LTS when compatibility is preserved and tests pass | Proposed |
 | Kernel maintenance | Supported kernel track or tested platform migration | Requires implementation decision |

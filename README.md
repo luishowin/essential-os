@@ -124,8 +124,9 @@ unless it is.
 - Local AI infrastructure: small action models, embeddings and semantic
   retrieval, model quantisation, and the split between local and external
   inference.
-- The desktop base for Essential OS (GNOME, KDE Plasma or an independent shell),
-  currently an open question, recorded as an ADR.
+- What the independent shell needs before daily use, above all accessibility. The
+  choice of shell is [ADR 0013](docs/decisions/0013-independent-shell.md), and the
+  stages are in [the road to 0.1](docs/planning/road-to-0.1.md).
 - How a launcher becomes an interaction runtime, and how partial input can be
   actualised safely as it is typed.
 

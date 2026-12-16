@@ -52,10 +52,11 @@ Consequences
 | [0006](0006-intent-plan-action-separation.md) | Intent, Plan and Action are separate concepts | Accepted |
 | [0007](0007-ephemeral-context-before-persistent-memory.md) | Ephemeral context before persistent memory | Accepted |
 | [0008](0008-llm-is-translator-not-executor.md) | The LLM is a translator and planner, not the executor | Accepted |
-| [0009](0009-desktop-base-open.md) | The desktop base is an open question | Open |
+| [0009](0009-desktop-base-open.md) | The desktop base is an open question | Superseded by [0013](0013-independent-shell.md) |
 | [0010](0010-sam-separate-os-search-service.md) | Sam is a separate OS search service, not an Ida tier | Accepted |
 | [0011](0011-sprite-as-site-guide.md) | Sprite is the site guide, with a Worker-held brain | Accepted |
 | [0012](0012-bootable-preview-spike.md) | A bootable preview, built as a spike | Accepted |
+| [0013](0013-independent-shell.md) | Essential OS has its own shell | Accepted |
 
 ## Decision template
 
@@ -91,7 +92,7 @@ evidence. Several map onto existing ADRs; the rest are still open.
 | Topic | Status |
 |---|---|
 | Fedora image / update model: conventional package image vs image-based atomic | Open |
-| Desktop session architecture: shell on existing foundation vs separate session vs custom compositor | Partly covered by [0009](0009-desktop-base-open.md), with evidence for one path in [0012](0012-bootable-preview-spike.md) |
+| Desktop session architecture: shell on existing foundation vs separate session vs custom compositor | Settled by [0013](0013-independent-shell.md), with evidence for that path in [0012](0012-bootable-preview-spike.md) |
 | First-party toolkit and component library | Open |
 | Application delivery and theme distribution (RPM, Flatpak, host themes) | Open |
 | User data, logs and privacy | Open |

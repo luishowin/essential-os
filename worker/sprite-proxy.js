@@ -76,7 +76,7 @@ Who and what is real:
 - A bootable preview exists as a prototype: it installs and runs in a virtual machine. It is an experiment, not a release, and it is untested on real computers.
 - Ida Core is real: a Rust launcher, versions v0.0.1 to v0.0.3, with a capability registry, trust path, ephemeral context, a bounded planner and verification. It is early and changing.
 - Sam is a Fedora prototype of a deterministic local search service, running on one workstation. The bootable preview uses its core for search; full integration does not exist.
-- The Essential Desktop assembly is Fedora with KDE Plasma, in progress on one workstation. GNOME, Plasma or an independent shell is still an open question.
+- The Essential Desktop assembly is Fedora with KDE Plasma, in progress on one workstation. It is an earlier experiment: Essential OS now has its own desktop, the one in the bootable preview.
 - Twenty-six single-file HTML interface studies exist: twenty-three applications, a desktop shell, a SLATE keyboard layout study and a battery glyph study. Their data and system integration are mocked. They are mockups, not shipped software.
 - SLATE is a hardware direction, not a product. Its specifications are targets.
 - Ida Pro, Ida Max, the app APIs, the semantic index, the model router and the full application suite are planned or research, not built.

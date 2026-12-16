@@ -84,20 +84,16 @@ registries and responsibilities stay separate.
 **Status:** Sam is a Fedora prototype on one workstation. Ida Core is
 implemented and released.
 
-## The desktop-base question
+## The desktop base
 
-Two viable paths exist, and the choice is not yet made:
+Essential OS has its own shell, written in Quickshell on the Wayfire compositor,
+as decided in ADR [0013](../decisions/0013-independent-shell.md). Two earlier
+paths stay documented as experiments:
 
-- **KDE Plasma**: the documented Essential Desktop
-  prototype assembly. Rich, configurable, strong Wayland story, mature shell.
-- **GNOME**: Ida's original target (Fedora 44 / GNOME 50), with Ida's existing
-  GNOME integration work already done.
+- **KDE Plasma**: the Essential Desktop prototype assembly, and Ida's port.
+- **GNOME**: Ida's original target (Fedora 44 / GNOME 50).
 
-The criteria that will settle it include: Ida's integration cost on each base;
-how much of the desired shell behaviour is configurable versus code; the
-energy/power story; the app-presentation model; and long-term maintainability
-for one person. Until then, **both are documented**, and ADR
-[0009](../decisions/0009-desktop-base-open.md) holds the decision open.
+They were not given the same test as the independent shell, and the ADR says so.
 
 ## Relationship to Ida and Sam
 

@@ -14,6 +14,7 @@ criteria, not by calendar pressure.
 
 | Document | What it covers |
 |---|---|
+| [road-to-0.1.md](road-to-0.1.md) | **Current work:** targets, stages and app list for the first Stable release |
 | [roadmap.md](roadmap.md) | Phased roadmap and exit gates |
 | [mvp-scope.md](mvp-scope.md) | First-release scope, non-goals and cut-line rule |
 | [success-metrics.md](success-metrics.md) | Product, quality and sustainability measures |

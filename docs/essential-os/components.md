@@ -29,7 +29,7 @@ See [ADR 0010](../decisions/0010-sam-separate-os-search-service.md).
 | Foundation | Init / service manager | choose | systemd | Prototype |
 | Foundation | Filesystem | choose | btrfs (snapshots/rollback) | Prototype |
 | Foundation | Power / thermals | configure | `tuned` / `power-profiles-daemon` / amd-pstate | Prototype |
-| Services | Display server | choose | Wayland compositor (base-dependent) | Prototype |
+| Services | Display server | choose | Wayfire, a Wayland compositor | Prototype |
 | Services | Graphics | choose | Mesa + VA-API | Prototype |
 | Services | Audio | choose | PipeWire + WirePlumber | Prototype |
 | Services | Networking | choose | NetworkManager | Prototype |
@@ -37,8 +37,8 @@ See [ADR 0010](../decisions/0010-sam-separate-os-search-service.md).
 | Services | Secrets | choose | platform keyring / `ksecretd` | Prototype |
 | Services | Packaging | choose | RPM / distribution tooling | Prototype |
 | Services | Updates | configure | Manual, nothing locked | Prototype |
-| Desktop | Shell / WM | choose + configure | Plasma (current) or GNOME | Prototype |
-| Desktop | Session | choose | base-dependent | Prototype |
+| Desktop | Shell / WM | **build** | Essential shell in Quickshell, on Wayfire ([ADR 0013](../decisions/0013-independent-shell.md)) | Prototype |
+| Desktop | Session | **build (config)** | greetd and systemd user services | Prototype |
 | Desktop | App presentation | **build (config)** | human app naming, theming, app family | Prototype |
 | Desktop | Visual language | **build** | colour, type, motion, icons | Prototype |
 | Desktop | Keyboard model | **build (config)** | global shortcuts, interaction model | Prototype |

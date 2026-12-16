@@ -161,10 +161,9 @@ user's current setup.
 - What "local-first" means for the first release and what data, if any, leaves
   the device.
 
-## The open question
+## The desktop base
 
-Ida was built for Fedora / GNOME and is now being ported to KDE Plasma. The
-desktop assembly is Plasma-based. Which desktop base is *canonical* for
-Essential OS is genuinely undecided, and is recorded as ADR
-[0009](../decisions/0009-desktop-base-open.md). Both are documented rather than
-one being quietly assumed.
+Essential OS has its own shell, on the Wayfire compositor. ADR
+[0013](../decisions/0013-independent-shell.md) records the choice and what was not
+compared. The Plasma assembly, and Ida's port from GNOME to Plasma, remain
+experiments.

@@ -40,8 +40,8 @@ These are the questions the project is deliberately holding open. They are
 revisited rather than quietly forgotten. Each should eventually become an ADR
 with a decision, or a documented reason to stay open.
 
-1. **Desktop base**: KDE Plasma or GNOME for Essential OS? Ida is being ported
-   from GNOME to Plasma. See ADR [0009](../decisions/0009-desktop-base-open.md).
+1. **Desktop base**: settled on 2026-12-16 by ADR
+   [0013](../decisions/0013-independent-shell.md): an independent shell.
 2. **`system.disk_usage` vs `shell.run`**: should common diagnostic commands
    become structured capabilities, or stay behind the controlled terminal
    capability? The design brief assumed a `system.disk_usage` capability; the
