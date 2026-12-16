@@ -400,3 +400,29 @@ the drawn pictures.
 
 **Open.** Password to desktop takes 1.2 seconds against a target of 1. Seven more
 apps for 0.1 still show sample data.
+
+## 2026-12-16 · Photos after its first real use
+
+**What.** The maker installed the packages on their own Fedora, used Photos and
+reported five faults the same evening. All five are fixed in the preview: the
+picture jumped while zooming, nothing answered a double or a right click, there were
+no previous and next buttons, full screen could not be left from the top bar, and
+the controls stayed on top of the picture.
+
+**How.** One click now picks a photo and two open it, as in Files. An open photo
+zooms around the pointer and cannot leave the window. In full screen only the
+picture is shown, and the controls return when the pointer moves. Leaving full screen
+by a double click on the bar or the middle window button is fixed in the shared
+host, so it holds for every app.
+
+**What was learned.** The zoom jumped because the distance a photo had been dragged
+was kept until the last step and then dropped. The earlier tests could not see it,
+because they looked at single pictures and not at the movement between them. They
+also called the app's functions directly, which passes even when a real click does
+not arrive. The preview now has a test mouse that sends its clicks and scrolling
+through the compositor. It found no new faults, and 31 checks pass.
+
+**What did not change.** The Photos study in this repository still behaves as drawn.
+
+**Open.** Pinching and two-finger movement on a touchpad have not been tried: the
+test mouse cannot make them.
