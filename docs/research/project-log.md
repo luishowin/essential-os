@@ -367,3 +367,36 @@ The studies in this repository were not edited.
 **Open.** Whether the independent shell is worth its upkeep compared with Plasma
 or GNOME, whether the app forks or the studies lead from here, how it behaves on
 a real computer, and whether the preview should be published.
+
+## 2026-12-16 · The road to 0.1, real photos and the apps on Fedora
+
+**What.** The route from the preview to a Stable 0.1 is written down, with a
+target and an exit test for each stage. The preview's drawn wallpapers are gone
+and real photographs took their place. The finished apps, now including Photos,
+also install as packages on an ordinary Fedora desktop.
+
+**Why.** Apps that can be used every day on the maker's own computer get tested
+every day. A virtual machine that has to be opened does not.
+
+**How.** Photos set the pattern for the apps that follow. The study is converted by
+checked replacements, the invented people and places are removed, and the host
+gives the page a short list of methods. It can read only real picture files inside
+the Pictures folder, and an edit is saved as a new file. The packages are tried on
+a clean Fedora with GNOME in a container.
+
+**What was learned.** A bright photo made the password box on the login screen hard
+to read, which no drawn wallpaper had shown. An app written for our own desktop is
+not automatically a good guest on another: ours would have changed GNOME's light
+or dark setting and kept a helper running for ever. Both are fixed and tested.
+
+**What changed in the record.** [The road to 0.1](../planning/road-to-0.1.md) and
+[ADR 0013](../decisions/0013-independent-shell.md), which settles our own shell and
+supersedes ADR 0009. Support for 1.0 is promised for 24 months, with ten years as
+the goal.
+
+**What did not change.** Nothing has run on a real computer as an operating system.
+The preview's code and disc are not published. The studies and the site still show
+the drawn pictures.
+
+**Open.** Password to desktop takes 1.2 seconds against a target of 1. Seven more
+apps for 0.1 still show sample data.
