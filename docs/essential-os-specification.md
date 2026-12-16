@@ -2,7 +2,7 @@
 ## Product & Technical Specification
 
 **Version:** 0.3  
-**Last updated:** 26 November 2026  
+**Last updated:** 16 December 2026  
 **Status:** Working specification  
 **Project horizon:** 2030  
 **Repository:** github.com/luishowin/essential-os
@@ -26,7 +26,8 @@ given. The five milestones in §13 describe product maturity, while the
 [delivery roadmap](planning/roadmap.md) describes engineering and validation
 gates. The [first-preview scope](planning/mvp-scope.md) is the initial release
 cut line; the full ecosystem is not a prerequisite for that preview.
-[Build tracker](status.md) entries are interface prototypes, not shipped apps.
+[Build tracker](status.md) entries are interface prototypes and one bootable
+preview, an experiment; none of them is shipped software.
 Detailed implementation status belongs to the Ida and Sam repositories.
 
 ## 1. Product definition
@@ -435,7 +436,7 @@ Sam is not a language model, chatbot, agent or general-purpose assistant. It rec
 - structured results with provenance, freshness and constrained result actions;
 - low resource cost, with 4 GB systems as the compatibility target.
 
-**Status:** specified only; design stage, no implementation. See <https://github.com/luishowin/sam>.
+**Status:** Fedora prototype on one workstation. Its core does the searching in the [bootable preview](decisions/0012-bootable-preview-spike.md). See <https://github.com/luishowin/sam>.
 
 ### Ida: personal assistant
 
@@ -717,16 +718,16 @@ Decisions should be documented in the architecture decision record system and sh
 | Ida Core | Implemented / released |
 | Ida capability and trust architecture | Implemented foundation |
 | Sam architecture and boundary | Specified |
-| Sam implementation | Not started |
+| Sam implementation | Prototype on one Fedora workstation |
 | Desktop UI discovery | In progress, approximately 20% by current owner estimate |
 | Design system | In progress |
-| First-party application ecosystem | Planned; 23 application UI mockups, not native implementations |
+| First-party application ecosystem | Planned; 23 application UI mockups, not native implementations. Six work on real data, in the bootable preview only |
 | UI prototype collection | 26 current studies: 23 apps, desktop shell and 2 hardware/UI studies; see [tracker](status.md) |
 | Essential Store, sample media and expanded toolkit | Planned |
 | Public site and Sprite guide | Published; guide is separate from Sam and Ida |
 | RPM packaging and DNF installation | Planned |
 | Configuration restoration pipeline | Planned |
-| Bootable ISO | Planned |
+| Bootable ISO | Planned. An experimental preview installs and runs in a virtual machine; not published, see [ADR 0012](decisions/0012-bootable-preview-spike.md) |
 | SLATE hardware | Speculative |
 
 ---

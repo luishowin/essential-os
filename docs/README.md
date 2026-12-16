@@ -1,6 +1,6 @@
 # Documentation guide
 
-**Status:** Living record · **Updated:** 2026-11-26
+**Status:** Living record · **Updated:** 2026-12-16
 
 ## Which source governs what?
 
@@ -12,7 +12,7 @@
 | [Accepted ADRs](decisions/README.md) | Decisions and rationale; supersede through a new ADR rather than rewriting history |
 | [First-preview scope](planning/mvp-scope.md) | Initial release cut line, not the full ecosystem |
 | [Delivery roadmap](planning/roadmap.md) | Engineering and validation gates; its phase numbers differ from product milestones |
-| [Build tracker](status.md) | Browser interface studies and their limitations |
+| [Build tracker](status.md) | Interface studies, the bootable preview and their limitations |
 | [Ida](https://github.com/luishowin/ida) and [Sam](https://github.com/luishowin/sam) repositories | Detailed implementation, releases, tests and current component status |
 | Research, migration records and older proposals | Dated evidence and history; not competing current requirements |
 

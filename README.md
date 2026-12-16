@@ -190,7 +190,7 @@ docs/          the record: vision, architecture, decisions, research
   research/      the project log, history, prior art and source library
   planning/      roadmap, first-release scope, quality gates and working process
   brand/         the visual language and wordmark
-  status.md    interface prototype inventory, with status and links
+  status.md    what has been built, with status and links
 prototypes/    hosted single-file application, desktop, hardware and UI studies
 skills/        the Essential OS app skill for Claude
 contract/      language-neutral interface schemas and conformance fixtures
