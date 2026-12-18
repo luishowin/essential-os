@@ -57,6 +57,7 @@ Consequences
 | [0011](0011-sprite-as-site-guide.md) | Sprite is the site guide, with a Worker-held brain | Accepted |
 | [0012](0012-bootable-preview-spike.md) | A bootable preview, built as a spike | Accepted |
 | [0013](0013-independent-shell.md) | Essential OS has its own shell | Accepted |
+| [0014](0014-photos-searches-pictures.md) | Photos finds pictures by what they show | Accepted |
 
 ## Decision template
 

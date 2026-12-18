@@ -69,6 +69,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 - ADR 0013: Essential OS has its own shell. It supersedes ADR 0009 and says that
   Plasma and GNOME were not given the same test.
+- ADR 0014: Photos finds pictures by what they show, with an optional model that
+  runs on the computer. Sam stays free of models.
 - `docs/planning/road-to-0.1.md`: targets, stages and the app list for the first
   Stable release.
 
