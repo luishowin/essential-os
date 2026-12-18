@@ -21,6 +21,7 @@ The status of every prototype is tracked in
 | Prototype | What it explores | Where |
 |---|---|---|
 | **Beam** | File transfer between nearby devices, with a send and receive queue. | [`apps/beam/`](apps/beam/) |
+| **Bible** | Reading, search, highlights, and a daily verse with streaks. The study carries eight sample chapters. | [`apps/bible/`](apps/bible/) |
 | **Calculator** | A quiet utility with keyboard-first entry and a compact window. | [`apps/calculator/`](apps/calculator/) |
 | **Calendar** | Month and day views, event sheets and a restrained toolbar. | [`apps/calendar/`](apps/calendar/) |
 | **Camera** | Photo and video capture, gallery, ring light and exposure controls. | [`apps/camera/`](apps/camera/) |
