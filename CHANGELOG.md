@@ -71,6 +71,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
   Plasma and GNOME were not given the same test.
 - `docs/planning/road-to-0.1.md`: targets, stages and the app list for the first
   Stable release.
+- `prototypes/apps/bible/`: a Bible study, the twenty-fourth app. It carries eight
+  sample chapters of the World English Bible, which is in the public domain.
 
 ### Changed
 

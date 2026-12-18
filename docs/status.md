@@ -22,7 +22,7 @@ Published version: <https://luishowin.github.io/essential-os/#010-built>
 
 | Area | Count |
 |---|---|
-| Application mockups | 23 |
+| Application mockups | 24 |
 | Desktop shell studies | 1 current, 2 iterations |
 | Hardware and UI studies | 2 |
 | Kept iterations | 11 |
@@ -34,6 +34,7 @@ Published version: <https://luishowin.github.io/essential-os/#010-built>
 | Prototype | What it demonstrates | Status | Date | File |
 |---|---|---|---|---|
 | **Beam** | File transfer between nearby devices, send and receive queue | Prototype | 2026-11-13 | [`apps/beam/`](../prototypes/apps/beam/) |
+| **Bible** | Reading, search, highlights, daily verse and streaks | Prototype | 2026-12-18 | [`apps/bible/`](../prototypes/apps/bible/) |
 | **Calculator** | Quiet utility, keyboard-first entry, compact window | Prototype | 2026-11-08 | [`apps/calculator/`](../prototypes/apps/calculator/) |
 | **Calendar** | Month and day views, event sheets, restrained toolbar | Prototype | 2026-11-07 | [`apps/calendar/`](../prototypes/apps/calendar/) |
 | **Camera** | Photo and video capture, gallery, ring light and exposure controls | Prototype | 2026-11-13 | [`apps/camera/`](../prototypes/apps/camera/) |
@@ -68,7 +69,7 @@ Published version: <https://luishowin.github.io/essential-os/#010-built>
 ## Bootable preview
 
 An ISO that installs in a virtual machine and runs the desktop study and all
-twenty-three app studies as real windows. The code is a separate working tree,
+twenty-four app studies as real windows. The code is a separate working tree,
 `essential-os-preview`, and is not published.
 [ADR 0012](decisions/0012-bootable-preview-spike.md) has the reasoning and the
 measurements.
@@ -76,9 +77,9 @@ measurements.
 | Part | State |
 |---|---|
 | Installer, login, lock, desktop, dock, launcher, search, notifications | Spike, works in a virtual machine |
-| Files, Settings, Task Manager, Software, Notes, Calculator | Spike, real data |
+| Files, Settings, Task Manager, Software, Notes, Calculator, Photos, Clock, Weather, Health, Bible | Spike, real data |
 | Terminal, Firefox, apps from Flathub | Existing software, integrated |
-| The other seventeen app studies | Prototype, sample data, labelled Preview in the system |
+| The other thirteen app studies | Prototype, sample data, labelled Preview in the system |
 | Encryption, updates and rollback, dual boot, real hardware, accessibility, Ida | Not attempted |
 
 ## Iteration history
@@ -101,7 +102,7 @@ measurements.
 
 ## What this proves
 
-- A consistent visual language can be carried across twenty-three different
+- A consistent visual language can be carried across twenty-four different
   application types without a component framework or build step.
 - The shell and app pattern works from a small window to a filled desktop.
 - A written skill plus a capable model can produce repeatable results in this
@@ -110,7 +111,7 @@ measurements.
 ## What this does not mean
 
 - The mockups are **not** implemented applications. Data, files, media, system
-  integration and persistence beyond local storage are mocked or absent. Five of
+  integration and persistence beyond local storage are mocked or absent. Ten of
   them have real-data forks in the bootable preview only.
 - The bootable preview is **not** a release. It has run in one virtual machine
   set-up on one laptop.

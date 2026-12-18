@@ -52,14 +52,15 @@ bounded planner and verification. It is early and changing.
 
 **The bootable preview** is the newest work, from December 2026. Essential OS
 now starts up as an operating system in a virtual machine: it installs from an
-ISO, asks you to log in, and runs a desktop and 23 apps in real windows. It is
+ISO, asks you to log in, and runs a desktop and 24 apps in real windows. It is
 an experiment, not a release.
 
 - It is built from Fedora 45, the Wayfire window manager and an Essential
   desktop written in Quickshell. This is separate from the KDE Plasma assembly.
-- Files, Settings, Task Manager, Software, Notes and Calculator work on real
-  data. Terminal, Firefox and Flathub apps are existing programs. The other 17
-  apps run on sample data and are labelled Preview.
+- Files, Photos, Settings, Task Manager, Software, Notes, Calculator, Clock,
+  Weather, Health and Bible work on real data. Terminal, Firefox and Flathub
+  apps are existing programs. The other 13 apps run on sample data and are
+  labelled Preview.
 - Measured in a virtual machine on one laptop: about 8 seconds to
   install, about 7 seconds from power-on to login, 1.3 seconds from password to desktop.
   Apps take about 0.3 seconds to open fully, which misses the 0.2 second target.
@@ -87,7 +88,7 @@ of each result and hands off anything outside the computer's domain. The
 bootable preview uses its core to search apps and files; full integration into
 Essential OS does not exist yet. https://github.com/luishowin/sam
 
-**Interface studies**: 26 working single-file HTML mockups exist: 23
+**Interface studies**: 27 working single-file HTML mockups exist: 24
 applications, a desktop shell, a SLATE keyboard layout study and a battery glyph
 study. Their interactions work in the browser; data, files and system
 integration are mocked. They are not shipped software. The full list is in the

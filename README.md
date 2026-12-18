@@ -99,15 +99,15 @@ unless it is.
   local action model (Ollama + FunctionGemma), and verification, implemented
   as the `0.0.6` foundation.
 - **A bootable preview**, built as an experiment. It installs from an ISO into a
-  virtual machine, then logs in to an Essential desktop and runs all twenty-three
-  app studies in real windows. Six of them work on real data. It is not a release,
+  virtual machine, then logs in to an Essential desktop and runs all twenty-four
+  app studies in real windows. Eleven of them work on real data. It is not a release,
   it has never run on a real computer, and its code is not published yet.
   → [ADR 0012](docs/decisions/0012-bootable-preview-spike.md) and
   [screenshots](https://luishowin.github.io/essential-os/#preview)
 - **Essential Desktop**, a real Fedora + KDE Plasma assembly: shell, app
   presentation, visual language, energy policy and interaction model.
   → `Labs/essential-desktop` (private working tree)
-- **Twenty-six single-file UI prototypes**: twenty-three applications, a desktop
+- **Twenty-seven single-file UI prototypes**: twenty-four applications, a desktop
   shell, the SLATE keyboard study and the battery glyph study. They are browser
   mockups, not shipped software.
   → [`prototypes/`](prototypes/) and the

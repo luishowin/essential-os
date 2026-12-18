@@ -53,6 +53,9 @@ The memory target replaces nothing: idle memory is still measured and reported.
   Health and TV. Existing applications from Software cover documents and video
   until then.
 
+On 2026-12-18 Clock and Weather began to use real data. So did Health, ahead of
+this list, and Bible, which is new to it. Whether those two join 0.1 is not decided.
+
 If a stage is at risk, an app leaves 0.1 before a test does.
 
 ## Risks
