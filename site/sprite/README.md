@@ -3,8 +3,10 @@
 `sprite.js` and `sprite.css` are unmodified copies of
 [luishowin/sprite](https://github.com/luishowin/sprite), MIT licensed.
 
-- Source commit: `716538b`
-- Upstream version: 2.0.0 plus the unreleased site-agnostic changes
+- Source commit: `559a856` (10 December 2026)
+- Upstream version: Sprite 3, unreleased: the rounded-triangle body, poses and introduction
+- Fonts: [`../fonts/sprite.css`](../fonts/sprite.css) serves Oi and IBM Plex Mono from this site, so
+  Sprite does not fetch its name font from Google
 - Configuration for this site: [`../sprite-config.js`](../sprite-config.js)
 
 To update:
@@ -15,7 +17,7 @@ git pull
 cp sprite.js sprite.css /path/to/essential-os/site/sprite/
 ```
 
-Then update the commit hash above and test the widget locally. Do not edit the
+The compact launcher is styled in `../styles.css`, not here. Then update the commit hash above and test the widget locally. Do not edit the
 vendored files: site copy belongs in `sprite-config.js`, and behaviour belongs
 upstream.
 

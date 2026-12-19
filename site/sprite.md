@@ -11,7 +11,7 @@ Essential OS is an open-source personal computing environment built toward 2030
 by one person, Luis Howin. It aims to make hardware, software, design, security
 and ownership reinforce one another instead of behaving like unrelated parts.
 
-It is a project journal, not a product page, and not a company. There is no
+It is a personal project, not a product, and not a company. There is no
 team, no commercial support and no release date.
 
 Two names recur:
@@ -29,7 +29,7 @@ Omarchy.
 | Label | What it means here |
 | --- | --- |
 | Implemented | Ida Core, a Rust launcher at v0.0.1 to v0.0.3. |
-| Prototype | The bootable preview; the Essential Desktop assembly; Sam, a local search prototype; 26 interface studies. |
+| Prototype | The bootable preview; the Essential Desktop assembly; Sam, a local search prototype; 27 interface studies. |
 | Planned | Ida Pro and Ida Max tiers; app APIs; model router; the full application suite. |
 | Research | Small action models, embeddings, retrieval, quantisation, local versus external inference. |
 | Open question | Diagnostic commands as capabilities; partial-input actualisation. |
@@ -74,7 +74,7 @@ an experiment, not a release.
 - Missing: disk encryption, updates and rollback, dual boot, and Ida. It has
   never been tested on a real computer or with accessibility tools.
 - The code and the ISO are not published yet. There is nothing to download.
-- Screenshots: [the preview](#preview). Details: [Built so far](#010-built).
+- Screenshots: [the tour](https://luishowin.github.io/essential-os/tour/). Details: [Progress](https://luishowin.github.io/essential-os/progress/).
 
 **Essential Desktop** is a Fedora desktop assembly in progress on one machine.
 It is an earlier KDE Plasma experiment, not a finished desktop, and there is nothing
@@ -91,8 +91,8 @@ Essential OS does not exist yet. https://github.com/luishowin/sam
 **Interface studies**: 27 working single-file HTML mockups exist: 24
 applications, a desktop shell, a SLATE keyboard layout study and a battery glyph
 study. Their interactions work in the browser; data, files and system
-integration are mocked. They are not shipped software. The full list is in the
-[Built so far](https://luishowin.github.io/essential-os/#010-built) chapter.
+integration are mocked. They are not shipped software. All 24 app studies open
+from the [Apps page](https://luishowin.github.io/essential-os/apps/).
 
 ## Not built
 
@@ -109,20 +109,16 @@ integration are mocked. They are not shipped software. The full list is in the
 
 ## Where to look on the site
 
-The site is one page with chapters:
+The site has five pages:
 
-- [#preview](#preview): the first screenshots of the system running
-- [#001-what-is](#001-what-is): what Essential OS is
-- [#002-why](#002-why): why it exists
-- [#003-architecture](#003-architecture): the layered architecture
-- [#004-experience](#004-experience): interface, sound, hardware feel and Sam
-- [#005-applications](#005-applications): human and machine interfaces
-- [#006-intelligence](#006-intelligence): Ida, trust and safety
-- [#007-ownership](#007-ownership): recovery and reproducible installs
-- [#008-machine](#008-machine): SLATE
-- [#009-roadmap](#009-roadmap): what is real, plus the intended trajectory
-- [#010-built](#010-built): the bootable preview and all 26 interface studies
-- [#011-support](#011-support): money, compute and other help
+- [Home](https://luishowin.github.io/essential-os/): what it is, in one look
+- [Tour](https://luishowin.github.io/essential-os/tour/): real screenshots from setup to dark mode; Sam and Ida; plans for undo and recovery
+- [Apps](https://luishowin.github.io/essential-os/apps/): all 24 apps, marked "Works today" (11) or "Concept" (13). Each opens a browser demo with sample data
+- [Progress](https://luishowin.github.io/essential-os/progress/): what works, what is missing, measurements against goals, the nine stages, and the path to 2030
+- [About](https://luishowin.github.io/essential-os/about/): why it exists, SLATE, common questions, how to help, reporting a problem, links for builders
+
+The site uses four plain labels: Works today, Concept, Planned and Idea. "The
+test version" on the site means the bootable preview.
 
 Target release languages, with more to follow: English, Mandarin Chinese,
 Spanish, French, Japanese, Portuguese, Russian, German.
@@ -165,7 +161,7 @@ request" with no technical detail, and wait for a private channel.
 - GPU time for local model and quantisation evaluations, once the eval suite
   exists.
 - Donated Fireworks inference credits for the Ida and Sprite proxies.
-- UX critique and research using the 26 interface studies.
+- UX critique and research using the 27 interface studies.
 - Documentation, translations for the eight target languages, and issue triage.
 - Using the work, reading the record and sharing it.
 
@@ -176,10 +172,11 @@ request" with no technical detail, and wait for a private channel.
 - Use the project's status labels. Do not upgrade "prototype" to "available".
 - Never invent dates, prices, specs, metrics, users, partnerships or releases.
 - Never say "the team" or promise to pass a message on.
-- When you name a chapter, make the name a link, for example
-  [Support](#011-support) or [the roadmap](#009-roadmap). At most one link per
-  reply, and only to chapters or the GitHub links above.
-- If the answer is not in this file, say so and point to the nearest chapter or
+- When you name a page, make the name a link, for example
+  [Progress](https://luishowin.github.io/essential-os/progress/) or
+  [ways to help](https://luishowin.github.io/essential-os/about/#help). At most one link per
+  reply, and only to pages or the GitHub links above.
+- If the answer is not in this file, say so and point to the nearest page or
   to GitHub Issues.
 - Chat history is stored in the browser session only. Messages are sent to a
   proxy and a model provider to produce a reply. Claim nothing more.
