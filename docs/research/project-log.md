@@ -426,3 +426,64 @@ through the compositor. It found no new faults, and 31 checks pass.
 
 **Open.** Pinching and two-finger movement on a touchpad have not been tried: the
 test mouse cannot make them.
+
+## 2026-12-18 · Clock, Weather, Health and a Bible
+
+**What.** Four more apps work on real data in the bootable preview, chosen by the
+maker because their desktop widgets needed somewhere to lead. Bible is a new study;
+the other three started from studies already in this repository.
+
+| App | Where its data comes from |
+|---|---|
+| Bible | All 66 books of the World English Bible, on the computer. Highlights, notes and streaks are the reader's own |
+| Clock | The system clock. Alarms and timers ring with the window closed |
+| Weather | Open-Meteo, for a place rounded to about a kilometre. Without a connection it shows the last forecast and its time |
+| Health | What the person logs, a Google Fit export, or Google Health |
+
+**How.** Every invented number was removed rather than labelled: a day without data is
+an empty day. The Bible text is converted from its publisher's source and refused
+unless every verse matches a second copy from the same publisher, word for word.
+Check-ins and runs are shared with the desktop widgets through one file, which both
+sides re-read before each change.
+
+**What was learned.** An online account on the desktop is not a health account: GNOME's
+Google sign-in covers mail, calendar, contacts and tasks only, and Google Fit takes no
+new apps. Health therefore reads an export, or signs in to Google Health with a key
+the person makes. That is too much to ask of most people, and a Stable release would
+need a better answer.
+
+An alarm could be lost. The web engine writes its storage to disk late, so a Clock
+closed straight after setting an alarm opened on time and stayed silent. The first
+test passed by luck and a later one failed. Alarms now go to a file before they are
+armed, and the test kills everything the moment an alarm is set.
+
+**What did not change.** The studies here still run on sample data. The preview's code
+and disc are not published.
+
+**Open.** The Google import and sign-in have been tested with a made-up export and a
+stand-in for Google, not with a real account. An alarm does not wake a sleeping
+computer; it rings when the computer wakes.
+
+## 2026-12-19 · A website for people who do not build software
+
+**What.** The site is now five pages: Home, Tour, Apps, Progress and About. The old one
+was a single page of eleven chapters, written for developers.
+
+**How.** Every claim carries one of four labels: Works today, Concept, Planned or Idea.
+Working apps are shown in screenshots and concepts only as icons, so nothing unfinished
+is pictured as if it ran. The speed figures sit next to their goals, including the one
+that missed. Plain HTML, CSS and JavaScript, as before; fonts now come from the site.
+
+The screenshots show made-up notes and files. Those of the desktop and apps come from the
+preview's desktop run without a virtual machine, because the latest install disc is older
+than the four newest apps. The setup screens are from a virtual machine on 16 December.
+
+**What was learned.** A sentence saying every app follows the chosen colour was wrong:
+apps follow light and dark, not the accent. It was removed before publishing. A window
+drifting past the edge made phones zoom out, and the first check missed it because it
+measured the wrong width.
+
+**What did not change.** No download, no release date, no test on a real computer. The
+Sprite Worker is not redeployed, so old chapter links are forwarded.
+
+**Open.** Not tried on a real phone, in Safari or with a screen reader.

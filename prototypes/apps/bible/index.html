@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bible</title>
+<style>
+:root{
+  --bg:#f7f4ee;--fg:#211c16;--mut:#71675c;--line:rgba(60,40,20,.12);--card:#fffdf9;--card2:rgba(90,60,30,.075);
+  --glass:rgba(252,249,243,.74);--acc:#94501b;--acc-on:#fff;--red:#a8322a;--shadow:0 10px 34px rgba(50,30,10,.16);
+  --grid:rgba(0,0,0,.05);--desk:#e2ddd3;--bar:40px;--pillh:50px;
+  --h1:#ffe58f;--h2:#c6ecb0;--h3:#bfe0ff;--h4:#ffcfd6;
+  --sky:linear-gradient(170deg,#9cc4cb,#c9dcd6 45%,#efe9d8);--sky-ink:#7a3f12;
+  --font:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --serif:"Noto Serif","Source Serif 4",Georgia,"Liberation Serif",serif;color-scheme:light;
+}
+html[data-theme=dark]{
+  --bg:#171411;--fg:#efe8de;--mut:#a89c8f;--line:rgba(255,235,210,.11);--card:#211d19;--card2:rgba(255,235,210,.075);
+  --glass:rgba(42,36,31,.74);--acc:#f2b98c;--acc-on:#2a1608;--red:#f2978c;--shadow:0 10px 34px rgba(0,0,0,.55);
+  --grid:rgba(255,255,255,.04);--desk:#0c0a08;
+  --h1:#65530f;--h2:#33562a;--h3:#234e73;--h4:#6b3340;
+  --sky:linear-gradient(170deg,#1c3a44,#2b3f40 50%,#453a2c);--sky-ink:#f6c79f;color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:var(--font);font-size:14px;color:var(--fg);background:var(--desk);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.i.fill{fill:currentColor}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+/* the study's own desktop and window */
+.desktop{position:fixed;inset:0 0 44px 0;background-color:var(--desk);overflow:hidden;background-size:32px 32px;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px)}
+body.fs .desktop{bottom:0}body.fs .tbar{display:none}
+.window{position:absolute;border-radius:12px;overflow:hidden;background:var(--bg);box-shadow:var(--shadow),0 0 0 1px var(--line)}
+.window.max{border-radius:0}.window.hide{display:none}.window.max .rz{display:none}
+.rz{position:absolute;z-index:60;touch-action:none}
+.rz[data-d=n],.rz[data-d=s]{left:12px;right:12px;height:5px;cursor:ns-resize}.rz[data-d=n]{top:0}.rz[data-d=s]{bottom:0}
+.rz[data-d=e],.rz[data-d=w]{top:12px;bottom:12px;width:5px;cursor:ew-resize}.rz[data-d=e]{right:0}.rz[data-d=w]{left:0}
+.rz[data-d=ne],.rz[data-d=nw],.rz[data-d=se],.rz[data-d=sw]{width:14px;height:14px}
+.rz[data-d=ne]{top:0;right:0;cursor:nesw-resize}.rz[data-d=nw]{top:0;left:0;cursor:nwse-resize}
+.rz[data-d=se]{bottom:0;right:0;cursor:nwse-resize}.rz[data-d=sw]{bottom:0;left:0;cursor:nesw-resize}
+.tbar{position:fixed;left:0;right:0;bottom:0;height:44px;display:flex;align-items:center;gap:10px;padding:0 12px;background:var(--glass);border-top:1px solid var(--line);font-size:12px}
+.tbar button{height:28px;padding:0 10px;border-radius:7px;font-weight:600;background:var(--card2)}
+.thud{margin-left:auto;color:var(--mut);font-variant-numeric:tabular-nums}
+
+/* shell */
+.app{position:absolute;inset:0;container:app / inline-size;overflow:hidden;background:var(--bg)}
+.topfade,.botfade{position:absolute;left:0;right:0;z-index:3;pointer-events:none}
+.topfade{top:0;height:64px;background:linear-gradient(var(--bg) 45%,transparent)}
+.botfade{bottom:0;height:104px;background:linear-gradient(transparent,var(--bg) 72%)}
+.top{position:absolute;top:0;left:0;right:0;height:var(--bar);z-index:6;display:flex;align-items:center;gap:2px;padding:0 6px 0 8px;user-select:none}
+.top .sp{flex:1;align-self:stretch}
+.mb,.hamb{height:28px;padding:0 10px;border-radius:7px;font-size:13px;font-weight:500}
+.mb:hover,.mb[aria-expanded=true],.hamb:hover,.hamb[aria-expanded=true]{background:var(--card2)}
+.hamb{display:none;place-items:center;padding:0 8px}
+.wc{display:flex;gap:4px}.wc button{width:30px;height:28px;border-radius:7px;display:grid;place-items:center;color:var(--mut)}.wc button:hover{background:var(--card2);color:var(--fg)}
+.scroll{position:absolute;inset:0;overflow:auto;--pad:24px;padding:calc(var(--bar) + 12px) var(--pad) 112px;outline:0;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.glass{background:var(--glass);backdrop-filter:blur(28px) saturate(1.8);-webkit-backdrop-filter:blur(28px) saturate(1.8)}
+
+/* pill */
+.pill{position:absolute;bottom:14px;left:0;right:0;margin:0 auto;width:min(100% - 28px,720px);height:var(--pillh);z-index:8;border-radius:24px;
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:0 7px;box-shadow:0 6px 24px rgba(40,20,0,.16),0 0 0 1px var(--line)}
+.pts{display:flex;gap:2px}
+.pt{height:36px;padding:0 12px;border-radius:18px;display:flex;align-items:center;gap:7px;font-size:13px;color:var(--mut);white-space:nowrap}
+.pt:hover{color:var(--fg);background:var(--card2)}
+.pt[aria-pressed=true]{color:var(--acc);background:var(--card2);font-weight:600}
+.pm{min-width:0;height:38px;border-radius:14px;display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1.2;padding:0 8px}
+.pm:hover,.pm[aria-expanded=true]{background:var(--card2)}
+.pm b,.pm span{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pm b{font-size:14px}.pm span{font-size:11px;color:var(--mut)}
+.pr{display:flex;gap:2px}
+.pb{width:36px;height:36px;border-radius:50%;display:grid;place-items:center}
+.pb:hover{background:var(--card2)}.pb:disabled{opacity:.3;cursor:default}
+
+/* menus and toast */
+.menu{position:fixed;z-index:200;min-width:220px;padding:5px;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.28),0 0 0 1px var(--line);overflow:auto;font-size:13px;animation:mIn .12s ease-out}
+@keyframes mIn{from{opacity:0;transform:translateY(-4px)}}@keyframes mUp{from{opacity:0;transform:translateY(6px)}}
+.mi{display:flex;align-items:center;gap:8px;width:100%;padding:6px 10px 6px 8px;border-radius:7px;text-align:left;white-space:nowrap}
+.mi:hover:not(.dis):not(.hd),.mi:focus-visible{background:var(--acc);color:var(--acc-on);outline:0}
+.mi .ck{width:14px;flex:none;font-size:12px}.mi .lb{flex:1}.mi .kb{font-size:11px;margin-left:18px;opacity:.65}
+.mi.dis{opacity:.4;cursor:default}.mi.hd{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);cursor:default;padding-top:8px}
+.msep{height:1px;margin:5px 6px;background:var(--line)}
+.toast{position:absolute;left:50%;bottom:78px;transform:translate(-50%,8px);z-index:30;padding:9px 16px;border-radius:999px;background:var(--fg);color:var(--bg);font-size:13px;font-weight:500;
+  display:flex;gap:14px;opacity:0;pointer-events:none;transition:.2s;white-space:nowrap;max-width:calc(100% - 28px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}.toast.on button{pointer-events:auto}
+.toast button{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+/* today */
+.wrap{max-width:820px;margin:0 auto}
+h1{font-size:26px;letter-spacing:-.02em;margin:4px 0 16px}
+.verse{position:relative;overflow:hidden;border-radius:22px;background:var(--sky);color:var(--sky-ink);padding:34px 36px 26px;min-height:230px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 0 0 1px var(--line)}
+.verse .lines{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.4;opacity:.42;pointer-events:none}
+.verse blockquote{position:relative;font:600 clamp(21px,3.5cqw,32px)/1.32 var(--serif);letter-spacing:-.01em;text-wrap:balance;max-width:24em}
+.verse cite{position:relative;font:600 14px var(--font);letter-spacing:.02em;margin:14px 0 18px}
+.acts{position:relative;display:flex;gap:8px;flex-wrap:wrap}
+.btn{height:36px;padding:0 15px;border-radius:18px;background:var(--card2);font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.btn:hover{background:var(--line)}
+.btn.go{background:var(--acc);color:var(--acc-on)}.btn.go:hover{filter:brightness(1.1)}
+.verse .btn{background:color-mix(in srgb,var(--sky-ink) 13%,transparent)}.verse .btn:hover{background:color-mix(in srgb,var(--sky-ink) 22%,transparent)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.card{background:var(--card);border-radius:18px;padding:18px 20px;box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column;gap:14px;min-width:0}
+.ch{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ch h2{font-size:16px}.ch span{color:var(--mut);font-size:13px}.ch b{font-size:15px;color:var(--fg);font-variant-numeric:tabular-nums}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;justify-items:center}
+.week i{width:34px;height:34px;max-width:100%;border-radius:50%;background:var(--card2);color:var(--mut);display:grid;place-items:center;font:600 12px var(--font)}
+.week i.on{background:color-mix(in srgb,var(--acc) 20%,transparent);color:var(--acc)}
+.week i.now{box-shadow:0 0 0 2px var(--acc)}
+.card>.btn{align-self:flex-start}
+.card textarea{flex:1;min-height:96px;resize:none;border:0;border-radius:12px;background:var(--card2);padding:11px 13px;line-height:1.5}
+.card textarea::placeholder{color:var(--mut)}
+.prog{height:6px;border-radius:3px;background:var(--card2);overflow:hidden}.prog i{display:block;height:100%;background:var(--acc);border-radius:3px}
+.note{color:var(--mut);font-size:13px;line-height:1.45}
+.grow{flex:1}
+
+/* reading */
+.read{max-width:var(--measure,660px);margin:0 auto;font-size:var(--size,19px);line-height:1.72;font-family:var(--serif)}
+.read.sans{font-family:var(--font);line-height:1.66}
+.read header{font-family:var(--font);margin:8px 0 22px}
+.read header small{color:var(--mut);font-size:13px;font-weight:500}
+.read header h1{font-size:32px;margin:0}
+.read p{margin:0 0 .85em}
+.read .q{margin:0;padding-left:3.2em;text-indent:-1.8em}.read .q2{padding-left:4.8em}
+.read .q+.p,.read .q+.m,.read .p+.q,.read .m+.q,.read .gap{margin-top:.85em}
+.read .gap{height:0}
+.read .d{font-style:italic;color:var(--mut);font-size:.86em}
+.read h3{font:600 .72em var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:1.6em 0 .6em}
+.v{cursor:pointer;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:.08em 0;transition:background-color .12s}
+.v:hover{background:var(--card2)}
+.v[data-h="1"]{background:var(--h1)}.v[data-h="2"]{background:var(--h2)}.v[data-h="3"]{background:var(--h3)}.v[data-h="4"]{background:var(--h4)}
+.v.sel{text-decoration:underline dotted var(--acc);text-decoration-thickness:2px;text-underline-offset:.25em}
+.v.seek{animation:seek 2.2s ease-out}@keyframes seek{0%,55%{background:color-mix(in srgb,var(--acc) 30%,transparent)}}
+.v sup{font:600 .58em var(--font);color:var(--acc);margin-right:.32em;vertical-align:baseline;position:relative;top:-.5em;line-height:0}
+.nonum .v sup{display:none}
+.red .j{color:var(--red)}
+.nb{display:inline-grid;place-items:center;width:1.15em;height:1.15em;vertical-align:-.16em;margin-left:.2em;color:var(--acc);text-indent:0}.nb svg{width:100%;height:100%}
+.end{font-family:var(--font);font-size:14px;line-height:1.4;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:40px 0 0}
+.gone{font-family:var(--font);font-size:15px;color:var(--mut)}
+
+/* what to do with the chosen verses */
+.tools{position:absolute;bottom:76px;left:0;right:0;margin:0 auto;width:fit-content;max-width:calc(100% - 28px);z-index:9;border-radius:20px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:8px;
+  box-shadow:0 8px 30px rgba(40,20,0,.22),0 0 0 1px var(--line);animation:mUp .14s ease-out}
+.tools>b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:4px}
+.dot{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line);flex:none}
+.dot[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}
+
+/* sheet: find a passage, or write a note */
+.sheet{position:absolute;left:0;right:0;bottom:78px;margin:0 auto;width:min(100% - 28px,620px);max-height:min(560px,calc(100% - 130px));z-index:25;display:none;flex-direction:column;border-radius:20px;
+  box-shadow:0 14px 44px rgba(0,0,0,.3),0 0 0 1px var(--line);overflow:hidden}
+.sheet.on{display:flex;animation:mUp .16s ease-out}
+.sr{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line)}
+.sr input{flex:1;min-width:0;background:none;border:0;outline:0;font-size:15px}
+.sl{overflow:auto;padding:12px 14px 16px;scrollbar-width:thin}
+.sl h3{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:12px 0 8px}.sl h3:first-child{margin-top:0}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:4px}
+.books button{height:32px;padding:0 10px;border-radius:9px;text-align:left;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.books button:hover,.books button.cur{background:var(--card2)}.books button.cur{font-weight:700}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+.nums button{height:40px;border-radius:11px;background:var(--card2);font-variant-numeric:tabular-nums;font-weight:500}
+.nums button:hover{background:var(--line)}.nums button.done{background:color-mix(in srgb,var(--acc) 20%,transparent);color:var(--acc);font-weight:700}.nums button.cur{box-shadow:0 0 0 2px var(--acc)}
+.sheet textarea{margin:14px;min-height:130px;resize:none;border:0;outline:0;border-radius:12px;background:var(--card2);padding:12px 14px;line-height:1.5}
+.sf{display:flex;gap:8px;justify-content:flex-end;padding:0 14px 14px}
+
+/* search and saved */
+.find{display:flex;align-items:center;gap:10px;height:48px;padding:0 16px;border-radius:16px;background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.find:focus-within{box-shadow:0 0 0 2px var(--acc)}
+.find input{flex:1;min-width:0;border:0;outline:0;background:none;font-size:16px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:12px 0 6px;color:var(--mut);font-size:13px}
+.chip{height:30px;padding:0 12px;border-radius:15px;background:var(--card2);color:var(--fg)}.chip[aria-pressed=true]{background:var(--acc);color:var(--acc-on)}
+.chips span{margin-left:auto}
+.res{display:block;width:100%;text-align:left;padding:13px 4px;border-top:1px solid var(--line);font:16px/1.55 var(--serif)}
+.res:first-child{border-top:0}
+.res b{display:block;font:600 13px var(--font);color:var(--acc);margin-bottom:2px}
+.res mark{background:var(--h1);color:inherit;border-radius:3px}
+.res:hover{background:linear-gradient(90deg,var(--card2),transparent)}
+.row{display:flex;align-items:flex-start;gap:6px;border-top:1px solid var(--line)}.row:first-child{border-top:0}.row .res{border-top:0;flex:1;min-width:0}
+.row .pb{margin-top:10px;color:var(--mut)}
+.row .mk{padding:0 2px;border-radius:3px}
+.row em{display:block;font:400 14px/1.5 var(--font);color:var(--mut);margin-top:4px;white-space:pre-wrap}
+.empty{padding:44px 20px;text-align:center;color:var(--mut);line-height:1.55}
+
+@container app (max-width:720px){.pt span{display:none}.pt{padding:0 11px}.two{grid-template-columns:minmax(0,1fr)}}
+@container app (max-width:560px){.mb{display:none}.hamb{display:grid}.scroll{--pad:18px}.verse{padding:26px 22px 20px}
+  .read .q{padding-left:2em;text-indent:-1.2em}.read .q2{padding-left:2.9em}.tools>b{display:none}.tools{padding-left:8px;gap:6px}.tools .btn{padding:0 11px}}
+@container app (max-width:420px){.scroll{--pad:14px}.pb.prev{display:none}.pt{padding:0 9px}.week{gap:3px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-today" viewBox="0 0 24 24"><path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 4.8v13.4C7 17.9 10 18.4 12 20c2-1.6 5-2.1 8.5-1.8V4.8C17 4.5 14 5 12 6.5zM12 6.5V20"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></symbol>
+<symbol id="i-saved" viewBox="0 0 24 24"><path d="M6.5 3.5h11v17L12 16.5l-5.5 4z"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-min" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol>
+<symbol id="i-max" viewBox="0 0 24 24"><path d="M6 14.5l6-6 6 6"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7A2.5 2.5 0 0 0 13 4.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M4.5 19.5l1-4L16 5a2 2 0 0 1 3 3L8.5 18.5z"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+</defs></svg>
+<div class="desktop" id="desk"><div class="window" id="win">
+ <div class="app" id="app">
+  <div class="scroll" id="scroll" tabindex="-1"></div>
+  <div class="topfade"></div>
+  <div class="top" id="top">
+   <button class="mb" data-menu="bible" aria-haspopup="true" aria-expanded="false">Bible</button>
+   <button class="mb" data-menu="text" aria-haspopup="true" aria-expanded="false">Text</button>
+   <button class="mb" data-menu="view" aria-haspopup="true" aria-expanded="false">View</button>
+   <button class="hamb" data-menu="all" aria-haspopup="true" aria-expanded="false" aria-label="Menu"><svg class="i"><use href="#i-menu"/></svg></button>
+   <div class="sp"></div>
+   <div class="wc"><button id="wMin" aria-label="Minimize"><svg class="i"><use href="#i-min"/></svg></button><button id="wMax" aria-label="Maximize"><svg class="i"><use href="#i-max"/></svg></button><button id="wX" aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button></div>
+  </div>
+  <div class="botfade"></div>
+  <div class="tools glass" id="tools" role="toolbar" aria-label="Chosen verses" hidden></div>
+  <div class="sheet glass" id="sheet"></div>
+  <div class="pill glass">
+   <nav class="pts" id="pts" aria-label="Views"></nav>
+   <button class="pm" id="pm" aria-haspopup="true" aria-expanded="false" aria-label="Find a passage"><b id="pmT"></b><span id="pmS"></span></button>
+   <div class="pr"><button class="pb prev" id="bPrev" aria-label="Previous chapter"><svg class="i"><use href="#i-left"/></svg></button><button class="pb" id="bNext" aria-label="Next chapter"><svg class="i"><use href="#i-right"/></svg></button></div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+ </div>
+</div></div>
+<div class="tbar"><button id="chip">Bible</button><span class="thud" id="hud"></span><button data-p="min">Min</button><button data-p="compact">Compact</button><button data-p="default">Default</button><button data-p="fill">Fill</button></div>
+<script>(() => {'use strict';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ic = (n, c = '') => `<svg class="i ${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const LS = { get(k, d) { try { const v = localStorage.getItem('bible.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('bible.' + k, JSON.stringify(v)); } catch (e) {} } };
+const pad = n => String(n).padStart(2, '0');
+const dayKey = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const dayNo = k => { const [y, m, d] = k.split('-').map(Number); return Math.round(Date.UTC(y, m - 1, d) / 864e5); };
+const fail = e => toast(e.message[0].toUpperCase() + e.message.slice(1));
+
+/* ---------- data ---------- */
+// The study carries a few chapters of the World English Bible (public domain) and
+// keeps everything in this browser. The app has all 66 books and the person's own files.
+const SAMPLE = [["GEN","Genesis",50,{"1":[["p",1,"In the beginning, God created the heavens and the earth.",2,"The earth was formless and empty. Darkness was on the surface of the deep and God’s Spirit was hovering over the surface of the waters."],["p",3,"God said, “Let there be light,” and there was light.",4,"God saw the light, and saw that it was good. God divided the light from the darkness.",5,"God called the light “day”, and the darkness he called “night”. There was evening and there was morning, the first day."],["p",6,"God said, “Let there be an expanse in the middle of the waters, and let it divide the waters from the waters.”",7,"God made the expanse, and divided the waters which were under the expanse from the waters which were above the expanse; and it was so.",8,"God called the expanse “sky”. There was evening and there was morning, a second day."],["p",9,"God said, “Let the waters under the sky be gathered together to one place, and let the dry land appear;” and it was so.",10,"God called the dry land “earth”, and the gathering together of the waters he called “seas”. God saw that it was good.",11,"God said, “Let the earth yield grass, herbs yielding seeds, and fruit trees bearing fruit after their kind, with their seeds in it, on the earth;” and it was so.",12,"The earth yielded grass, herbs yielding seed after their kind, and trees bearing fruit, with their seeds in it, after their kind; and God saw that it was good.",13,"There was evening and there was morning, a third day."],["p",14,"God said, “Let there be lights in the expanse of the sky to divide the day from the night; and let them be for signs to mark seasons, days, and years;",15,"and let them be for lights in the expanse of the sky to give light on the earth;” and it was so.",16,"God made the two great lights: the greater light to rule the day, and the lesser light to rule the night. He also made the stars.",17,"God set them in the expanse of the sky to give light to the earth,",18,"and to rule over the day and over the night, and to divide the light from the darkness. God saw that it was good.",19,"There was evening and there was morning, a fourth day."],["p",20,"God said, “Let the waters abound with living creatures, and let birds fly above the earth in the open expanse of the sky.”",21,"God created the large sea creatures and every living creature that moves, with which the waters swarmed, after their kind, and every winged bird after its kind. God saw that it was good.",22,"God blessed them, saying, “Be fruitful, and multiply, and fill the waters in the seas, and let birds multiply on the earth.”",23,"There was evening and there was morning, a fifth day."],["p",24,"God said, “Let the earth produce living creatures after their kind, livestock, creeping things, and animals of the earth after their kind;” and it was so.",25,"God made the animals of the earth after their kind, and the livestock after their kind, and everything that creeps on the ground after its kind. God saw that it was good."],["p",26,"God said, “Let’s make man in our image, after our likeness. Let them have dominion over the fish of the sea, and over the birds of the sky, and over the livestock, and over all the earth, and over every creeping thing that creeps on the earth.”",27,"God created man in his own image. In God’s image he created him; male and female he created them.",28,"God blessed them. God said to them, “Be fruitful, multiply, fill the earth, and subdue it. Have dominion over the fish of the sea, over the birds of the sky, and over every living thing that moves on the earth.”",29,"God said, “Behold, I have given you every herb yielding seed, which is on the surface of all the earth, and every tree, which bears fruit yielding seed. It will be your food.",30,"To every animal of the earth, and to every bird of the sky, and to everything that creeps on the earth, in which there is life, I have given every green herb for food;” and it was so."],["p",31,"God saw everything that he had made, and, behold, it was very good. There was evening and there was morning, a sixth day."]]}],["EXO","Exodus",40],["LEV","Leviticus",27],["NUM","Numbers",36],["DEU","Deuteronomy",34],["JOS","Joshua",24],["JDG","Judges",21],["RUT","Ruth",4],["1SA","1 Samuel",31],["2SA","2 Samuel",24],["1KI","1 Kings",22],["2KI","2 Kings",25],["1CH","1 Chronicles",29],["2CH","2 Chronicles",36],["EZR","Ezra",10],["NEH","Nehemiah",13],["EST","Esther",10],["JOB","Job",42],["PSA","Psalms",150,{"23":[["d","A Psalm by David."],["1",1,"Yahweh is my shepherd;"],["2","I shall lack nothing."],["1",2,"He makes me lie down in green pastures."],["2","He leads me beside still waters."],["1",3,"He restores my soul."],["2","He guides me in the paths of righteousness for his name’s sake."],["1",4,"Even though I walk through the valley of the shadow of death,"],["2","I will fear no evil, for you are with me."],["1","Your rod and your staff,"],["2","they comfort me."],["1",5,"You prepare a table before me"],["2","in the presence of my enemies."],["1","You anoint my head with oil."],["2","My cup runs over."],["1",6,"Surely goodness and loving kindness shall follow me all the days of my life,"],["2","and I will dwell in Yahweh’s house forever."]],"46":[["d","For the Chief Musician. By the sons of Korah. According to Alamoth."],["1",1,"God is our refuge and strength,"],["2","a very present help in trouble."],["1",2,"Therefore we won’t be afraid, though the earth changes,"],["2","though the mountains are shaken into the heart of the seas;"],["2",3,"though its waters roar and are troubled,"],["2","though the mountains tremble with their swelling. Selah."],["b"],["1",4,"There is a river, the streams of which make the city of God glad,"],["2","the holy place of the tents of the Most High."],["1",5,"God is within her. She shall not be moved."],["2","God will help her at dawn."],["1",6,"The nations raged. The kingdoms were moved."],["2","He lifted his voice and the earth melted."],["1",7,"Yahweh of Armies is with us."],["2","The God of Jacob is our refuge. Selah."],["b"],["1",8,"Come, see Yahweh’s works,"],["2","what desolations he has made on the earth."],["1",9,"He makes wars cease to the end of the earth."],["2","He breaks the bow, and shatters the spear."],["2","He burns the chariots in the fire."],["1",10,"“Be still, and know that I am God."],["2","I will be exalted among the nations."],["2","I will be exalted on the earth.”"],["1",11,"Yahweh of Armies is with us."],["2","The God of Jacob is our refuge. Selah."],["b"]],"121":[["d","A Song of Ascents."],["1",1,"I will lift up my eyes to the hills."],["2","Where does my help come from?"],["1",2,"My help comes from Yahweh,"],["2","who made heaven and earth."],["b"],["1",3,"He will not allow your foot to be moved."],["2","He who keeps you will not slumber."],["1",4,"Behold, he who keeps Israel"],["2","will neither slumber nor sleep."],["1",5,"Yahweh is your keeper."],["2","Yahweh is your shade on your right hand."],["1",6,"The sun will not harm you by day,"],["2","nor the moon by night."],["1",7,"Yahweh will keep you from all evil."],["2","He will keep your soul."],["1",8,"Yahweh will keep your going out and your coming in,"],["2","from this time forward, and forever more."]]}],["PRO","Proverbs",31],["ECC","Ecclesiastes",12],["SNG","Song of Solomon",8],["ISA","Isaiah",66],["JER","Jeremiah",52],["LAM","Lamentations",5],["EZK","Ezekiel",48],["DAN","Daniel",12],["HOS","Hosea",14],["JOL","Joel",3],["AMO","Amos",9],["OBA","Obadiah",1],["JON","Jonah",4],["MIC","Micah",7],["NAM","Nahum",3],["HAB","Habakkuk",3],["ZEP","Zephaniah",3],["HAG","Haggai",2],["ZEC","Zechariah",14],["MAL","Malachi",4],["MAT","Matthew",28,{"5":[["p",1,"Seeing the multitudes, he went up onto the mountain. When he had sat down, his disciples came to him.",2,"He opened his mouth and taught them, saying,"],["1",3,["“Blessed are the poor in spirit,"]],["2",["for theirs is the Kingdom of Heaven."]],["1",4,["Blessed are those who mourn,"]],["2",["for they shall be comforted."]],["1",5,["Blessed are the gentle,"]],["2",["for they shall inherit the earth."]],["1",6,["Blessed are those who hunger and thirst for righteousness, "]],["2",["for they shall be filled."]],["1",7,["Blessed are the merciful,"]],["2",["for they shall obtain mercy."]],["1",8,["Blessed are the pure in heart,"]],["2",["for they shall see God."]],["1",9,["Blessed are the peacemakers,"]],["2",["for they shall be called children of God."]],["1",10,["Blessed are those who have been persecuted for righteousness’ sake, "]],["2",["for theirs is the Kingdom of Heaven."]],["p",11,["“Blessed are you when people reproach you, persecute you, and say all kinds of evil against you falsely, for my sake. "],12,["Rejoice, and be exceedingly glad, for great is your reward in heaven. For that is how they persecuted the prophets who were before you. "]],["p",13,["“You are the salt of the earth, but if the salt has lost its flavor, with what will it be salted? It is then good for nothing, but to be cast out and trodden under the feet of men. "]],["p",14,["“You are the light of the world. A city located on a hill can’t be hidden. "],15,["Neither do you light a lamp and put it under a measuring basket, but on a stand; and it shines to all who are in the house. "],16,["Even so, let your light shine before men, that they may see your good works and glorify your Father who is in heaven."]],["p",17,["“Don’t think that I came to destroy the law or the prophets. I didn’t come to destroy, but to fulfill. "],18,["For most certainly, I tell you, until heaven and earth pass away, not even one smallest letter"]," ",["or one tiny pen stroke"]," ",["shall in any way pass away from the law, until all things are accomplished. "],19,["Therefore, whoever shall break one of these least commandments and teach others to do so, shall be called least in the Kingdom of Heaven; but whoever shall do and teach them shall be called great in the Kingdom of Heaven. "],20,["For I tell you that unless your righteousness exceeds that of the scribes and Pharisees, there is no way you will enter into the Kingdom of Heaven."]],["p",21,["“You have heard that it was said to the ancient ones, ‘You shall not murder;’"]," ",["and ‘Whoever murders will be in danger of the judgment.’ "],22,["But I tell you that everyone who is angry with his brother without a cause "]," ",["will be in danger of the judgment. Whoever says to his brother, ‘Raca!’ "]," ",["will be in danger of the council. Whoever says, ‘You fool!’ will be in danger of the fire of Gehenna."]],["p",23,["“If therefore you are offering your gift at the altar, and there remember that your brother has anything against you, "],24,["leave your gift there before the altar, and go your way. First be reconciled to your brother, and then come and offer your gift. "],25,["Agree with your adversary quickly while you are with him on the way; lest perhaps the prosecutor deliver you to the judge, and the judge deliver you to the officer, and you be cast into prison. "],26,["Most certainly I tell you, you shall by no means get out of there until you have paid the last penny."]],["p",27,["“You have heard that it was said, "]," ",["‘You shall not commit adultery;’"],28,["but I tell you that everyone who gazes at a woman to lust after her has committed adultery with her already in his heart. "],29,["If your right eye causes you to stumble, pluck it out and throw it away from you. For it is more profitable for you that one of your members should perish than for your whole body to be cast into Gehenna."],30,["If your right hand causes you to stumble, cut it off, and throw it away from you. For it is more profitable for you that one of your members should perish, than for your whole body to be cast into Gehenna."]],["p",31,["“It was also said, ‘Whoever shall put away his wife, let him give her a writing of divorce,’"],32,["but I tell you that whoever puts away his wife, except for the cause of sexual immorality, makes her an adulteress; and whoever marries her when she is put away commits adultery."]],["p",33,["“Again you have heard that it was said to the ancient ones, ‘You shall not make false vows, but shall perform to the Lord your vows,’"],34,["but I tell you, don’t swear at all: neither by heaven, for it is the throne of God; "],35,["nor by the earth, for it is the footstool of his feet; nor by Jerusalem, for it is the city of the great King. "],36,["Neither shall you swear by your head, for you can’t make one hair white or black. "],37,["But let your ‘Yes’ be ‘Yes’ and your ‘No’ be ‘No.’ Whatever is more than these is of the evil one."]],["p",38,["“You have heard that it was said, ‘An eye for an eye, and a tooth for a tooth.’"],39,["But I tell you, don’t resist him who is evil; but whoever strikes you on your right cheek, turn to him the other also. "],40,["If anyone sues you to take away your coat, let him have your cloak also. "],41,["Whoever compels you to go one mile, go with him two. "],42,["Give to him who asks you, and don’t turn away him who desires to borrow from you."]],["p",43,["“You have heard that it was said, ‘You shall love your neighbor "]," ",["and hate your enemy.’"],44,["But I tell you, love your enemies, bless those who curse you, do good to those who hate you, and pray for those who mistreat you and persecute you, "],45,["that you may be children of your Father who is in heaven. For he makes his sun to rise on the evil and the good, and sends rain on the just and the unjust. "],46,["For if you love those who love you, what reward do you have? Don’t even the tax collectors do the same? "],47,["If you only greet your friends, what more do you do than others? Don’t even the tax collectors"]," ",["do the same? "],48,["Therefore you shall be perfect, just as your Father in heaven is perfect."]]]}],["MRK","Mark",16],["LUK","Luke",24],["JHN","John",21,{"1":[["p",1,"In the beginning was the Word, and the Word was with God, and the Word was God.",2,"The same was in the beginning with God.",3,"All things were made through him. Without him, nothing was made that has been made.",4,"In him was life, and the life was the light of men.",5,"The light shines in the darkness, and the darkness hasn’t overcome it."],["p",6,"There came a man sent from God, whose name was John.",7,"The same came as a witness, that he might testify about the light, that all might believe through him.",8,"He was not the light, but was sent that he might testify about the light.",9,"The true light that enlightens everyone was coming into the world."],["p",10,"He was in the world, and the world was made through him, and the world didn’t recognize him.",11,"He came to his own, and those who were his own didn’t receive him.",12,"But as many as received him, to them he gave the right to become God’s children, to those who believe in his name:",13,"who were born, not of blood, nor of the will of the flesh, nor of the will of man, but of God."],["p",14,"The Word became flesh and lived among us. We saw his glory, such glory as of the only born Son of the Father, full of grace and truth.",15,"John testified about him. He cried out, saying, “This was he of whom I said, ‘He who comes after me has surpassed me, for he was before me.’”",16,"From his fullness we all received grace upon grace.",17,"For the law was given through Moses. Grace and truth were realized through Jesus Christ.",18,"No one has seen God at any time. The only born Son, who is in the bosom of the Father, has declared him."],["p",19,"This is John’s testimony, when the Jews sent priests and Levites from Jerusalem to ask him, “Who are you?”"],["p",20,"He declared, and didn’t deny, but he declared, “I am not the Christ.”"],["p",21,"They asked him, “What then? Are you Elijah?”"],["p","He said, “I am not.”"],["p","“Are you the prophet?”"],["p","He answered, “No.”"],["p",22,"They said therefore to him, “Who are you? Give us an answer to take back to those who sent us. What do you say about yourself?”"],["p",23,"He said, “I am the voice of one crying in the wilderness, ‘Make straight the way of the Lord,’ as Isaiah the prophet said.”"],["p",24,"The ones who had been sent were from the Pharisees.",25,"They asked him, “Why then do you baptize if you are not the Christ, nor Elijah, nor the prophet?”"],["p",26,"John answered them, “I baptize in water, but among you stands one whom you don’t know.",27,"He is the one who comes after me, who is preferred before me, whose sandal strap I’m not worthy to loosen.”",28,"These things were done in Bethany beyond the Jordan, where John was baptizing."],["p",29,"The next day, he saw Jesus coming to him, and said, “Behold, the Lamb of God, who takes away the sin of the world!",30,"This is he of whom I said, ‘After me comes a man who is preferred before me, for he was before me.’",31,"I didn’t know him, but for this reason I came baptizing in water, that he would be revealed to Israel.”",32,"John testified, saying, “I have seen the Spirit descending like a dove out of heaven, and it remained on him.",33,"I didn’t recognize him, but he who sent me to baptize in water said to me, ‘On whomever you will see the Spirit descending and remaining on him is he who baptizes in the Holy Spirit.’",34,"I have seen and have testified that this is the Son of God.”"],["p",35,"Again, the next day, John was standing with two of his disciples,",36,"and he looked at Jesus as he walked, and said, “Behold, the Lamb of God!”",37,"The two disciples heard him speak, and they followed Jesus.",38,"Jesus turned and saw them following, and said to them, ",["“What are you looking for?”"]],["p","They said to him, “Rabbi” (which is to say, being interpreted, Teacher), “where are you staying?”"],["p",39,"He said to them, ",["“Come and see.”"]],["p","They came and saw where he was staying, and they stayed with him that day. It was about the tenth hour.",40,"One of the two who heard John and followed him was Andrew, Simon Peter’s brother.",41,"He first found his own brother, Simon, and said to him, “We have found the Messiah!” (which is, being interpreted, Christ).",42,"He brought him to Jesus. Jesus looked at him and said, ",["“You are Simon the son of Jonah. You shall be called Cephas”"]," (which is by interpretation, Peter)."],["p",43,"On the next day, he was determined to go out into Galilee, and he found Philip. Jesus said to him, ",["“Follow me.”"],44,"Now Philip was from Bethsaida, the city of Andrew and Peter.",45,"Philip found Nathanael, and said to him, “We have found him of whom Moses in the law and also the prophets, wrote: Jesus of Nazareth, the son of Joseph.”"],["p",46,"Nathanael said to him, “Can any good thing come out of Nazareth?”"],["p","Philip said to him, “Come and see.”"],["p",47,"Jesus saw Nathanael coming to him, and said about him, ",["“Behold, an Israelite indeed, in whom is no deceit!”"]],["p",48,"Nathanael said to him, “How do you know me?”"],["p","Jesus answered him, ",["“Before Philip called you, when you were under the fig tree, I saw you.”"]],["p",49,"Nathanael answered him, “Rabbi, you are the Son of God! You are King of Israel!”"],["p",50,"Jesus answered him, ",["“Because I told you, ‘I saw you underneath the fig tree,’ do you believe? You will see greater things than these!”"],51,"He said to him, ",["“Most certainly, I tell you all, hereafter you will see heaven opened, and the angels of God ascending and descending on the Son of Man.”"]]]}],["ACT","Acts",28],["ROM","Romans",16],["1CO","1 Corinthians",16],["2CO","2 Corinthians",13],["GAL","Galatians",6],["EPH","Ephesians",6],["PHP","Philippians",4,{"4":[["p",1,"Therefore, my brothers, beloved and longed for, my joy and crown, stand firm in the Lord in this way, my beloved."],["p",2,"I exhort Euodia, and I exhort Syntyche, to think the same way in the Lord.",3,"Yes, I beg you also, true partner, help these women, for they labored with me in the Good News with Clement also, and the rest of my fellow workers, whose names are in the book of life."],["p",4,"Rejoice in the Lord always! Again I will say, “Rejoice!”",5,"Let your gentleness be known to all men. The Lord is at hand.",6,"In nothing be anxious, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God.",7,"And the peace of God, which surpasses all understanding, will guard your hearts and your thoughts in Christ Jesus."],["p",8,"Finally, brothers, whatever things are true, whatever things are honorable, whatever things are just, whatever things are pure, whatever things are lovely, whatever things are of good report: if there is any virtue and if there is anything worthy of praise, think about these things.",9,"Do the things which you learned, received, heard, and saw in me, and the God of peace will be with you."],["p",10,"But I rejoice in the Lord greatly that now at length you have revived your thought for me; in which you did indeed take thought, but you lacked opportunity.",11,"Not that I speak because of lack, for I have learned in whatever state I am, to be content in it.",12,"I know how to be humbled, and I also know how to abound. In any and all circumstances I have learned the secret both to be filled and to be hungry, both to abound and to be in need.",13,"I can do all things through Christ who strengthens me.",14,"However you did well that you shared in my affliction.",15,"You yourselves also know, you Philippians, that in the beginning of the Good News, when I departed from Macedonia, no assembly shared with me in the matter of giving and receiving but you only.",16,"For even in Thessalonica you sent once and again to my need.",17,"Not that I seek for the gift, but I seek for the fruit that increases to your account.",18,"But I have all things and abound. I am filled, having received from Epaphroditus the things that came from you, a sweet-smelling fragrance, an acceptable and well-pleasing sacrifice to God.",19,"My God will supply every need of yours according to his riches in glory in Christ Jesus.",20,"Now to our God and Father be the glory forever and ever! Amen."],["p",21,"Greet every saint in Christ Jesus. The brothers who are with me greet you.",22,"All the saints greet you, especially those who are of Caesar’s household."],["p",23,"The grace of the Lord Jesus Christ be with you all. Amen."]]}],["COL","Colossians",4],["1TH","1 Thessalonians",5],["2TH","2 Thessalonians",3],["1TI","1 Timothy",6],["2TI","2 Timothy",4],["TIT","Titus",3],["PHM","Philemon",1],["HEB","Hebrews",13,{"11":[["p",1,"Now faith is assurance of things hoped for, proof of things not seen.",2,"For by this, the elders obtained approval.",3,"By faith we understand that the universe has been framed by the word of God, so that what is seen has not been made out of things which are visible."],["p",4,"By faith Abel offered to God a more excellent sacrifice than Cain, through which he had testimony given to him that he was righteous, God testifying with respect to his gifts; and through it he, being dead, still speaks."],["p",5,"By faith Enoch was taken away, so that he wouldn’t see death, and he was not found, because God translated him. For he has had testimony given to him that before his translation he had been well pleasing to God.",6,"Without faith it is impossible to be well pleasing to him, for he who comes to God must believe that he exists, and that he is a rewarder of those who seek him."],["p",7,"By faith Noah, being warned about things not yet seen, moved with godly fear, prepared a ship for the saving of his house, through which he condemned the world and became heir of the righteousness which is according to faith."],["p",8,"By faith Abraham, when he was called, obeyed to go out to the place which he was to receive for an inheritance. He went out, not knowing where he went.",9,"By faith he lived as an alien in the land of promise, as in a land not his own, dwelling in tents with Isaac and Jacob, the heirs with him of the same promise.",10,"For he was looking for the city which has foundations, whose builder and maker is God."],["p",11,"By faith even Sarah herself received power to conceive, and she bore a child when she was past age, since she counted him faithful who had promised.",12,"Therefore as many as the stars of the sky in multitude, and as innumerable as the sand which is by the sea shore, were fathered by one man, and him as good as dead."],["p",13,"These all died in faith, not having received the promises, but having seen them and embraced them from afar, and having confessed that they were strangers and pilgrims on the earth.",14,"For those who say such things make it clear that they are seeking a country of their own.",15,"If indeed they had been thinking of that country from which they went out, they would have had enough time to return.",16,"But now they desire a better country, that is, a heavenly one. Therefore God is not ashamed of them, to be called their God, for he has prepared a city for them."],["p",17,"By faith, Abraham, being tested, offered up Isaac. Yes, he who had gladly received the promises was offering up his only born son,",18,"to whom it was said, “Your offspring will be accounted as from Isaac,”",19,"concluding that God is able to raise up even from the dead. Figuratively speaking, he also did receive him back from the dead."],["p",20,"By faith Isaac blessed Jacob and Esau, even concerning things to come."],["p",21,"By faith Jacob, when he was dying, blessed each of the sons of Joseph, and worshiped, leaning on the top of his staff."],["p",22,"By faith Joseph, when his end was near, made mention of the departure of the children of Israel, and gave instructions concerning his bones."],["p",23,"By faith Moses, when he was born, was hidden for three months by his parents, because they saw that he was a beautiful child; and they were not afraid of the king’s commandment."],["p",24,"By faith Moses, when he had grown up, refused to be called the son of Pharaoh’s daughter,",25,"choosing rather to share ill treatment with God’s people than to enjoy the pleasures of sin for a time,",26,"considering the reproach of Christ greater riches than the treasures of Egypt; for he looked to the reward.",27,"By faith he left Egypt, not fearing the wrath of the king; for he endured, as seeing him who is invisible.",28,"By faith he kept the Passover and the sprinkling of the blood, that the destroyer of the firstborn should not touch them."],["p",29,"By faith they passed through the Red Sea as on dry land. When the Egyptians tried to do so, they were swallowed up."],["p",30,"By faith the walls of Jericho fell down after they had been encircled for seven days."],["p",31,"By faith Rahab the prostitute didn’t perish with those who were disobedient, having received the spies in peace."],["p",32,"What more shall I say? For the time would fail me if I told of Gideon, Barak, Samson, Jephthah, David, Samuel, and the prophets—",33,"who through faith subdued kingdoms, worked out righteousness, obtained promises, stopped the mouths of lions,",34,"quenched the power of fire, escaped the edge of the sword, from weakness were made strong, grew mighty in war, and caused foreign armies to flee.",35,"Women received their dead by resurrection. Others were tortured, not accepting their deliverance, that they might obtain a better resurrection.",36,"Others were tried by mocking and scourging, yes, moreover by bonds and imprisonment.",37,"They were stoned. They were sawn apart. They were tempted. They were slain with the sword. They went around in sheep skins and in goat skins; being destitute, afflicted, ill-treated—",38,"of whom the world was not worthy—wandering in deserts, mountains, caves, and the holes of the earth."],["p",39,"These all, having been commended for their faith, didn’t receive the promise,",40,"God having provided some better thing concerning us, so that apart from us they should not be made perfect."]]}],["JAS","James",5],["1PE","1 Peter",5],["2PE","2 Peter",3],["1JN","1 John",5],["2JN","2 John",1],["3JN","3 John",1],["JUD","Jude",1],["REV","Revelation",22]];
+let BOOKS = [], OWN = {}, CARDS = { started: '2026-12-18', bible: [], devotion: [] };
+async function openData() {
+  BOOKS = SAMPLE.map(b => ({ id: b[0], name: b[1], chapters: Array.from({ length: b[2] }, (_, i) => (b[3] || {})[i + 1] || null) }));
+  OWN = LS.get('own', {}); CARDS = LS.get('cards', CARDS);
+}
+async function refreshCards() {}
+async function writeOwn() { LS.set('own', OWN); }
+async function checkIn(which, on) {
+  const t = dayKey(); CARDS[which] = CARDS[which].filter(d => d !== t).concat(on ? t : []); LS.set('cards', CARDS);
+}
+const start = null;
+/* ---------- state ---------- */
+// The same list, in the same order, as the verse card on the desktop: both show one verse.
+const DAILY = 'HEB 11:1,PSA 23:1,PHP 4:13,PSA 46:10,PSA 119:105,PRO 3:5,PRO 3:6,ISA 41:10,ISA 40:31,ROM 8:31,ROM 12:2,ROM 12:12,ROM 5:8,ROM 10:17,1CO 13:13,1CO 16:13,1CO 16:14,2CO 5:7,2CO 5:17,2CO 12:9,GAL 5:1,GAL 6:9,EPH 2:8,EPH 4:32,EPH 6:10,PHP 4:4,PHP 4:6,PHP 4:7,PHP 1:6,PHP 4:19,COL 3:2,COL 3:14,COL 3:23,1TH 5:16,1TH 5:17,1TH 5:18,2TH 3:3,2TI 1:7,HEB 13:8,HEB 4:16,HEB 10:23,HEB 12:1,JAS 4:8,JAS 1:17,1PE 5:7,1JN 4:19,1JN 4:8,1JN 4:18,1JN 4:4,REV 21:5,MAT 5:8,MAT 5:9,MAT 5:14,MAT 5:16,MAT 6:33,MAT 6:34,MAT 7:7,MAT 11:28,MAT 19:26,MAT 28:20,MRK 9:23,LUK 1:37,LUK 12:34,JHN 1:5,JHN 8:12,JHN 8:32,JHN 10:10,JHN 11:25,JHN 13:34,JHN 14:1,JHN 14:6,JHN 14:27,JHN 15:5,JHN 16:33,GEN 1:1,EXO 14:14,DEU 31:6,JOS 1:9,NEH 8:10,PSA 16:8,PSA 18:2,PSA 19:1,PSA 27:1,PSA 27:14,PSA 28:7,PSA 30:5,PSA 34:8,PSA 34:18,PSA 37:4,PSA 46:1,PSA 51:10,PSA 55:22,PSA 56:3,PSA 62:1,PSA 73:26,PSA 90:12,PSA 91:1,PSA 100:5,PSA 107:1,PSA 118:24,PSA 121:2,PSA 126:5,PSA 139:14,PSA 145:18,PSA 147:3,PSA 150:6,PRO 4:23,PRO 16:3,PRO 16:9,PRO 17:17,PRO 17:22,PRO 18:10,PRO 27:17,ECC 3:1,ISA 26:3,ISA 43:2,LAM 3:23,MIC 6:8,NAM 1:7,HAB 3:19,ZEP 3:17'.split(',');
+const VIEWS = [['today', 'Today', 'today'], ['read', 'Read', 'book'], ['search', 'Search', 'search'], ['saved', 'Saved', 'saved']];
+const LEVELS = [15, 17, 19, 21, 24, 28, 33];
+const P = Object.assign({ level: 2, sans: false, nums: true, red: false, theme: 'system' }, LS.get('look', {}));
+const S = { view: 'today', b: 0, c: 1, sel: new Set(), q: '', part: 'all', kind: 'all', today: dayKey() };
+const many = (n, w) => n.toLocaleString('en-US') + ' ' + w + (n === 1 ? '' : 's');
+const label = (b, c, v) => (BOOKS[b].id === 'PSA' && c ? 'Psalm' : BOOKS[b].name) + (c ? ' ' + c : '') + (v ? ':' + v : '');
+const parseKey = k => { const [id, r] = k.split(' '), [c, v] = r.split(':').map(Number); return { b: BOOKS.findIndex(x => x.id === id), c, v }; };
+const keyOf = (b, c, v) => `${BOOKS[b].id} ${c}:${v}`;
+const partText = p => typeof p === 'string' ? p : p[0];
+const chapter = (b, c) => BOOKS[b]?.chapters[c - 1] || null;
+
+/* The words of verses `from` to `to` as one line. */
+const verseText = (b, c, from, to = from) => versesOf(b, c).filter(x => x.v >= from && x.v <= to).map(x => x.t).join(' ');
+function versesOf(b, c) {
+  const out = []; let at = null;
+  for (const block of chapter(b, c) || []) {
+    if ('ds'.includes(block[0])) continue;
+    let fresh = true;
+    for (const p of block.slice(1)) {
+      if (typeof p === 'number') { at = { v: p, t: '' }; out.push(at); fresh = true; }
+      else if (at) { at.t += (fresh && at.t ? ' ' : '') + partText(p); fresh = false; }
+    }
+  }
+  return out;
+}
+
+let saving = Promise.resolve();
+const save = () => (saving = saving.then(writeOwn).catch(fail));
+function fillOwn() { OWN = Object.assign({ version: 1, read: {}, marks: {}, days: {} }, OWN); }
+
+/* A streak may end today or yesterday: it is not lost until today is over. */
+function streak(days) {
+  const now = dayNo(S.today), n = [...new Set(days.map(dayNo))].filter(x => x <= now).sort((a, b) => a - b);
+  let best = 0, run = 0, last = null;
+  for (const d of n) { run = last !== null && d === last + 1 ? run + 1 : 1; best = Math.max(best, run); last = d; }
+  return { now: last !== null && now - last <= 1 ? run : 0, best, done: last === now };
+}
+function week(days) {
+  const now = dayNo(S.today), monday = now - (now + 3) % 7, done = new Set(days.map(dayNo));
+  return `<div class="week">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((l, i) => {
+    const on = done.has(monday + i) && monday + i <= now, t = monday + i === now;
+    return `<i class="${on ? 'on' : ''}${t ? ' now' : ''}" title="${['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'][i]}${on ? ', done' : ''}">${on ? ic('today', 'fill') : l}</i>`;
+  }).join('')}</div>`;
+}
+function daily() {
+  const list = DAILY.map(parseKey).filter(r => r.b >= 0 && chapter(r.b, r.c)), n = dayNo(S.today) - dayNo(CARDS.started);
+  return list[((n % list.length) + list.length) % list.length];
+}
+
+/* "john 3:16", "1 cor 13", "ps 23", "jude 5" */
+const ALIAS = { jn: 'JHN', jhn: 'JHN', mt: 'MAT', mk: 'MRK', mr: 'MRK', lk: 'LUK', php: 'PHP', phm: 'PHM', pm: 'PHM', sos: 'SNG', song: 'SNG', songofsongs: 'SNG', jas: 'JAS', jm: 'JAS', dt: 'DEU', jdg: 'JDG', jgs: 'JDG', rm: 'ROM', hb: 'HEB', rv: 'REV', gn: 'GEN', nm: 'NUM', lv: 'LEV', prv: 'PRO', '1jn': '1JN', '2jn': '2JN', '3jn': '3JN', jb: 'JOB', psalm: 'PSA', pss: 'PSA' };
+function parseRef(text) {
+  const m = text.trim().toLowerCase().replace(/[–—]/g, '-').match(/^((?:[1-3]|i{1,3})?\s*[a-z][a-z .]*?)\.?\s*(?:(\d{1,3})(?:\s*[:.\s]\s*(\d{1,3})(?:\s*-\s*(\d{1,3}))?)?)?$/);
+  if (!m) return null;
+  let name = m[1].replace(/^(i{1,3})\s+/, (_, i) => i.length + ' ').replace(/[\s.]/g, '');
+  const flat = BOOKS.map(b => b.name.toLowerCase().replace(/\s/g, ''));
+  let b = flat.indexOf(name);
+  if (b < 0 && ALIAS[name]) b = BOOKS.findIndex(x => x.id === ALIAS[name]);
+  if (b < 0 && name.length > 1) b = flat.findIndex(f => f.startsWith(name));
+  if (b < 0) return null;
+  let c = m[2] ? +m[2] : 0, v = m[3] ? +m[3] : 0, to = m[4] ? +m[4] : 0;
+  const last = BOOKS[b].chapters.length;
+  if (last === 1 && c && !v) { if (c > 1) v = c; c = 1; }
+  if (c > last) return null;
+  return { b, c, v, to: to > v ? to : 0 };
+}
+const refLabel = r => label(r.b, r.c, r.v) + (r.to ? '–' + r.to : '');
+
+/* ---------- views ---------- */
+const LINES = '<svg class="lines" viewBox="0 0 800 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M560-10c10 40 60 30 70 66s50 52 84 36 60 10 100 4M600-10c8 26 44 22 54 50s40 36 66 22 56-8 100-14M-10 150c36-6 30 26 14 46s14 40-14 60M-10 176c16 0 12 14 4 26s4 22-4 34M470 270c20-40 62-22 92-46s70-6 96-26 90 4 160-30M520 270c24-24 56-14 82-30s62 0 90-18 70 2 120-14"/></svg>';
+function vToday() {
+  const r = daily(), text = verseText(r.b, r.c, r.v), bible = streak(CARDS.bible), dev = streak(CARDS.devotion), day = OWN.days[S.today] || {};
+  const count = Object.values(OWN.read).reduce((n, l) => n + l.length, 0), all = BOOKS.reduce((n, b) => n + b.chapters.length, 0);
+  const next = LS.get('at', null), at = next ? parseKey(next + ':1') : null;
+  return `<div class="wrap"><h1>${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</h1>
+  <section class="verse" aria-label="Verse of the day">${LINES}<blockquote>${esc(text)}</blockquote><cite>${esc(label(r.b, r.c, r.v))}</cite>
+   <div class="acts"><button class="btn" data-go="${keyOf(r.b, r.c, r.v)}">${ic('book')}Read in context</button><button class="btn" data-copy="${keyOf(r.b, r.c, r.v)}">${ic('copy')}Copy</button></div></section>
+  <div class="two">
+   <section class="card"><div class="ch"><h2>Devotion</h2><span><b>${dev.now}</b> day streak · best ${dev.best}</span></div>${week(CARDS.devotion)}
+    <textarea id="dayText" aria-label="Your thoughts on today’s verse" placeholder="What stays with you from this verse? Only you can see this.">${esc(day.t || '')}</textarea>
+    <button class="btn ${dev.done ? '' : 'go'}" data-day="devotion" aria-pressed="${dev.done}">${dev.done ? ic('check') + 'Done today' : 'Finish today’s devotion'}</button></section>
+   <section class="card"><div class="ch"><h2>Bible reading</h2><span><b>${bible.now}</b> day streak · best ${bible.best}</span></div>${week(CARDS.bible)}
+    <div><p class="note" style="margin-bottom:8px">${many(count, 'chapter')} read of ${all.toLocaleString('en-US')}</p><div class="prog"><i style="width:${count / all * 100}%"></i></div></div>
+    <div class="grow"></div><p class="note">${bible.done ? 'You have read today.' : 'Marking a chapter as read checks in today.'}</p>
+    <div class="acts"><button class="btn ${bible.done ? '' : 'go'}" data-resume>${ic('book')}${at && at.b >= 0 ? 'Continue with ' + esc(label(at.b, at.c)) : 'Start reading'}</button>${bible.done ? `<button class="btn" data-day="bible" aria-pressed="true">${ic('check')}Done today</button>` : `<button class="btn" data-day="bible" aria-pressed="false">Check in</button>`}</div></section>
+  </div></div>`;
+}
+function vRead() {
+  const { b, c } = S, blocks = chapter(b, c), name = BOOKS[b].name;
+  if (!blocks) return `<article class="read"><header><small>${esc(name)}</small><h1>${esc(label(b, c))}</h1></header><p class="gone">This study carries only a few chapters. Try Psalm 23, Hebrews 11, John 1 or Genesis 1.</p></article>`;
+  let at = 0; const noted = new Set();
+  const last = {}; blocks.forEach((bl, i) => { let n = at; for (const p of bl.slice(1)) { if (typeof p === 'number') n = p; else if (!'ds'.includes(bl[0])) last[n] = i; } at = n; }); at = 0;
+  const html = blocks.map((bl, i) => {
+    const [k, ...parts] = bl;
+    if (k === 'b') return '<div class="gap"></div>';
+    if (k === 's') return `<h3>${esc(partText(parts[0] || ''))}</h3>`;
+    if (k === 'd') return `<p class="d">${parts.map(p => esc(partText(p))).join('')}</p>`;
+    let out = '', open = false;
+    const begin = num => { const m = OWN.marks[keyOf(b, c, at)] || {}; out += `<span class="v" data-v="${at}"${m.h ? ` data-h="${m.h}"` : ''}>${num ? `<sup>${at}</sup>` : ''}`; open = true; };
+    const end = () => { if (!open) return; const m = OWN.marks[keyOf(b, c, at)]; if (m && m.n && last[at] === i && !noted.has(at)) { noted.add(at); out += `<span class="nb" title="${esc(m.n)}">${ic('note')}</span>`; } out += '</span>'; open = false; };
+    for (const p of parts) {
+      if (typeof p === 'number') { const gap = open; end(); if (gap) out += ' '; at = p; begin(true); }
+      else { if (!open) begin(false); out += typeof p === 'string' ? esc(p) : `<span class="j">${esc(p[0])}</span>`; }
+    }
+    end();
+    return `<p class="${k === '1' ? 'q' : k === '2' ? 'q q2' : k === 'm' ? 'm' : 'p'}">${out}</p>`;
+  }).join('');
+  const done = isRead(b, c), next = step(1);
+  return `<article class="read${P.sans ? ' sans' : ''}${P.nums ? '' : ' nonum'}${P.red ? ' red' : ''}" style="--size:${LEVELS[P.level]}px;--measure:${Math.round(LEVELS[P.level] * 34)}px"><header><small>${esc(name)} · ${c} of ${BOOKS[b].chapters.length}</small><h1>${esc(label(b, c))}</h1></header>${html}
+  <div class="end"><button class="btn ${done ? '' : 'go'}" data-read aria-pressed="${done}">${ic('check')}${done ? 'Read' : 'Mark as read'}</button>${next ? `<button class="btn" data-next>${esc(label(next.b, next.c))}${ic('right')}</button>` : ''}</div></article>`;
+}
+const isRead = (b, c) => (OWN.read[BOOKS[b].id] || []).includes(c);
+function step(d) {
+  let { b, c } = S; c += d;
+  if (c < 1) { if (!b) return null; b--; c = BOOKS[b].chapters.length; }
+  if (c > BOOKS[b].chapters.length) { b++; c = 1; if (!BOOKS[b]) return null; }
+  return { b, c };
+}
+
+/* search: every word has to be in the verse; the exact phrase comes first */
+let INDEX = null;
+const fold = s => s.toLowerCase().replace(/[’‘]/g, "'").replace(/[“”]/g, '"');
+function index() {
+  if (!INDEX) { INDEX = []; BOOKS.forEach((b, bi) => b.chapters.forEach((_, ci) => versesOf(bi, ci + 1).forEach(x => INDEX.push({ b: bi, c: ci + 1, v: x.v, t: x.t, f: fold(x.t) })))); }
+  return INDEX;
+}
+const MOST = 200;
+function find(q) {
+  const phrase = fold(q.trim()).replace(/\s+/g, ' '), words = phrase.split(' ').filter(Boolean);
+  if (phrase.length < 2) return null;
+  const mid = BOOKS.findIndex(b => b.id === 'MAT'), inPart = x => S.part === 'all' || (S.part === 'old') === (x.b < mid);
+  const starts = w => new RegExp('(?<![\\p{L}])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'u'), rx = words.map(starts), whole = starts(phrase), first = [], rest = [];
+  for (const x of index()) if (inPart(x)) { if (whole.test(x.f)) first.push(x); else if (words.length > 1 && rx.every(r => r.test(x.f))) rest.push(x); }
+  return { list: first.concat(rest), rx: first.length && words.length > 1 ? [whole, ...rx] : rx, whole };
+}
+function marked(x, r) {
+  const use = r.whole.test(x.f) ? [r.whole] : r.rx, cuts = [];
+  for (const one of use) for (const m of x.f.matchAll(new RegExp(one.source, 'gu'))) cuts.push([m.index, m.index + m[0].length]);
+  cuts.sort((a, b) => a[0] - b[0]); let out = '', at = 0;
+  for (const [a, z] of cuts) { if (a < at) continue; out += esc(x.t.slice(at, a)) + '<mark>' + esc(x.t.slice(a, z)) + '</mark>'; at = z; }
+  return out + esc(x.t.slice(at));
+}
+function vSearch() {
+  return `<div class="wrap"><label class="find">${ic('search')}<input id="q" type="text" placeholder="Words, or a passage like John 3:16" aria-label="Search the Bible" autocomplete="off" spellcheck="false" value="${esc(S.q)}"></label><div id="found">${found()}</div></div>`;
+}
+function found() {
+  const ref = parseRef(S.q), r = find(S.q);
+  const chips = (n = '') => `<div class="chips">${[['all', 'Whole Bible'], ['old', 'Old Testament'], ['new', 'New Testament']].map(([k, l]) => `<button class="chip" data-part="${k}" aria-pressed="${S.part === k}">${l}</button>`).join('')}<span>${n}</span></div>`;
+  if (!r) return `<div class="empty">Search ${BOOKS.length} books for a word or a phrase,<br>or type a passage to go straight to it.</div>`;
+  const go = ref && ref.c ? `<button class="res" data-go="${keyOf(ref.b, ref.c, ref.v || 1)}"><b>Go to ${esc(refLabel(ref))}</b>${esc((ref.v ? verseText(ref.b, ref.c, ref.v, ref.to || ref.v) : verseText(ref.b, ref.c, 1)).slice(0, 220))}</button>` : '';
+  const n = r.list.length;
+  if (!n) return chips() + (go || `<div class="empty">No verse has “${esc(S.q.trim())}”.${S.part === 'all' ? '' : '<br>Try the whole Bible.'}</div>`);
+  return chips(n > MOST ? `First ${MOST} of ${many(n, 'verse')}` : many(n, 'verse')) + go + r.list.slice(0, MOST).map(x => `<button class="res" data-go="${keyOf(x.b, x.c, x.v)}"><b>${esc(label(x.b, x.c, x.v))}</b>${marked(x, r)}</button>`).join('');
+}
+function vSaved() {
+  const marks = Object.entries(OWN.marks).map(([k, m]) => ({ k, m, r: parseKey(k) })).filter(x => x.r.b >= 0 && (S.kind === 'all' || (S.kind === 'notes' ? x.m.n : S.kind === 'marks' ? x.m.h : false)));
+  marks.sort((a, b) => (b.m.t || 0) - (a.m.t || 0));
+  const days = S.kind === 'all' || S.kind === 'days' ? Object.entries(OWN.days).filter(([, d]) => d.t && d.t.trim()).sort((a, b) => b[0].localeCompare(a[0])) : [];
+  const chips = `<div class="chips" style="margin-top:0">${[['all', 'All'], ['marks', 'Highlights'], ['notes', 'Notes'], ['days', 'Devotions']].map(([k, l]) => `<button class="chip" data-kind="${k}" aria-pressed="${S.kind === k}">${l}</button>`).join('')}</div>`;
+  const row = ({ k, m, r }) => `<div class="row"><button class="res" data-go="${k}"><b>${esc(label(r.b, r.c, r.v))}</b><span class="mk"${m.h ? ` style="background:var(--h${m.h})"` : ''}>${esc(verseText(r.b, r.c, r.v) || 'Not in this study')}</span>${m.n ? `<em>${esc(m.n)}</em>` : ''}</button><button class="pb" data-drop="${k}" aria-label="Remove ${esc(label(r.b, r.c, r.v))}">${ic('trash')}</button></div>`;
+  const past = ([d, x]) => { const r = x.r ? parseKey(x.r) : null; return `<div class="row"><button class="res" ${r ? `data-go="${x.r}"` : ''}><b>${new Date(d + 'T12:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' })}${r ? ' · ' + esc(label(r.b, r.c, r.v)) : ''}</b><em style="color:var(--fg);margin:0">${esc(x.t)}</em></button><button class="pb" data-dropday="${d}" aria-label="Remove this devotion">${ic('trash')}</button></div>`; };
+  const body = marks.map(row).join('') + days.map(past).join('');
+  return `<div class="wrap"><h1>Saved</h1>${chips}${body || `<div class="empty">${{ all: 'Nothing saved yet.<br>Click a verse while reading to highlight it or add a note.', marks: 'No highlights yet.<br>Click a verse while reading, then choose a colour.', notes: 'No notes yet.<br>Click a verse while reading, then choose Note.', days: 'No devotions yet.<br>What you write on Today is kept here.' }[S.kind]}</div>`}</div>`;
+}
+
+const scroll = $('#scroll');
+function render(top = null) {
+  const y = scroll.scrollTop;
+  scroll.innerHTML = { today: vToday, read: vRead, search: vSearch, saved: vSaved }[S.view]();
+  scroll.scrollTop = top === null ? y : top;
+  $('#pts').innerHTML = VIEWS.map(([k, l, i]) => `<button class="pt" data-view="${k}" aria-pressed="${S.view === k}" aria-label="${l}">${ic(i)}<span>${l}</span></button>`).join('');
+  $('#pmT').textContent = label(S.b, S.c); $('#pmS').textContent = isRead(S.b, S.c) ? 'Read' : 'Find a passage';
+  $('#bPrev').disabled = !step(-1); $('#bNext').disabled = !step(1);
+  paintSel();
+}
+function setView(v) {
+  flushDay(); closeSheet(); S.sel.clear(); S.view = v; render(0);
+  if (v === 'search') $('#q').focus(); else scroll.focus({ preventScroll: true });
+}
+function goTo(r, seek = true) {
+  flushDay(); closeSheet(); S.sel.clear(); S.view = 'read'; S.b = r.b; S.c = r.c || 1; LS.set('at', `${BOOKS[S.b].id} ${S.c}`); LS.set('top', 0);
+  render(0); scroll.focus({ preventScroll: true });
+  if (!r.v || !seek) return;
+  const all = $$('.v').filter(e => +e.dataset.v >= r.v && +e.dataset.v <= (r.to || r.v)); if (!all.length) return;
+  if (r.v > 1) all[0].scrollIntoView({ block: 'center' });
+  all.forEach(e => e.classList.add('seek'));
+}
+const goStep = d => { const n = step(d); if (n) goTo(n); };
+
+/* ---------- actions ---------- */
+let toastT;
+function toast(text, undo) {
+  const t = $('#toast'); t.textContent = text;
+  if (undo) { const b = document.createElement('button'); b.textContent = 'Undo'; b.onclick = () => { t.classList.remove('on'); undo(); }; t.append(b); }
+  t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), undo ? 5000 : 2200);
+}
+async function checkDay(which, on) { try { await checkIn(which, on); return true; } catch (e) { fail(e); return false; } }
+async function toggleRead() {
+  const id = BOOKS[S.b].id, name = label(S.b, S.c), was = isRead(S.b, S.c), list = (OWN.read[id] || []).filter(c => c !== S.c);
+  OWN.read[id] = was ? list : list.concat(S.c).sort((a, b) => a - b); save();
+  if (!was && !streak(CARDS.bible).done && await checkDay('bible', true)) toast(`${name} read · ${streak(CARDS.bible).now} day streak`);
+  else toast(was ? `${name} is no longer marked as read` : `${name} read`);
+  render();
+}
+async function toggleDay(which) {
+  flushDay(); const on = !streak(CARDS[which]).done; if (!await checkDay(which, on)) return;
+  toast(on ? `${which === 'bible' ? 'Bible reading' : 'Devotion'} done · ${streak(CARDS[which]).now} day streak` : 'Today’s check-in is taken back'); render();
+}
+// What is being written is saved a moment after the last key, and before leaving.
+let dayT = 0;
+function flushDay() {
+  if (!dayT) return; clearTimeout(dayT); dayT = 0;
+  const box = $('#dayText'); if (!box) return;
+  if (box.value.trim()) { const r = daily(); OWN.days[S.today] = { r: keyOf(r.b, r.c, r.v), t: box.value }; } else delete OWN.days[S.today];
+  save();
+}
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); } catch (e) {
+    const t = document.createElement('textarea'); t.value = text; document.body.append(t); t.select(); document.execCommand('copy'); t.remove();
+  }
+  toast('Copied');
+}
+const quote = (b, c, vs) => {
+  // Neighbours are written as one range: 1–3, 7
+  const runs = []; for (const v of vs) { const l = runs.at(-1); if (l && l[1] === v - 1) l[1] = v; else runs.push([v, v]); }
+  return `${vs.map(v => verseText(b, c, v)).join(' ')}\n${label(b, c)}:${runs.map(([a, z]) => a === z ? a : a + '–' + z).join(', ')} (WEB)`;
+};
+const chosen = () => [...S.sel].sort((a, b) => a - b);
+function paintSel() {
+  $$('.v').forEach(e => e.classList.toggle('sel', S.sel.has(+e.dataset.v)));
+  const box = $('#tools'), vs = chosen(); box.hidden = S.view !== 'read' || !vs.length; if (box.hidden) return;
+  const m = vs.map(v => OWN.marks[keyOf(S.b, S.c, v)] || {}), same = m.every(x => x.h === m[0].h) ? m[0].h : 0;
+  box.innerHTML = `<b>${esc(quote(S.b, S.c, vs).split('\n').at(-1).replace(' (WEB)', ''))}</b>${[['1', 'Yellow'], ['2', 'Green'], ['3', 'Blue'], ['4', 'Pink']].map(([h, n]) => `<button class="dot" style="background:var(--h${h})" data-h="${h}" aria-label="${n} highlight" aria-pressed="${same === +h}"></button>`).join('')}<button class="btn" data-t="note">Note</button><button class="btn" data-t="copy">Copy</button><button class="pb" data-t="none" aria-label="Choose nothing">${ic('close')}</button>`;
+}
+function mark(h) {
+  const keys = chosen().map(v => keyOf(S.b, S.c, v)), off = keys.every(k => OWN.marks[k]?.h === h);
+  for (const k of keys) { const m = { ...OWN.marks[k], h: off ? undefined : h, t: Date.now() }; if (m.h || m.n) OWN.marks[k] = m; else delete OWN.marks[k]; }
+  save(); if (!off) S.sel.clear(); render();
+}
+function openNote() {
+  const v = chosen()[0], k = keyOf(S.b, S.c, v), m = OWN.marks[k] || {};
+  openSheet(`<div class="sr"><b>${esc(label(S.b, S.c, v))}</b></div><textarea id="noteText" aria-label="Note" placeholder="Write a note">${esc(m.n || '')}</textarea><div class="sf">${m.n ? '<button class="btn" id="noteDrop">Delete</button>' : ''}<button class="btn" id="noteNo">Cancel</button><button class="btn go" id="noteYes">Save</button></div>`);
+  const put = n => { const x = { ...m, n: n || undefined, t: Date.now() }; if (x.h || x.n) OWN.marks[k] = x; else delete OWN.marks[k]; save(); closeSheet(); S.sel.clear(); render(); toast(n ? 'Note saved' : 'Note deleted'); };
+  const box = $('#noteText'); box.focus();
+  $('#noteYes').onclick = () => box.value.trim() ? put(box.value.trim()) : m.n ? put('') : closeSheet();
+  $('#noteNo').onclick = closeSheet; if (m.n) $('#noteDrop').onclick = () => put('');
+  box.onkeydown = e => { if (e.key === 'Enter' && e.ctrlKey) $('#noteYes').click(); };
+}
+
+/* sheet: books, then chapters; typing a passage and Enter goes straight there */
+const sheet = $('#sheet');
+function openSheet(html) { closeMenu(); sheet.innerHTML = html; sheet.classList.add('on'); }
+function closeSheet() { if (sheet.contains(document.activeElement)) scroll.focus({ preventScroll: true }); sheet.classList.remove('on'); sheet.innerHTML = ''; $('#pm').setAttribute('aria-expanded', 'false'); }
+function openFind(book = null) {
+  openSheet(`<div class="sr">${ic('search')}<input id="ref" type="text" aria-label="Go to a passage" placeholder="Go to, for example John 3:16" autocomplete="off" spellcheck="false"></div><div class="sl" id="sl"></div>`);
+  $('#pm').setAttribute('aria-expanded', 'true');
+  const box = $('#ref'), list = $('#sl'); let at = book;
+  const draw = () => {
+    const q = box.value.trim(), r = q ? parseRef(q) : null, flat = q.toLowerCase().replace(/\s/g, '');
+    if (r && r.c) { list.innerHTML = `<button class="res" data-go="${keyOf(r.b, r.c, r.v || 1)}"><b>${esc(refLabel(r))}</b>${esc(verseText(r.b, r.c, r.v || 1, r.to || r.v || 1).slice(0, 240))}</button>`; return; }
+    if (!q && at !== null) {
+      const b = BOOKS[at]; list.innerHTML = `<h3><button data-back style="color:var(--acc);font:inherit;text-transform:inherit;letter-spacing:inherit">All books</button> · ${esc(b.name)}</h3><div class="nums">${b.chapters.map((_, i) => `<button data-c="${i + 1}" class="${isRead(at, i + 1) ? 'done' : ''}${at === S.b && i + 1 === S.c ? ' cur' : ''}"${isRead(at, i + 1) ? ' title="Read"' : ''}>${i + 1}</button>`).join('')}</div>`; list.scrollTop = 0; return;
+    }
+    const mid = BOOKS.findIndex(b => b.id === 'MAT'), hit = BOOKS.map((b, i) => ({ b, i })).filter(x => !q || x.b.name.toLowerCase().replace(/\s/g, '').includes(flat) || (r && r.b === x.i));
+    const grid = (t, l) => l.length ? `<h3>${t}</h3><div class="books">${l.map(x => `<button data-b="${x.i}" class="${x.i === S.b ? 'cur' : ''}">${esc(x.b.name)}</button>`).join('')}</div>` : '';
+    list.innerHTML = grid('Old Testament', hit.filter(x => x.i < mid)) + grid('New Testament', hit.filter(x => x.i >= mid)) || '<div class="empty">No book or passage by that name.</div>';
+  };
+  draw(); box.focus(); box.oninput = draw;
+  box.onkeydown = e => { if (e.key !== 'Enter') return; const r = parseRef(box.value); if (r && r.c) goTo(r); else { const b = $('[data-b]', list); if (b) b.click(); } };
+  list.onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.b) { at = +b.dataset.b; box.value = ''; if (BOOKS[at].chapters.length === 1) goTo({ b: at, c: 1 }); else { draw(); box.focus(); } }
+    else if (b.dataset.c) goTo({ b: at, c: +b.dataset.c }); else if ('back' in b.dataset) { at = null; draw(); box.focus(); }
+    else if (b.dataset.go) { const r = parseRef(box.value) || parseKey(b.dataset.go); goTo(r); }
+  };
+}
+
+/* ---------- menus ---------- */
+let menu = null;
+function closeMenu() { if (!menu) return; menu.el.remove(); menu.from.setAttribute('aria-expanded', 'false'); menu = null; }
+function openMenu(from, items) {
+  closeMenu(); closeSheet(); const el = document.createElement('div'); el.className = 'menu glass'; el.setAttribute('role', 'menu');
+  el.innerHTML = items.map((it, i) => it === '-' ? '<div class="msep"></div>' : it.header ? `<div class="mi hd">${esc(it.header)}</div>` : `<button class="mi${it.off ? ' dis' : ''}" role="menuitem" data-i="${i}"${it.off ? ' disabled' : ''}><span class="ck">${it.on ? '✓' : ''}</span><span class="lb">${esc(it.label)}</span>${it.kbd ? `<span class="kb">${it.kbd}</span>` : ''}</button>`).join('');
+  document.body.append(el); const r = from.getBoundingClientRect();
+  el.style.left = clamp(r.left, 8, Math.max(8, innerWidth - el.offsetWidth - 8)) + 'px'; el.style.top = r.bottom + 4 + 'px'; el.style.maxHeight = innerHeight - r.bottom - 12 + 'px';
+  el.onclick = e => { const b = e.target.closest('[data-i]'); if (b) { const it = items[+b.dataset.i]; closeMenu(); it.run(); } };
+  from.setAttribute('aria-expanded', 'true'); menu = { el, from };
+}
+const look = (k, v) => { P[k] = v; LS.set('look', P); render(); };
+const size = d => look('level', clamp(P.level + d, 0, LEVELS.length - 1));
+const MENUS = {
+  bible: () => [{ label: 'Go to a passage…', kbd: '/', run: () => openFind() }, { label: 'Search…', kbd: 'Ctrl+F', run: () => setView('search') }, '-',
+    { label: 'Previous chapter', kbd: '←', off: !step(-1), run: () => goStep(-1) }, { label: 'Next chapter', kbd: '→', off: !step(1), run: () => goStep(1) },
+    { label: `Mark ${label(S.b, S.c)} as read`, on: isRead(S.b, S.c), off: !chapter(S.b, S.c), run: toggleRead }, '-',
+    { label: 'Clear chapters read…', off: !Object.values(OWN.read).some(l => l.length), run: () => { const was = OWN.read; OWN.read = {}; save(); render(); toast('Ready to read through again', () => { OWN.read = was; save(); render(); }); } }, '-',
+    { label: 'Close window', kbd: 'Ctrl+W', run: closeWindow }],
+  text: () => [{ label: 'Larger', kbd: 'Ctrl++', off: P.level === LEVELS.length - 1, run: () => size(1) }, { label: 'Smaller', kbd: 'Ctrl+−', off: !P.level, run: () => size(-1) }, '-',
+    { label: 'Serif', on: !P.sans, run: () => look('sans', false) }, { label: 'Sans serif', on: P.sans, run: () => look('sans', true) }, '-',
+    { label: 'Verse numbers', on: P.nums, run: () => look('nums', !P.nums) }, { label: 'Words of Jesus in red', on: P.red, run: () => look('red', !P.red) }],
+  view: () => [...VIEWS.map(([k, l], i) => ({ label: l, on: S.view === k, kbd: i + 1, run: () => setView(k) })), '-',
+    ...['light', 'dark', 'system'].map(t => ({ label: { light: 'Light', dark: 'Dark', system: 'Match system' }[t], on: P.theme === t, run: () => { P.theme = t; LS.set('look', P); applyTheme(); } })), '-',
+    { label: 'Full screen', kbd: 'F11', run: toggleFull }],
+  all: () => [...MENUS.bible().slice(0, -2), { header: 'Text' }, ...MENUS.text(), { header: 'View' }, ...MENUS.view()]
+};
+const bars = () => $$('.top [data-menu]').filter(b => b.offsetWidth);
+$('#top').addEventListener('click', e => { const b = e.target.closest('[data-menu]'); if (b) menu && menu.from === b ? closeMenu() : openMenu(b, MENUS[b.dataset.menu]()); });
+$('#top').addEventListener('mouseover', e => { const b = e.target.closest('[data-menu]'); if (b && menu && menu.from !== b) openMenu(b, MENUS[b.dataset.menu]()); });
+$('#top').addEventListener('wheel', e => { scroll.scrollTop += e.deltaY; }, { passive: true });
+document.addEventListener('mousedown', e => {
+  if (menu && !e.target.closest('.menu,[data-menu]')) closeMenu();
+  if (sheet.classList.contains('on') && !e.target.closest('#sheet,#pm,#tools,.menu')) closeSheet();
+});
+
+/* ---------- events ---------- */
+scroll.addEventListener('click', e => {
+  const t = e.target, b = t.closest('button');
+  if (b) {
+    const d = b.dataset;
+    if (d.go) goTo(parseKey(d.go)); else if (d.copy) { const r = parseKey(d.copy); copy(quote(r.b, r.c, [r.v])); }
+    else if (d.day) toggleDay(d.day); else if ('resume' in d) goTo(S, false); else if ('read' in d) toggleRead(); else if ('next' in d) goStep(1);
+    else if (d.part) { S.part = d.part; $('#found').innerHTML = found(); } else if (d.kind) { S.kind = d.kind; render(); }
+    else if (d.drop) { const was = OWN.marks[d.drop]; delete OWN.marks[d.drop]; save(); render(); toast('Removed', () => { OWN.marks[d.drop] = was; save(); render(); }); }
+    else if (d.dropday) { const was = OWN.days[d.dropday]; delete OWN.days[d.dropday]; save(); render(); toast('Removed', () => { OWN.days[d.dropday] = was; save(); render(); }); }
+    return;
+  }
+  const v = t.closest('.v');
+  if (v && !String(getSelection())) { const n = +v.dataset.v; if (e.shiftKey && S.sel.size) { const l = chosen(), a = Math.min(l[0], n), z = Math.max(l.at(-1), n); for (let i = a; i <= z; i++) S.sel.add(i); } else if (!S.sel.delete(n)) S.sel.add(n); paintSel(); }
+  else if (S.sel.size && !String(getSelection())) { S.sel.clear(); paintSel(); }
+});
+let findT;
+scroll.addEventListener('input', e => {
+  if (e.target.id === 'q') { S.q = e.target.value; clearTimeout(findT); findT = setTimeout(() => { const f = $('#found'); if (f) f.innerHTML = found(); }, 120); }
+  if (e.target.id === 'dayText') { clearTimeout(dayT); dayT = setTimeout(flushDay, 500); }
+});
+scroll.addEventListener('keydown', e => { if (e.target.id === 'q' && e.key === 'Enter') { const r = parseRef(S.q), first = $('#found [data-go]'); if (r && r.c) goTo(r); else if (first) first.click(); } });
+let topT; scroll.addEventListener('scroll', () => { if (S.view !== 'read') return; clearTimeout(topT); topT = setTimeout(() => { if (S.view === 'read') LS.set('top', scroll.scrollTop); }, 300); }, { passive: true });
+$('#tools').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.h) mark(+b.dataset.h); else if (b.dataset.t === 'note') openNote(); else { if (b.dataset.t === 'copy') copy(quote(S.b, S.c, chosen())); S.sel.clear(); paintSel(); } });
+$('#pts').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) b.dataset.view === 'read' && S.view !== 'read' ? resume() : setView(b.dataset.view); });
+$('#pm').onclick = () => sheet.classList.contains('on') ? closeSheet() : openFind(S.b);
+$('#bPrev').onclick = () => goStep(-1); $('#bNext').onclick = () => goStep(1);
+function resume() { const y = LS.get('top', 0); setView('read'); scroll.scrollTop = y; }
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey && !e.altKey) {
+    if (e.key === '+' || e.key === '=') { e.preventDefault(); size(1); } else if (e.key === '-') { e.preventDefault(); size(-1); } else if (e.key === '0') { e.preventDefault(); look('level', 2); }
+    else if (e.key === 'f') { e.preventDefault(); setView('search'); $('#q').select(); } return;
+  }
+  if (e.key === 'Escape') { if (menu) closeMenu(); else if (sheet.classList.contains('on')) closeSheet(); else if (S.sel.size) { S.sel.clear(); paintSel(); } else if (document.body.classList.contains('fs')) toggleFull(); return; }
+  if (menu && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { const l = bars(), i = l.indexOf(menu.from); if (i >= 0) openMenu(l[(i + (e.key === 'ArrowRight' ? 1 : l.length - 1)) % l.length], MENUS[l[(i + (e.key === 'ArrowRight' ? 1 : l.length - 1)) % l.length].dataset.menu]()); e.preventDefault(); return; }
+  if (menu || e.altKey || e.metaKey || e.target.closest('input,textarea')) return;
+  if ('1234'.includes(e.key)) { e.preventDefault(); e.key === '2' && S.view !== 'read' ? resume() : setView(VIEWS[e.key - 1][0]); }
+  else if (e.key === '/') { e.preventDefault(); openFind(); }
+  else if (S.view === 'read' && e.key === 'ArrowLeft') goStep(-1); else if (S.view === 'read' && e.key === 'ArrowRight') goStep(1);
+});
+
+/* A new day, or a check-in made on the desktop card, shows as soon as we are looked at. */
+async function look2() {
+  const t = dayKey(), was = JSON.stringify(CARDS), turned = t !== S.today; if (turned) { flushDay(); S.today = t; }
+  await refreshCards(); if ((turned || JSON.stringify(CARDS) !== was) && !dayT && S.view === 'today' && document.activeElement?.id !== 'dayText') render();
+}
+addEventListener('focus', () => look2().catch(fail)); setInterval(() => { if (dayKey() !== S.today) look2().catch(fail); }, 30e3);
+addEventListener('pagehide', flushDay);
+
+/* ---------- window ---------- */
+const mq = matchMedia('(prefers-color-scheme: dark)');
+const applyTheme = () => { document.documentElement.dataset.theme = P.theme === 'system' ? (mq.matches ? 'dark' : 'light') : P.theme; };
+mq.addEventListener('change', applyTheme); applyTheme();
+const win = $('#win'), desk = $('#desk');
+let R = LS.get('rect', null), maxed = LS.get('max', false);
+const preset = (w, h) => ({ x: Math.round((desk.clientWidth - w) / 2), y: Math.round((desk.clientHeight - h) / 2), w, h });
+const standard = () => preset(Math.max(360, Math.min(940, desk.clientWidth - 48)), Math.max(300, Math.min(700, desk.clientHeight - 48)));
+function place() {
+  const full = maxed || document.body.classList.contains('fs'), W = desk.clientWidth, H = desk.clientHeight; R = R || standard();
+  if (!full) { R.w = clamp(R.w, Math.min(360, W), W); R.h = clamp(R.h, Math.min(300, H), H); R.x = clamp(R.x, 0, W - R.w); R.y = clamp(R.y, 0, H - R.h); }
+  const r = full ? { x: 0, y: 0, w: W, h: H } : R; Object.assign(win.style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px' });
+  win.classList.toggle('max', full); $('#hud').textContent = `${Math.round(r.w)} × ${Math.round(r.h)}`; LS.set('rect', R); LS.set('max', maxed);
+}
+function toggleFull() { document.body.classList.toggle('fs'); place(); }
+function closeWindow() { win.classList.add('hide'); }
+$('#wMin').onclick = $('#wX').onclick = closeWindow; $('#wMax').onclick = () => { maxed = !maxed; place(); }; $('#chip').onclick = () => win.classList.toggle('hide');
+$$('.tbar [data-p]').forEach(b => b.onclick = () => { win.classList.remove('hide'); const p = b.dataset.p; maxed = p === 'fill'; if (!maxed) R = p === 'min' ? preset(360, 300) : p === 'compact' ? preset(640, 440) : standard(); place(); });
+for (const d of ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw']) { const h = document.createElement('i'); h.className = 'rz'; h.dataset.d = d; win.append(h); }
+win.addEventListener('pointerdown', e => {
+  const h = e.target.closest('.rz'), move = e.target.closest('.top') && !e.target.closest('button'); if (e.button || (!h && !move)) return;
+  const x0 = e.clientX, y0 = e.clientY, o = { ...R }, d = h ? h.dataset.d : ''; let on = false;
+  const go = v => {
+    const dx = v.clientX - x0, dy = v.clientY - y0; if (!on && Math.hypot(dx, dy) < 4) return;
+    if (!on && move && maxed) { maxed = false; o.x = v.clientX - o.w * v.clientX / desk.clientWidth; o.y = 0; } on = true;
+    R = move ? { ...o, x: o.x + dx, y: o.y + dy } : { x: d.includes('w') ? Math.min(o.x + dx, o.x + o.w - 360) : o.x, y: d.includes('n') ? Math.min(o.y + dy, o.y + o.h - 300) : o.y, w: Math.max(360, o.w + (d.includes('e') ? dx : d.includes('w') ? -dx : 0)), h: Math.max(300, o.h + (d.includes('s') ? dy : d.includes('n') ? -dy : 0)) }; place();
+  };
+  const stop = () => { removeEventListener('pointermove', go); removeEventListener('pointerup', stop); }; addEventListener('pointermove', go); addEventListener('pointerup', stop);
+});
+$('#top').addEventListener('dblclick', e => { if (!e.target.closest('button')) { maxed = !maxed; place(); } });
+addEventListener('resize', place); addEventListener('keydown', e => { if (e.key === 'F11') { e.preventDefault(); toggleFull(); } }); place();
+
+/* ---------- begin ---------- */
+openData().then(() => {
+  fillOwn(); const at = LS.get('at', null), r = at ? parseKey(at + ':1') : daily(); if (r.b >= 0) { S.b = r.b; S.c = clamp(r.c, 1, BOOKS[r.b].chapters.length); }
+  const asked = start && parseRef(start); if (asked) goTo(asked); else render(0);
+}).catch(e => { scroll.innerHTML = `<div class="empty">The Bible could not be opened.<br>${esc(e.message)}</div>`; });
+})();</script></body></html>

@@ -99,15 +99,15 @@ unless it is.
   local action model (Ollama + FunctionGemma), and verification, implemented
   as the `0.0.6` foundation.
 - **A bootable preview**, built as an experiment. It installs from an ISO into a
-  virtual machine, then logs in to an Essential desktop and runs all twenty-three
-  app studies in real windows. Six of them work on real data. It is not a release,
+  virtual machine, then logs in to an Essential desktop and runs all twenty-four
+  app studies in real windows. Eleven of them work on real data. It is not a release,
   it has never run on a real computer, and its code is not published yet.
   → [ADR 0012](docs/decisions/0012-bootable-preview-spike.md) and
-  [screenshots](https://luishowin.github.io/essential-os/#preview)
+  [screenshots](https://luishowin.github.io/essential-os/tour/)
 - **Essential Desktop**, a real Fedora + KDE Plasma assembly: shell, app
   presentation, visual language, energy policy and interaction model.
   → `Labs/essential-desktop` (private working tree)
-- **Twenty-six single-file UI prototypes**: twenty-three applications, a desktop
+- **Twenty-seven single-file UI prototypes**: twenty-four applications, a desktop
   shell, the SLATE keyboard study and the battery glyph study. They are browser
   mockups, not shipped software.
   → [`prototypes/`](prototypes/) and the
@@ -195,7 +195,7 @@ docs/          the record: vision, architecture, decisions, research
 prototypes/    hosted single-file application, desktop, hardware and UI studies
 skills/        the Essential OS app skill for Claude
 contract/      language-neutral interface schemas and conformance fixtures
-site/          the one-page project site, the Sprite guide and its fact sheet
+site/          the five-page project site, the Sprite guide and its fact sheet
 worker/        the Cloudflare proxy that holds the Fireworks key
 src/           why there is no implementation here
 ```
@@ -223,7 +223,7 @@ src/           why there is no implementation here
   advisory](https://github.com/luishowin/essential-os/security/advisories/new),
   never a public issue. See [`SECURITY.md`](SECURITY.md).
 - **Compute, testing, critique, documentation and translation:** listed in
-  [chapter 011](https://luishowin.github.io/essential-os/#011-support).
+  [the About page](https://luishowin.github.io/essential-os/about/#help).
 
 ---
 

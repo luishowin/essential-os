@@ -721,8 +721,8 @@ Decisions should be documented in the architecture decision record system and sh
 | Sam implementation | Prototype on one Fedora workstation |
 | Desktop UI discovery | In progress, approximately 20% by current owner estimate |
 | Design system | In progress |
-| First-party application ecosystem | Planned; 23 application UI mockups, not native implementations. Six work on real data, in the bootable preview only |
-| UI prototype collection | 26 current studies: 23 apps, desktop shell and 2 hardware/UI studies; see [tracker](status.md) |
+| First-party application ecosystem | Planned; 24 application UI mockups, not native implementations. Eleven work on real data, in the bootable preview only |
+| UI prototype collection | 27 current studies: 24 apps, desktop shell and 2 hardware/UI studies; see [tracker](status.md) |
 | Essential Store, sample media and expanded toolkit | Planned |
 | Public site and Sprite guide | Published; guide is separate from Sam and Ida |
 | RPM packaging and DNF installation | Planned |

@@ -1,6 +1,6 @@
 # Website, support and public communication
 
-**Status:** Active · **Date:** 2026-10-27 · **Updated:** 2026-11-14
+**Status:** Active · **Date:** 2026-10-27 · **Updated:** 2026-12-19
 
 ## Website job
 
@@ -21,6 +21,34 @@ The live site is published from [`site/`](../../site/) at
 - Privacy and security: what is and is not collected; how to report a
   vulnerability.
 - Contact / updates: one sustainable route to follow the project.
+
+### The five pages (2026-12-19)
+
+The site is for someone who has never used Linux. Each page has one job:
+
+| Page | Job |
+|---|---|
+| Home | What it is, in one look |
+| Tour | The system running, from setup to dark mode, then Sam, Ida and recovery |
+| Apps | All 24 apps, filtered by what works. Each opens its browser demo |
+| Progress | What works, what is missing, measurements, stages, the path to 2030 |
+| About | Why, SLATE, common questions, how to help, reporting a problem, links for builders |
+
+Rules that keep it honest:
+
+- Four labels, one meaning each: **Works today** (real data in the preview),
+  **Concept** (an interface study), **Planned** and **Idea**.
+- A screenshot means the software ran. A concept gets an icon, not a screenshot.
+- Photographs are the maker's own, landscapes and plants only, also inside
+  screenshots. Names, notes and files in screenshots are made up.
+- Architecture, Rust and the trust model are links to this repository, not chapters.
+- No fonts, scripts or trackers from other companies. The one exception is the
+  Sprite chat, which the About page explains.
+- Links to the old one-page chapters, such as `#010-built`, are forwarded by
+  `site/theme.js`. Keep the list: the deployed Sprite Worker still sends them.
+
+When a status changes, update Home, Apps, Progress, `site/sprite.md` and
+[the build tracker](../status.md) together.
 
 ### When a preview exists
 **2026-12-16:** a preview exists but is not published, so the site shows it, its
@@ -45,8 +73,8 @@ release notes and a feedback link.
 - [ ] Page is accessible by keyboard and supports readable zoom.
 - [ ] Text is clear about the current maturity (concept, developer preview,
   alpha, beta or stable).
-- [x] Screenshots match a real build or are clearly marked conceptual. (2026-12-16:
-  all are from the running preview, in `site/preview/`.)
+- [x] Screenshots match a real build or are clearly marked conceptual. (2026-12-19:
+  all are from the running preview, in `site/img/`.)
 - [ ] External fonts/assets have redistribution licences; tracking scripts are
   avoided unless necessary and disclosed.
 - [ ] Domain renewal, DNS, HTTPS and account recovery details are recorded
@@ -113,7 +141,7 @@ influence, a support contract, a guaranteed reply, or a say in decisions.
 Non-money offers published as real today: build or run Ida Core and report
 results; lend a Fedora or KDE test machine or VM; GPU time for model evaluations
 once the suite exists; donated inference credits; UX critique using the
-twenty-six interface studies; documentation, translations and issue triage.
+twenty-seven interface studies; documentation, translations and issue triage.
 
 ## Sprite, the site guide
 
@@ -138,7 +166,7 @@ Operational rules that belong to this policy:
 ## Private vulnerability reporting
 
 Private vulnerability reporting is **enabled** on the repository (2026-11-14),
-so the advisory link in `SECURITY.md` and on the support chapter works. Keep it
+so the advisory link in `SECURITY.md` and on the About page works. Keep it
 enabled. If it is ever disabled, both documents fall back to a public issue
 titled `Private security contact request` with no technical detail.
 
