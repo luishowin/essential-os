@@ -12,7 +12,7 @@ build step, no external dependencies. Open the file directly in a browser.
 
 The status of every prototype is tracked in
 [`docs/status.md`](../docs/status.md) and on the
-[project site](https://luishowin.github.io/essential-os/#010-built).
+[project site](https://luishowin.github.io/essential-os/apps/).
 
 ---
 

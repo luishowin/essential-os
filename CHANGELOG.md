@@ -76,6 +76,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ### Changed
 
+- 2026-12-19: the site is five pages for the public instead of one page of eleven
+  chapters: Home, Tour, Apps, Progress and About. New screenshots, the maker's own
+  landscape photographs, plain words, and fonts served from the site. Old chapter
+  links are forwarded. Sprite is updated to version 3 (`559a856`).
 - 2026-12-16: the release policy gives 0.1 to the first Stable release and 1.0 to
   the first LTS, with 24 months promised and ten years as the goal. The
   specification's install time target is 90 seconds, down from 5 minutes.

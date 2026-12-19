@@ -7,7 +7,7 @@ everything listed here is a **single-file HTML mockup**: it runs in a browser, i
 looks and behaves like the intended product, and it is not shipped software. The
 one exception is the [bootable preview](#bootable-preview), which is a spike.
 
-Published version: <https://luishowin.github.io/essential-os/#010-built>
+Published version: <https://luishowin.github.io/essential-os/progress/>
 
 ## Status legend
 
@@ -111,7 +111,7 @@ measurements.
 ## What this does not mean
 
 - The mockups are **not** implemented applications. Data, files, media, system
-  integration and persistence beyond local storage are mocked or absent. Ten of
+  integration and persistence beyond local storage are mocked or absent. Eleven of
   them have real-data forks in the bootable preview only.
 - The bootable preview is **not** a release. It has run in one virtual machine
   set-up on one laptop.

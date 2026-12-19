@@ -463,3 +463,27 @@ and disc are not published.
 **Open.** The Google import and sign-in have been tested with a made-up export and a
 stand-in for Google, not with a real account. An alarm does not wake a sleeping
 computer; it rings when the computer wakes.
+
+## 2026-12-19 · A website for people who do not build software
+
+**What.** The site is now five pages: Home, Tour, Apps, Progress and About. The old one
+was a single page of eleven chapters, written for developers.
+
+**How.** Every claim carries one of four labels: Works today, Concept, Planned or Idea.
+Working apps are shown in screenshots and concepts only as icons, so nothing unfinished
+is pictured as if it ran. The speed figures sit next to their goals, including the one
+that missed. Plain HTML, CSS and JavaScript, as before; fonts now come from the site.
+
+The screenshots show made-up notes and files. Those of the desktop and apps come from the
+preview's desktop run without a virtual machine, because the latest install disc is older
+than the four newest apps. The setup screens are from a virtual machine on 16 December.
+
+**What was learned.** A sentence saying every app follows the chosen colour was wrong:
+apps follow light and dark, not the accent. It was removed before publishing. A window
+drifting past the edge made phones zoom out, and the first check missed it because it
+measured the wrong width.
+
+**What did not change.** No download, no release date, no test on a real computer. The
+Sprite Worker is not redeployed, so old chapter links are forwarded.
+
+**Open.** Not tried on a real phone, in Safari or with a screen reader.

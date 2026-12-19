@@ -28,8 +28,8 @@ body:
     id: where
     attributes:
       label: Exact page, file or version
-      description: A URL, chapter number, prototype folder, or Ida Core tag.
-      placeholder: "e.g. #010-built, prototypes/apps/maps/, Ida Core v0.0.3"
+      description: A URL, page name, prototype folder, or Ida Core tag.
+      placeholder: "e.g. the Progress page, prototypes/apps/maps/, Ida Core v0.0.3"
     validations:
       required: true
   - type: textarea

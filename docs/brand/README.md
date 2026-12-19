@@ -50,7 +50,10 @@ block-letter icon.
 
 ## Where it appears
 
-- The one-page site (`site/`) uses the language directly, loading Geo from Google Fonts.
+- The public site (`site/`) sets the wordmark in Geo, served from `site/fonts/`.
+  Its headings are Inter, with Newsreader Light on Tour and Apps and JetBrains Mono
+  for captions. Its four pastel colours are status labels, never decoration alone:
+  mint works today, lilac concept, blue planned, peach idea.
 - The wordmark SVG is the canonical asset; applications may recolour it but not
   restyle the letterforms.
 - The EOS icon is the canonical icon; see `site/eos-icon.svg` for the web copy.
