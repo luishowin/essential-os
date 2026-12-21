@@ -1,5 +1,11 @@
 # Sprite proxy Worker
 
+> **Disconnected since 2026-12-21.** The site's `apiUrl` is empty and Sprite
+> answers from the script in [`../site/sprite-config.js`](../site/sprite-config.js).
+> To reconnect: deploy this Worker with a working `MODEL` (Fireworks no longer
+> serves `gpt-oss-120b` serverless), set `apiUrl` back, and change the privacy
+> answers in the script and on the About page.
+
 The Cloudflare Worker that lets the site's Sprite widget talk to Fireworks
 without shipping the API key to visitors.
 

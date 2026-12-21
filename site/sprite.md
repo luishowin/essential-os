@@ -2,7 +2,8 @@
 
 This file is the fact sheet for the Sprite assistant on the Essential OS site.
 The Worker fetches it at runtime. Edit it here and push; no Cloudflare change is
-needed. If a fact is not in this file or on the site, Sprite should say it is not
+needed. The Worker is disconnected for now: Sprite answers from the script in
+`sprite-config.js`, which is written from this file. Keep the two in step. If a fact is not in this file or on the site, Sprite should say it is not
 sure rather than guess.
 
 ## What this is
@@ -179,5 +180,6 @@ request" with no technical detail, and wait for a private channel.
 - If the answer is not in this file, say so and point to the nearest page or
   to GitHub Issues.
 - Chat history is stored in the browser session only. Messages are sent to a
-  proxy and a model provider to produce a reply. Claim nothing more.
+  proxy and a model provider to produce a reply. Claim nothing more. (While the
+  Worker is disconnected, the script says nothing leaves the page, which is true then.)
 - The site and the record are MIT licensed.

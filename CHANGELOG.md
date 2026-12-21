@@ -76,6 +76,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ### Changed
 
+- 2026-12-21: Sprite answers from a script in the page instead of through the
+  Worker, which is disconnected. No chat message leaves the browser. The script
+  lives in `site/sprite-config.js` and uses Sprite's new `dialogues` option
+  (`luishowin/sprite`, branch `site-script`).
 - 2026-12-19: the site is five pages for the public instead of one page of eleven
   chapters: Home, Tour, Apps, Progress and About. New screenshots, the maker's own
   landscape photographs, plain words, and fonts served from the site. Old chapter
