@@ -56,6 +56,9 @@ The memory target replaces nothing: idle memory is still measured and reported.
 On 2026-12-18 Clock and Weather began to use real data. So did Health, ahead of
 this list, and Bible, which is new to it. Whether those two join 0.1 is not decided.
 
+On 2026-12-21 Sound Recorder, Calendar, Color Picker and Help began to use real data.
+Of the apps chosen for 0.1, only Camera is still on sample data.
+
 If a stage is at risk, an app leaves 0.1 before a test does.
 
 ## Risks

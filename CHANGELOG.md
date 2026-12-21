@@ -137,3 +137,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 - The Sprite Worker normalises non-breaking hyphens and narrow no-break spaces
   in replies, and the prompt and fact sheet now ask for a linked chapter name
   rather than an unlinked reference.
+- Sound Recorder, Calendar, Color Picker and Help work on real data in the
+  preview, so fifteen apps do. The site's Apps page shows them with screenshots
+  taken in the running preview, with made-up recordings, events and colours.

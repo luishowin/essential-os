@@ -57,10 +57,10 @@ an experiment, not a release.
 
 - It is built from Fedora 45, the Wayfire window manager and an Essential
   desktop written in Quickshell. This is separate from the KDE Plasma assembly.
-- Files, Photos, Settings, Task Manager, Software, Notes, Calculator, Clock,
-  Weather, Health and Bible work on real data. Terminal, Firefox and Flathub
-  apps are existing programs. The other 13 apps run on sample data and are
-  labelled Preview.
+- Files, Photos, Settings, Task Manager, Software, Notes, Calculator, Calendar,
+  Clock, Weather, Health, Bible, Sound Recorder, Color Picker and Help work on
+  real data. Terminal, Firefox and Flathub apps are existing programs. The other
+  9 apps run on sample data and are labelled Preview.
 - Measured in a virtual machine on one laptop: about 8 seconds to
   install, about 7 seconds from power-on to login, 1.3 seconds from password to desktop.
   Apps take about 0.3 seconds to open fully, which misses the 0.2 second target.
@@ -113,7 +113,7 @@ The site has five pages:
 
 - [Home](https://luishowin.github.io/essential-os/): what it is, in one look
 - [Tour](https://luishowin.github.io/essential-os/tour/): real screenshots from setup to dark mode; Sam and Ida; plans for undo and recovery
-- [Apps](https://luishowin.github.io/essential-os/apps/): all 24 apps, marked "Works today" (11) or "Concept" (13). Each opens a browser demo with sample data
+- [Apps](https://luishowin.github.io/essential-os/apps/): all 24 apps, marked "Works today" (15) or "Concept" (9). Each opens a browser demo with sample data
 - [Progress](https://luishowin.github.io/essential-os/progress/): what works, what is missing, measurements against goals, the nine stages, and the path to 2030
 - [About](https://luishowin.github.io/essential-os/about/): why it exists, SLATE, common questions, how to help, reporting a problem, links for builders
 
