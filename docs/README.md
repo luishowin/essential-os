@@ -1,6 +1,6 @@
 # Documentation guide
 
-**Status:** Living record · **Updated:** 2026-12-16
+**Status:** Living record · **Updated:** 2026-12-21
 
 ## Which source governs what?
 
@@ -20,6 +20,22 @@ The project README, layer narratives and public site summarize the record.
 When they disagree with a governing source, reconcile the summary and record
 the change. A newer timestamp alone does not turn a proposal into an accepted
 decision or a mockup into an implementation.
+
+## Carrying on from a fresh copy
+
+The work lives in a few repositories, cloned side by side in one folder: this one
+(the record, the app studies in `prototypes/apps/` and the public site in `site/`),
+`essential-os-preview` (the bootable preview and the Fedora packages, private),
+[`sam`](https://github.com/luishowin/sam) (search, built into the preview) and
+[`sprite`](https://github.com/luishowin/sprite) (the site's guide, copied into
+`site/sprite/`). The preview's `docs/starting-again.md` lists what to install, what
+to rebuild and what is kept outside git.
+
+For this repository alone, nothing needs building. The studies are single HTML
+files that open in a browser. The site is plain files: `.github/workflows/pages.yml`
+publishes `site/` with `prototypes/` copied in beside it, and
+`python3 -m http.server -d site` shows it locally, apart from the studies. A merge to `main` publishes the site through
+GitHub Pages, so work goes on a branch until it should go live.
 
 ## Reconciliation on 26 November 2026
 

@@ -79,6 +79,7 @@ measurements.
 | Installer, login, lock, desktop, dock, launcher, search, notifications | Spike, works in a virtual machine |
 | Files, Settings, Task Manager, Software, Notes, Calculator, Photos, Clock, Weather, Health, Bible, Calendar, Sound Recorder, Color Picker, Help | Spike, real data |
 | Terminal, Firefox, apps from Flathub | Existing software, integrated |
+| The fifteen real-data apps as packages for an ordinary Fedora with GNOME | Spike, installed on the project's own laptop; an update applies without logging out |
 | The other nine app studies | Prototype, sample data, labelled Preview in the system |
 | Encryption, updates and rollback, dual boot, real hardware, accessibility, Ida | Not attempted |
 
