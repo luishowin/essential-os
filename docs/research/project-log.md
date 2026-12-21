@@ -514,6 +514,12 @@ calendar service returns a repeating event without the times that were moved on
 their own; the whole series has to be asked for separately, or a moved meeting
 shows twice.
 
+The first install on the project's own laptop found one more: none of the four new
+apps opened. The process that starts app windows lives for the whole session, and it
+had started before the update, so it still knew only the old list of apps. It now
+reads the list on disk and starts new windows from the updated program, so an update
+no longer needs a new session. Windows already open keep the old version until closed.
+
 **What did not change.** The studies here still run on sample data. The preview's code
 and disc are not published.
 
