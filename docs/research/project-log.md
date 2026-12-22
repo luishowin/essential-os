@@ -527,3 +527,25 @@ and disc are not published.
 stand-in for the desktop's picker, and Calendar with a local calendar, not yet with a
 Google account. Recording dates come from the file, so a recording copied in from
 elsewhere shows when it was copied.
+
+## 2026-12-22 · Every app pressed through, and Photos search by content
+
+**What.** All 16 apps with real data or a real program behind them were used with a
+pointer, with fingers and with the keyboard alone, on a headless desktop, and what
+broke was fixed. Photos can now find pictures by what they show
+([ADR 0014](../decisions/0014-photos-searches-pictures.md)), and that work was joined
+with the rest.
+
+**How.** The test tools press everything they can find and report what does nothing,
+then do real work in each app and look at the result, on the disk too. Photo search
+is an optional package; without it, Photos still searches names.
+
+**What was learned.** Closing an app could cut off its last save, so it now waits.
+The web engine forgets how far a list was scrolled when its content is redrawn. The
+first pass missed that, because it never scrolled and then waited for a redraw.
+
+**What did not change.** The studies here still run on sample data. The preview's code
+and disc are not published.
+
+**Open.** The real microphone, a Google calendar, the desktop's own colour picker and
+pinching on a touchpad are still to be tried on a real computer.
