@@ -76,6 +76,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ### Changed
 
+- 2026-12-21: Sprite answers from a script in the page instead of through the
+  Worker, which is disconnected. No chat message leaves the browser. The script
+  lives in `site/sprite-config.js` and uses Sprite's new `dialogues` option
+  (`luishowin/sprite`, branch `site-script`).
 - 2026-12-19: the site is five pages for the public instead of one page of eleven
   chapters: Home, Tour, Apps, Progress and About. New screenshots, the maker's own
   landscape photographs, plain words, and fonts served from the site. Old chapter
@@ -137,3 +141,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 - The Sprite Worker normalises non-breaking hyphens and narrow no-break spaces
   in replies, and the prompt and fact sheet now ask for a linked chapter name
   rather than an unlinked reference.
+- Sound Recorder, Calendar, Color Picker and Help work on real data in the
+  preview, so fifteen apps do. The site's Apps page shows them with screenshots
+  taken in the running preview, with made-up recordings, events and colours.

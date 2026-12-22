@@ -3,8 +3,9 @@
 `sprite.js` and `sprite.css` are unmodified copies of
 [luishowin/sprite](https://github.com/luishowin/sprite), MIT licensed.
 
-- Source commit: `559a856` (10 December 2026)
-- Upstream version: Sprite 3, unreleased: the rounded-triangle body, poses and introduction
+- Source commit: `cb84e15` on branch `site-script` (21 December 2026), on top of `559a856`
+- Upstream version: Sprite 3, unreleased: the rounded-triangle body, poses and introduction,
+  and a site's own offline script (`dialogues`, `fallbacks`)
 - Fonts: [`../fonts/sprite.css`](../fonts/sprite.css) serves Oi and IBM Plex Mono from this site, so
   Sprite does not fetch its name font from Google
 - Configuration for this site: [`../sprite-config.js`](../sprite-config.js)

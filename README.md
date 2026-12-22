@@ -100,7 +100,7 @@ unless it is.
   as the `0.0.6` foundation.
 - **A bootable preview**, built as an experiment. It installs from an ISO into a
   virtual machine, then logs in to an Essential desktop and runs all twenty-four
-  app studies in real windows. Eleven of them work on real data. It is not a release,
+  app studies in real windows. Fifteen of them work on real data. It is not a release,
   it has never run on a real computer, and its code is not published yet.
   → [ADR 0012](docs/decisions/0012-bootable-preview-spike.md) and
   [screenshots](https://luishowin.github.io/essential-os/tour/)
@@ -112,8 +112,9 @@ unless it is.
   mockups, not shipped software.
   → [`prototypes/`](prototypes/) and the
   [build tracker](docs/status.md)
-- A **public site guide** (Sprite), answering from a published fact sheet through
-  a Worker-held key. It is a guide to the record, not a product assistant.
+- A **public site guide** (Sprite), answering from a script in the page. The
+  Worker that gave it a model to talk through is disconnected for now. It is a
+  guide to the record, not a product assistant.
   → [`site/`](site/) and [ADR 0011](docs/decisions/0011-sprite-as-site-guide.md)
 
 ### Being explored
@@ -196,7 +197,7 @@ prototypes/    hosted single-file application, desktop, hardware and UI studies
 skills/        the Essential OS app skill for Claude
 contract/      language-neutral interface schemas and conformance fixtures
 site/          the five-page project site, the Sprite guide and its fact sheet
-worker/        the Cloudflare proxy that holds the Fireworks key
+worker/        the Cloudflare proxy for Sprite, disconnected for now
 src/           why there is no implementation here
 ```
 

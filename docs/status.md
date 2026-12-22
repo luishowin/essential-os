@@ -1,6 +1,6 @@
 # Build tracker
 
-**Status:** Living record · **Date:** 2026-12-16
+**Status:** Living record · **Date:** 2026-12-21
 
 A visual and tabular record of what has actually been built so far. Almost
 everything listed here is a **single-file HTML mockup**: it runs in a browser, it
@@ -77,9 +77,10 @@ measurements.
 | Part | State |
 |---|---|
 | Installer, login, lock, desktop, dock, launcher, search, notifications | Spike, works in a virtual machine |
-| Files, Settings, Task Manager, Software, Notes, Calculator, Photos, Clock, Weather, Health, Bible | Spike, real data |
+| Files, Settings, Task Manager, Software, Notes, Calculator, Photos, Clock, Weather, Health, Bible, Calendar, Sound Recorder, Color Picker, Help | Spike, real data |
 | Terminal, Firefox, apps from Flathub | Existing software, integrated |
-| The other thirteen app studies | Prototype, sample data, labelled Preview in the system |
+| The fifteen real-data apps as packages for an ordinary Fedora with GNOME | Spike, installed on the project's own laptop; an update applies without logging out |
+| The other nine app studies | Prototype, sample data, labelled Preview in the system |
 | Encryption, updates and rollback, dual boot, real hardware, accessibility, Ida | Not attempted |
 
 ## Iteration history
@@ -111,7 +112,7 @@ measurements.
 ## What this does not mean
 
 - The mockups are **not** implemented applications. Data, files, media, system
-  integration and persistence beyond local storage are mocked or absent. Eleven of
+  integration and persistence beyond local storage are mocked or absent. Fifteen of
   them have real-data forks in the bootable preview only.
 - The bootable preview is **not** a release. It has run in one virtual machine
   set-up on one laptop.

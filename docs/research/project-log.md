@@ -487,3 +487,43 @@ measured the wrong width.
 Sprite Worker is not redeployed, so old chapter links are forwarded.
 
 **Open.** Not tried on a real phone, in Safari or with a screen reader.
+
+## 2026-12-21 · Sound Recorder, Calendar, Color Picker and Help
+
+**What.** Four more apps work on real data in the bootable preview, the next ones on
+the road to 0.1. Of the apps chosen for 0.1, only Camera is still on sample data.
+
+| App | Where its data comes from |
+|---|---|
+| Sound Recorder | The microphone, saved as Opus files in `~/Music/Recordings` while recording |
+| Calendar | Fedora's calendar service, the same calendars GNOME Calendar shows: online accounts, Personal and Birthdays |
+| Color Picker | Any colour on the screen, through the desktop's own picker. Saved colours and palettes are the person's own |
+| Help | The apps actually installed, and what each does with the person's things |
+
+**How.** A recording is written a quarter of a second at a time, so a crash loses
+only the last moment. Calendar works out repeats and time zones in the page and
+writes back only what was changed, keeping reminders and everything else it does
+not understand. A change to a repeating event asks whether it is for that one time
+or all of them. Color Picker gets one colour from the desktop, never a picture of
+the screen. Help was rewritten: the study's text was about mockups.
+
+**What was learned.** The web engine records only through a GStreamer element that
+Fedora ships in a separate package, so the apps now require it. Playback was blocked
+until the window allowed sound to start without a click. A range query to the
+calendar service returns a repeating event without the times that were moved on
+their own; the whole series has to be asked for separately, or a moved meeting
+shows twice.
+
+The first install on the project's own laptop found one more: none of the four new
+apps opened. The process that starts app windows lives for the whole session, and it
+had started before the update, so it still knew only the old list of apps. It now
+reads the list on disk and starts new windows from the updated program, so an update
+no longer needs a new session. Windows already open keep the old version until closed.
+
+**What did not change.** The studies here still run on sample data. The preview's code
+and disc are not published.
+
+**Open.** Recording has been tested with a stand-in microphone, picking with a
+stand-in for the desktop's picker, and Calendar with a local calendar, not yet with a
+Google account. Recording dates come from the file, so a recording copied in from
+elsewhere shows when it was copied.
