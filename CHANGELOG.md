@@ -3,9 +3,9 @@
 All notable changes to the **Essential OS project record** are documented here.
 
 This file tracks the umbrella repository: the vision, decisions, docs, brand
-and site. It does **not** track Ida's software releases, which live in
-[`luishowin/ida`](https://github.com/luishowin/ida) and are recorded in its own
-`docs/DECISIONS.md`.
+and site. It does **not** track software releases. Sam's live in
+[`luishowin/sam`](https://github.com/luishowin/sam). Those of Ida, an archived name,
+are in [`luishowin/ida`](https://github.com/luishowin/ida).
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
@@ -78,6 +78,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ### Changed
 
+- 2026-12-23: Camera uses the real camera in the bootable preview, so sixteen apps
+  work on real data, among them every app chosen for 0.1.
+- 2026-12-23: Sam is the one assistant, in two processes: a search that never uses the
+  network, and an agent with memory, suggestions and optional cloud providers. The Ida
+  name is archived. ADR 0015 supersedes 0010 and 0007.
 - 2026-12-21: Sprite answers from a script in the page instead of through the
   Worker, which is disconnected. No chat message leaves the browser. The script
   lives in `site/sprite-config.js` and uses Sprite's new `dialogues` option

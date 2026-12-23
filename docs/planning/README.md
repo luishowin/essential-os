@@ -31,7 +31,8 @@ criteria, not by calendar pressure.
 
 - **Git repository** (this one): product decisions, requirements, technical
   architecture, test plans, release notes and canonical tokens where practical.
-- **Ida repository:** Ida's implementation and detailed specification.
+- **Sam repository:** the assistant's implementation and detailed specification.
+- **Ida repository:** archived name; its code moves into Sam.
 - **Design tool**: visual exploration, components, flows and visual QA.
   Record the file or page link and its status; do not make it the only copy of a
   decision.

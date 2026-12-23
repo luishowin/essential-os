@@ -5,9 +5,9 @@
 This document describes how the layers connect. It is deliberately
 high-level. Detail lives in the layer documents:
 
-- Ida, the personal assistant → [`ida/architecture.md`](ida/architecture.md) (and
-  the implementation spec in [`luishowin/ida`](https://github.com/luishowin/ida))
-- Sam, the OS search and retrieval service → [`luishowin/sam`](https://github.com/luishowin/sam)
+- Sam, the assistant → [`luishowin/sam`](https://github.com/luishowin/sam), and
+  [`ida/architecture.md`](ida/architecture.md) for the agent, written under its
+  archived name
 - Essential OS → [`essential-os/architecture.md`](essential-os/architecture.md)
 - SLATE → [`slate/hardware-requirements.md`](slate/hardware-requirements.md)
 
@@ -22,7 +22,7 @@ high-level. Detail lives in the layer documents:
 └───────────────────────────┬──────────────────────────────┘
                             ↓
 ┌──────────────────────────────────────────────────────────┐
-│  Ida        the personal assistant                       │
+│  Sam's agent                              (sam-agent)    │
 │  understand → resolve context → plan → capabilities →    │
 │  execute native actions → verify → converse              │
 │  local-first · provider-agnostic · preview-first         │
@@ -30,10 +30,10 @@ high-level. Detail lives in the layer documents:
                │ typed lookup               │ structured
                ↓                            ↓ capabilities only
 ┌──────────────────────────────┐  ┌───────────────────────┐
-│  Sam   OS search & retrieval │  │  Essential OS         │
+│  Sam's search         (sam)  │  │  Essential OS         │
 │  registry · indexes ·        │  │  the substrate        │
 │  deterministic handlers      │  │  Linux kernel ·       │
-│  no model · no memory        │  │  drivers · desktop ·  │
+│  no memory · no network      │  │  drivers · desktop ·  │
 └──────────────┬───────────────┘  │  networking · audio · │
                │ read-only        │  graphics · packaging │
                └─────────────────►│  security · our UX    │
@@ -46,29 +46,25 @@ high-level. Detail lives in the layer documents:
 └──────────────────────────────────────────────────────────┘
 ```
 
-The arrows are one-way on purpose. Ida issues **structured capabilities**;
-Essential OS decides what is permitted and executes. Sam reads approved local
-sources and returns structured results; it never acts. The intelligence never
-holds an unrestricted handle on the machine. That boundary is the single most
-important structural idea in the project, and it is the reason the layers can
-grow independently.
+The arrows are one-way on purpose. The agent issues **structured capabilities**;
+Essential OS decides what is permitted and executes. Search reads approved
+local sources, returns structured results and runs a fixed list of actions. The
+intelligence never holds an unrestricted handle on the machine. That boundary is the
+single most important structural idea in the project, and it is the reason the layers
+can grow independently.
 
-## Sam and Ida are peers
+## Sam is one assistant in two processes
 
-Sam is a native Essential OS service. Ida is a separate personal assistant. Both
-are clients of the same read-only OS data services, and Ida may call Sam through
-a typed local API when it needs information about the computer.
+People meet one assistant. Underneath, two programs keep different promises:
 
-- Sam is **not** a tier of Ida, an Ida backend or a renamed Ida subsystem.
-- Sam uses no generative model, performs no reasoning and keeps no personal
-  memory.
-- Ida keeps its Tier 0 / Tier 1 / Tier 2 architecture, privacy gate, executor
-  and Hermes agent loop.
-- Sam never chooses or invokes a web search, local model or cloud model. The
-  calling layer owns escalation.
-- Essential OS must work without either system.
+- **Search** finds, opens, calculates and runs fixed actions. It has no memory and
+  never uses the network. An optional small router may propose one typed call.
+- **The agent** converses, remembers, drafts, plans and suggests. It may use a local
+  model, or a cloud provider the person turned on.
+- The agent calls search. Search never calls the agent; it returns a typed handoff.
+- Each works without the other, and Essential OS works without either.
 
-See [ADR 0010](decisions/0010-sam-separate-os-search-service.md) and the
+See [ADR 0015](decisions/0015-sam-is-the-one-assistant.md) and the
 [boundary document](essential-os/architecture.md#the-intelligence-layer).
 
 ## The layers
@@ -78,7 +74,7 @@ See [ADR 0010](decisions/0010-sam-separate-os-search-service.md) and the
 An eventual, extremely light, thin and modular ultrabook. The design idea is
 **simple at rest, powerful on demand**: normally a quiet, efficient laptop with
 the thermal and compute headroom to become serious when a workload requires it.
-Ida is not merely software shipped with SLATE; Ida is the thing that helps the
+Sam is not merely software shipped with SLATE; Sam is the thing that helps the
 user exploit the hardware. **Status: speculative.**
 
 ### Essential OS: the substrate
@@ -91,28 +87,22 @@ orchestration and system services layered on top. **Status: prototype.** A deskt
 assembly is in progress, and a [preview](decisions/0012-bootable-preview-spike.md)
 installs and runs in a virtual machine. Nothing is released.
 
-### Sam: the OS search and retrieval service
+### Sam: the assistant
 
-The native search component. Sam answers questions about the computer it runs
-on — files, applications, settings, hardware, devices, networking, processes and
-local documentation — through a versioned registry of domains, intents,
-retrieval rules and predefined handlers. It is deterministic and
-non-generative: no language model, no reasoning, no conversational memory. It
-returns structured results or a typed handoff. **Status: Fedora prototype** on one
-workstation, in [its own repository](https://github.com/luishowin/sam).
+**Search** answers questions about the computer it runs on (files, applications,
+settings, hardware, networking, processes and local documentation) through a
+registry of intents and predefined handlers. It returns structured results or a
+typed handoff. **Status: Fedora prototype** on one workstation, in
+[its own repository](https://github.com/luishowin/sam).
 
-### Ida: the personal assistant
-
-The voice-first, local-first assistant. Ida understands natural-language
-requests, resolves context, selects approved tools, executes native OS and app
-actions, verifies results, converses and reasons, and knows when to use local
-intelligence versus passing a task outward. It uses Sam for local computer
-knowledge rather than rebuilding an OS-wide search stack.
-**Status: prototype → early architecture; Core is real and released.**
+**The agent** understands natural-language requests, resolves context, uses apps
+through their approved methods, verifies results, and keeps what it knows in files
+the person can read. It uses search for local knowledge instead of building its own
+index. **Status: planned.** Most of its parts exist in the released code of Ida Core.
 
 ## The computing fabric (long-term)
 
-Ida is not "the AI inside the laptop." It is part of a personal computing
+Sam is not "the AI inside the laptop." It is part of a personal computing
 fabric, and it may eventually decide *where* work happens:
 
 ```text
@@ -127,7 +117,7 @@ SLATE
        └── external / frontier compute
 ```
 
-Ida becomes an orchestration layer capable of routing work to the right place:
+The agent becomes an orchestration layer capable of routing work to the right place:
 local models for latency-sensitive and private work, a home server for
 persistent and heavier local workloads, and external services for frontier
 reasoning or current information. This is **long-term architecture, not current
@@ -140,13 +130,13 @@ These hold across all layers and are recorded as ADRs:
 | Principle | ADR |
 |---|---|
 | The intelligence never controls the OS directly | [0005](decisions/0005-no-unrestricted-shell.md) |
-| Sam is a separate search service, not an Ida tier | [0010](decisions/0010-sam-separate-os-search-service.md) |
+| Sam is the one assistant, in two processes | [0015](decisions/0015-sam-is-the-one-assistant.md) |
 | The LLM is a translator and planner, not the executor | [0008](decisions/0008-llm-is-translator-not-executor.md) |
 | Intent, Plan and Action are separate concepts | [0006](decisions/0006-intent-plan-action-separation.md) |
 | The capability registry is the primary abstraction | [0004](decisions/0004-capability-registry-as-primary-abstraction.md) |
 | Local-first, not local-only | [0003](decisions/0003-local-first-model-routing.md) |
-| Ephemeral context before persistent memory | [0007](decisions/0007-ephemeral-context-before-persistent-memory.md) |
-| Ida is a runtime, not merely a router | [0002](decisions/0002-ida-runtime-vs-router.md) |
+| Memory is readable files; rules decide when to suggest | [0015](decisions/0015-sam-is-the-one-assistant.md) |
+| The agent is a runtime, not merely a router | [0002](decisions/0002-ida-runtime-vs-router.md) |
 | Essential OS has its own shell | [0013](decisions/0013-independent-shell.md) |
 
 ## Technical architecture plan

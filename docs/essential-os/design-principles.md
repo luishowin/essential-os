@@ -62,7 +62,7 @@ Idle cost is a design constraint, not an afterthought.
 
 ## 10. The intelligence proposes; the system disposes
 
-Ida reaches the system only through structured capabilities, with validation and
+Sam reaches the system only through structured capabilities, with validation and
 permission in between. The desktop never grants the intelligence an unrestricted
 handle on the machine.
 
@@ -70,4 +70,4 @@ handle on the machine.
 
 Understated, technical, mathematical, elegant. No excessive gradients, glowing
 circuitry, robot imagery, or generic "futuristic" aesthetics. The identity
-anchor is typographic: **ESSENTIAL OS**, **Ida**, **SLATE**.
+anchor is typographic: **ESSENTIAL OS**, **Sam**, **SLATE**.

@@ -15,26 +15,20 @@ This project is three layers maturing together, not one feature:
         SLATE            the hardware
           ↓
      Essential OS        the operating system
-       ├── Sam           the search and retrieval service
-       └── Ida           the personal assistant
+       └── Sam           the assistant: search and agent
 ```
 
-The layers reinforce one another but remain independently useful. Ida is interesting because she
+The layers reinforce one another but remain independently useful. Sam is interesting because it
 lives *inside* the system rather than inside an app. Essential OS is interesting
 because it has an intelligence layer that can act on it safely. SLATE is
 interesting because it is designed around the idea that a machine can be simple
 at rest and powerful on demand, and around an agent that knows how to exploit
 that.
 
-Essential OS also has a native search and retrieval component, **Sam**. Sam is
-not Ida. It is a deterministic, non-generative service over a dense registry of
-domains, intents and predefined handlers: it knows the computer and its permitted
-local information, keeps no personal memory and makes no decisions about what to
-do next. Ida is the personal layer — identity, memory, context and work across
-machines — and she may call Sam for local information. The operating system must
-remain fully useful without Ida, and Sam must work without Ida. Essential OS must also work without Sam. Sam and
-Ida share low-level OS data services where that avoids duplicate indexes; they do not
-share registries, product identity or roadmaps.
+Sam is one assistant in two processes. **Search** knows the computer and its permitted
+local information, keeps no memory and never uses the network. **The agent** is the
+personal layer: memory, context and work across machines. The operating system must
+remain fully useful without either.
 
 The target horizon is **2030**. That is deliberate. The project is not one
 feature that can be rushed into being "the next Copilot." It is several layers
@@ -56,7 +50,7 @@ stops making sense, it changes, and the change is recorded.
 ```text
 2026
 Foundation
-  ├── Ida architecture, capability system
+  ├── assistant architecture, capability system
   ├── local AI research
   ├── Essential OS research
   └── repository + record
@@ -77,7 +71,7 @@ Computing fabric
 SLATE
   ├── hardware
   ├── Essential OS
-  └── Ida
+  └── Sam
 ```
 
 This is an **intended trajectory, not a promise.** See the site's roadmap

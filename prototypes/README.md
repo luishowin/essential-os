@@ -63,7 +63,8 @@ controls only.
 | Prototype | What it is | Where |
 |---|---|---|
 | **Bootable preview** | A spike that installs from an ISO in a virtual machine and runs the studies in this directory as real windows on an independent shell. Asked whether that path is workable and fast. It is, in a virtual machine; see [ADR 0012](../docs/decisions/0012-bootable-preview-spike.md). Alive. | `essential-os-preview` (working tree, not published) |
-| **Ida** | The intelligent system layer. A Rust workspace (`ida-core`, `ida-linux`, `ida`, `ida-voice`). | [`luishowin/ida`](https://github.com/luishowin/ida) |
+| **Sam** | The assistant. Its search is a Rust workspace (`sam-core`, `sam-linux`, `sam`, `sam-voice`). | [`luishowin/sam`](https://github.com/luishowin/sam) |
+| **Ida Core** (archived name) | The released launcher whose code will become Sam's agent. | [`luishowin/ida`](https://github.com/luishowin/ida) |
 | **Essential Desktop** | The Fedora + KDE Plasma assembly: shell, app presentation, visual language, energy policy, interaction model. | `Labs/essential-desktop` (private working tree); the HTML shell study lives in [`desktop/`](desktop/) |
 | **jev-routing-test** | An early TypeScript intent-router experiment. | `Labs/jev-routing-test` |
 | **essential-watch** | A custom watch emulation; separate from this platform, but part of the same design language. | [`luishowin/essential-watch`](https://github.com/luishowin/essential-watch) |

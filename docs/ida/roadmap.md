@@ -1,5 +1,9 @@
 # Ida: roadmap
 
+> **Ida is an archived name.** Since [ADR 0015](../decisions/0015-sam-is-the-one-assistant.md) this describes
+> **Sam's agent**. Where the text says Ida, read *Sam's agent*. Where it says Sam, read
+> *Sam's search*. The Core, Pro and Max tiers are under review.
+
 **Status:** Planned + Implemented · **Date:** 2026-10-07
 
 Ida is a family of product tiers of one executable, unlocked by module rather than

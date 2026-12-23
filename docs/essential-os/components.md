@@ -9,17 +9,16 @@ Most rows are "choose". The "build" rows are where the project's effort belongs.
 > These are directions, not commitments. A component changes when an ADR records
 > why.
 
-Two separate intelligence products sit above these components:
+One assistant, Sam, sits above these components, in two processes:
 
-- **Sam** owns OS search and retrieval: its own registry, local indexes,
-  deterministic handlers and bounded cache. It uses no generative model and keeps
-  no personal memory.
-- **Ida** owns the assistant runtime: intent interpretation, context, approved
-  actions, conversation, privacy gate and model routing.
+- **Search** owns OS search and retrieval: its registry, local indexes, deterministic
+  handlers and bounded cache. No memory, no network.
+- **The agent** owns the assistant runtime: intent interpretation, context, memory,
+  approved actions, conversation, the privacy gate and model routing.
 
 They may share read-only catalogues (files, applications, settings, devices,
-documentation), but not registries, conversation state or decision policies.
-See [ADR 0010](../decisions/0010-sam-separate-os-search-service.md).
+documentation), but not memory or conversation state.
+See [ADR 0015](../decisions/0015-sam-is-the-one-assistant.md).
 
 | Layer | Concern | Direction | Candidate / note | Status |
 |---|---|---|---|---|
@@ -44,10 +43,10 @@ See [ADR 0010](../decisions/0010-sam-separate-os-search-service.md).
 | Desktop | Keyboard model | **build (config)** | global shortcuts, interaction model | Prototype |
 | Experience | App family | choose + configure | Files, Photos, Music, Notes, Terminal, Settings… | Prototype |
 | Experience | Design system | **build** | the ESSENTIAL OS language | Design |
-| Intelligence | Assistant runtime | **build** | Ida: tiers, context, executor, routing | Implemented (Core) |
-| Intelligence | OS search & retrieval | **build** | Sam: registry, indexes, deterministic handlers, cache | Design |
-| Intelligence | Capability layer | **build** | Ida's registry and trust path | Implemented |
-| Intelligence | Model routing | **build** | provider-agnostic router (Ida) | Prototype |
+| Intelligence | Assistant runtime | **build** | Sam's agent: context, memory, executor, routing | Planned, from the released Ida Core |
+| Intelligence | OS search & retrieval | **build** | Sam's search: registry, indexes, deterministic handlers, cache | Prototype |
+| Intelligence | Capability layer | **build** | the capability registry and trust path | Implemented |
+| Intelligence | Model routing | **build** | provider-agnostic router (agent) | Prototype |
 | Intelligence | Local models | choose | small action models, embeddings | Research |
 
 ## The rule for choosing a component
@@ -70,5 +69,5 @@ need. We do not build a whole subsystem to avoid configuring a good one.
 ## Dependency discipline
 
 No dependency is introduced without recording why it is needed. This applies to
-software components and to libraries inside our own code. The Ida core, for
+software components and to libraries inside our own code. The assistant core, for
 example, holds itself to a tiny dependency allowlist that a test enforces.

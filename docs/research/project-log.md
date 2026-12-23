@@ -549,3 +549,38 @@ and disc are not published.
 
 **Open.** The real microphone, a Google calendar, the desktop's own colour picker and
 pinching on a touchpad are still to be tried on a real computer.
+
+## 2026-12-23 · Camera with a real camera
+
+**What.** Camera in the preview takes photos into `~/Pictures/Camera` and videos into
+`~/Videos/Camera`. It was the last app chosen for 0.1 that ran on sample data. Sixteen
+apps now work with real data.
+
+**How.** A video is written as it is made, so a crash or an unplugged camera loses only
+the last moment. The desktop asks once whether apps may use the camera.
+
+**What was learned.** It worked in every test and found no camera on a real laptop. The
+web engine's sandbox asks under a name of its own, which GNOME refuses. The test
+containers had been running without that sandbox, and now run with it.
+
+**What did not change.** The study here still runs on sample data. The preview's code
+and disc are not published.
+
+**Open.** Reopened within seconds, Camera sometimes starts with its default timer, grid
+and mirror settings.
+
+## 2026-12-23 · One assistant
+
+**What.** Sam becomes the only assistant and gains an agent. The Ida name is archived
+([ADR 0015](../decisions/0015-sam-is-the-one-assistant.md)).
+
+**Why.** Two names for one job made people learn the architecture. The technical split
+stays, as two processes: search without memory or network, and an agent with both.
+
+**What was learned.** Sam's core began as a copy of Ida's, so the agent is about ten
+files to move, not a rewrite. The policy code exists twice and has drifted.
+
+**What did not change.** No code moved. The public site still describes two systems.
+
+**Open.** Where memory files live, whether Sam may save what it worked out for itself,
+the fate of the Core, Pro and Max tiers, and the first rules for the daily brief.

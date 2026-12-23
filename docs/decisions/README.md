@@ -50,14 +50,17 @@ Consequences
 | [0004](0004-capability-registry-as-primary-abstraction.md) | The capability registry is the primary abstraction | Accepted |
 | [0005](0005-no-unrestricted-shell.md) | No unrestricted shell execution for the intelligence | Accepted |
 | [0006](0006-intent-plan-action-separation.md) | Intent, Plan and Action are separate concepts | Accepted |
-| [0007](0007-ephemeral-context-before-persistent-memory.md) | Ephemeral context before persistent memory | Accepted |
+| [0007](0007-ephemeral-context-before-persistent-memory.md) | Ephemeral context before persistent memory | Superseded by [0015](0015-sam-is-the-one-assistant.md) |
 | [0008](0008-llm-is-translator-not-executor.md) | The LLM is a translator and planner, not the executor | Accepted |
 | [0009](0009-desktop-base-open.md) | The desktop base is an open question | Superseded by [0013](0013-independent-shell.md) |
-| [0010](0010-sam-separate-os-search-service.md) | Sam is a separate OS search service, not an Ida tier | Accepted |
+| [0010](0010-sam-separate-os-search-service.md) | Sam is a separate OS search service, not an Ida tier | Superseded by [0015](0015-sam-is-the-one-assistant.md) |
 | [0011](0011-sprite-as-site-guide.md) | Sprite is the site guide, with a Worker-held brain | Accepted |
 | [0012](0012-bootable-preview-spike.md) | A bootable preview, built as a spike | Accepted |
 | [0013](0013-independent-shell.md) | Essential OS has its own shell | Accepted |
 | [0014](0014-photos-searches-pictures.md) | Photos finds pictures by what they show | Accepted |
+| [0015](0015-sam-is-the-one-assistant.md) | Sam is the one assistant, in two processes | Accepted |
+
+Records before 0015 use the name Ida. Read it as *Sam's agent*.
 
 ## Decision template
 

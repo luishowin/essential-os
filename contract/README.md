@@ -10,7 +10,8 @@ capability model is defined **once**, independently of any implementation.
 
 ## Why it exists
 
-Ida's implementation is in Rust ([`luishowin/ida`](https://github.com/luishowin/ida)).
+The implementation is in Rust ([`luishowin/ida`](https://github.com/luishowin/ida), an
+archived name whose code moves into [`luishowin/sam`](https://github.com/luishowin/sam)).
 This repository must not duplicate that implementation, but the *contract* (what
 an Intent, a Capability and an ExecutionResult are) belongs to the platform,
 not to one language.

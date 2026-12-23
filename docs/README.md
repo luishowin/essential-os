@@ -8,12 +8,12 @@
 |---|---|
 | [Product and technical specification](essential-os-specification.md), v0.3 | Current consolidated product requirements and maturity milestones |
 | [Product Vision Extension](Essential%20OS%20%E2%80%94%20Product%20Vision%20Extension.pdf) | Source for ready-to-use, Store, toolkit, media, accessibility and customization requirements; incorporated in v0.3 |
-| [Sam/Ida specification v1.1](specifications/Essential_OS_Sam_and_Ida_Specification_v1.1.pdf) and [ADR 0010](decisions/0010-sam-separate-os-search-service.md) | Sam/Ida separation and trust boundary; supersede the older tiered-assistant framing |
+| [ADR 0015](decisions/0015-sam-is-the-one-assistant.md) | The intelligence layer: Sam as one assistant in two processes. The [Sam/Ida specification v1.1](specifications/Essential_OS_Sam_and_Ida_Specification_v1.1.pdf) and ADR 0010 are history |
 | [Accepted ADRs](decisions/README.md) | Decisions and rationale; supersede through a new ADR rather than rewriting history |
 | [First-preview scope](planning/mvp-scope.md) | Initial release cut line, not the full ecosystem |
 | [Delivery roadmap](planning/roadmap.md) | Engineering and validation gates; its phase numbers differ from product milestones |
 | [Build tracker](status.md) | Interface studies, the bootable preview and their limitations |
-| [Ida](https://github.com/luishowin/ida) and [Sam](https://github.com/luishowin/sam) repositories | Detailed implementation, releases, tests and current component status |
+| [Sam](https://github.com/luishowin/sam) repository, and [Ida](https://github.com/luishowin/ida) until its code has moved | Detailed implementation, releases, tests and current component status |
 | Research, migration records and older proposals | Dated evidence and history; not competing current requirements |
 
 The project README, layer narratives and public site summarize the record.

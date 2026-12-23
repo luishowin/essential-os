@@ -34,10 +34,9 @@ project and produce something worse than what already exists. The realistic and
 more interesting move is to stand on that engineering and concentrate effort on
 the layer the user actually touches.
 
-Essential OS is the **substrate**. Sam and Ida are the **intelligence**, and they
-are separate systems: Sam is the native search and retrieval service; Ida is the
-personal assistant. Each makes the other more valuable without becoming the
-other.
+Essential OS is the **substrate**. Sam is the **intelligence**: one
+assistant, with a search process that is fast and offline and an agent process that
+remembers and acts.
 
 ## Documentation map
 

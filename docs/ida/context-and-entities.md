@@ -1,5 +1,9 @@
 # Context and Entities
 
+> **Ida is an archived name.** Since [ADR 0015](../decisions/0015-sam-is-the-one-assistant.md) this describes
+> **Sam's agent**. Where the text says Ida, read *Sam's agent*. Where it says Sam, read
+> *Sam's search*.
+
 **Status:** Architecture + Prototype · **Date:** 2026-10-07
 
 Context is the part that will eventually make Ida feel fundamentally different

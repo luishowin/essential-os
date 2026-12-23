@@ -1,6 +1,6 @@
 # 0010 — Sam is a separate OS search service, not an Ida tier
 
-**Status:** Accepted
+**Status:** Superseded by [0015](0015-sam-is-the-one-assistant.md)
 **Date:** 2026-11-03
 
 ## Context

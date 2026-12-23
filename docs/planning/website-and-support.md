@@ -29,7 +29,7 @@ The site is for someone who has never used Linux. Each page has one job:
 | Page | Job |
 |---|---|
 | Home | What it is, in one look |
-| Tour | The system running, from setup to dark mode, then Sam, Ida and recovery |
+| Tour | The system running, from setup to dark mode, then Sam and recovery |
 | Apps | All 24 apps, filtered by what works. Each opens its browser demo |
 | Progress | What works, what is missing, measurements, stages, the path to 2030 |
 | About | Why, SLATE, common questions, how to help, reporting a problem, links for builders |
@@ -138,7 +138,7 @@ Money is the only route with a boundary written into the page: sponsorship funds
 time and inference credits, in that order. It does not buy roadmap priority,
 influence, a support contract, a guaranteed reply, or a say in decisions.
 
-Non-money offers published as real today: build or run Ida Core and report
+Non-money offers published as real today: build or run Ida Core (archived name) and report
 results; lend a Fedora or KDE test machine or VM; GPU time for model evaluations
 once the suite exists; donated inference credits; UX critique using the
 twenty-seven interface studies; documentation, translations and issue triage.

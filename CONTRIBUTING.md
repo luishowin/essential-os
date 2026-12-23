@@ -29,12 +29,13 @@ Prefer small, reversible steps.
 - **Do not introduce a dependency** without recording why it is needed.
 - **Do not hard-code the project to one AI provider.** The capability model is
   ours; models are interchangeable components.
-- **Do not make MCP the fundamental architecture.** Ida's own capability model
+- **Do not make MCP the fundamental architecture.** Our own capability model
   is the primary abstraction; MCP may eventually be an interoperability layer.
 - **Do not expose unrestricted shell execution to the agent.** Terminal access
   is one controlled capability among many, with validation and risk levels.
-- **Do not build persistent memory** before ephemeral context and entity
-  resolution are useful.
+- **Do not hide memory.** What Sam remembers lives in files the person can read,
+  edit and delete, with a source for each fact.
+- **Do not let a model decide when to interrupt.** Rules trigger suggestions.
 - **Do not over-engineer future requirements** before the current layer works.
 
 ## Where things live
@@ -42,12 +43,12 @@ Prefer small, reversible steps.
 | Kind of change | Repository |
 |---|---|
 | Vision, roadmap, ADRs, brand, site, contract | **this repo** (`essential-os`) |
-| Ida's implementation and its detailed spec | [`luishowin/ida`](https://github.com/luishowin/ida) |
+| Sam: search, and the agent | [`luishowin/sam`](https://github.com/luishowin/sam) |
+| The archived Ida code, until it has moved | [`luishowin/ida`](https://github.com/luishowin/ida) |
 | Desktop assembly, shell, energy policy | the Essential Desktop working tree |
 
-Implementation detail for Ida belongs in Ida's own `ARCHITECTURE.md` and
-`DECISIONS.md`, not here. This repository links to it rather than copying it, so
-there is exactly one owner for every fact.
+Implementation detail for Sam belongs in Sam's own `docs/`, not here. This repository
+links to it rather than copying it, so there is exactly one owner for every fact.
 
 ## Working rules
 

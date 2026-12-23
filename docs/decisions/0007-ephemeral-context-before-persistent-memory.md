@@ -1,6 +1,6 @@
 # 0007. Ephemeral context before persistent memory
 
-- **Status:** Accepted
+- **Status:** Superseded by [0015](0015-sam-is-the-one-assistant.md)
 - **Date:** 2026-10-07
 
 ## Context

@@ -10,7 +10,7 @@ written engineering record. Security reports are welcome for:
 - anything in this repository that could expose a visitor, a contributor or a
   credential.
 
-Ida Core (`luishowin/ida`) and Sam (`luishowin/sam`) have their own repositories.
+Sam (`luishowin/sam`) and Ida Core (`luishowin/ida`, an archived name) have their own repositories.
 Report issues there if they are specific to those projects. Both are early-stage
 and provide no security warranty.
 

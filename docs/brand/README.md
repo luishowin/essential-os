@@ -11,8 +11,7 @@ whitespace and precision, not gradients and glow.
 
 ```text
 ESSENTIAL OS      the operating system
-Sam               the search and retrieval service
-Ida               the personal assistant
+Sam               the assistant
 SLATE             the hardware
 ```
 
@@ -25,7 +24,10 @@ Plain type. No integral substitution:
 
 **ESSENTIAL OS**
 
-Ida is just **Ida**. No brackets, no symbol.
+Sam is just **Sam**. No brackets, no symbol.
+
+**Ida** is an archived name, kept in reserve. Do not use it for anything new
+([ADR 0015](../decisions/0015-sam-is-the-one-assistant.md)).
 
 The identity is carried by the Geo typeface at 21% tracking, plus the EOS
 block-letter icon.

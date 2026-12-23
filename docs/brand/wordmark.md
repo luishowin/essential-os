@@ -12,13 +12,13 @@ ESSENTIAL OS
 
 Plain spelling. No substitutions. `ss` is just `ss`.
 
-Ida is plain as well:
+Sam is plain as well:
 
 ```text
-Ida
+Sam
 ```
 
-No angle brackets, no integral. Just `Ida`.
+No angle brackets, no integral. Just `Sam`.
 
 ## Treatment
 
@@ -28,21 +28,20 @@ No angle brackets, no integral. Just `Ida`.
 | Tracking | 21% (`letter-spacing: 0.21em`), even across the whole word |
 | Weight | Regular 400 (Geo ships a single weight) |
 | Colour | `currentColor`, so it works on dark and light without a second asset |
-| Case | Always uppercase for `ESSENTIAL OS`; `Ida` is capital-I + lowercase-da |
+| Case | Always uppercase for `ESSENTIAL OS`; `Sam` is capital-S + lowercase-am |
 
 ## Why it works
 
 - One typeface, one tracking, no special glyph. It reads as calm and technical.
 - 21% tracking gives it air without breaking the word apart.
 - Geo's geometric construction carries the identity, so no contrasting serif is needed.
-- ESSENTIAL OS, Ida, and SLATE all share the same typographic sensibility. SLATE stays plain uppercase in the same treatment.
+- ESSENTIAL OS, Sam and SLATE all share the same typographic sensibility. SLATE stays plain uppercase in the same treatment.
 
 ## The relationship of the marks
 
 ```text
 ESSENTIAL OS   the system
-Sam            the search service
-Ida            the personal assistant
+Sam            the assistant
 SLATE          the hardware
 ```
 

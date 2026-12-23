@@ -54,11 +54,11 @@ with a decision, or a documented reason to stay open.
    can move local, and what stays remote?
 5. **Semantic indexing of personal information**: which domains belong to Sam's
    local search registry, what is indexed, how, and with what privacy boundary?
-   Sam owns the OS search index; Ida keeps only ephemeral context until Pro.
+   Search owns the OS index; Sam's agent owns memory, in readable files (ADR 0015).
    Sam is specified in <https://github.com/luishowin/sam>.
 6. **Persistent memory**: what is worth remembering, in what form, and how is
    it kept honest and inspectable?
-7. **Where computation belongs**: the policy by which Ida chooses local,
+7. **Where computation belongs**: the policy by which Sam's agent chooses local,
    home-server or external execution.
 8. **Cross-application actions**: reliable multi-app flows on Linux, given
    compositor and sandbox constraints.

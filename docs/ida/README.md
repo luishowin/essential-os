@@ -1,5 +1,9 @@
 # Ida
 
+> **Ida is an archived name.** Since [ADR 0015](../decisions/0015-sam-is-the-one-assistant.md) this describes
+> **Sam's agent**. Where the text says Ida, read *Sam's agent*. Where it says Sam, read
+> *Sam's search*. The two are now one assistant, not separate products.
+
 **The personal assistant of Essential OS.**
 
 **Status:** Prototype → early architecture · **Date:** 2026-10-07

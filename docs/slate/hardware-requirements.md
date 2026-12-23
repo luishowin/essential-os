@@ -43,7 +43,7 @@ laptop, around a **Ryzen 5 5600U** class APU. That matters more than the SLATE
 concept right now: the software must be excellent on ordinary hardware, not
 merely on hardware that does not exist yet.
 
-If Ida runs well on a 5600U, it will run well on SLATE. If it needs a
+If Sam runs well on a 5600U, it will run well on SLATE. If it needs a
 data-centre GPU to open an application, the architecture is wrong.
 
 ## Software requirements this places on the hardware
@@ -54,7 +54,7 @@ The eventual hardware should expose, or make reachable:
 - enough **memory** for a small action model plus the system;
 - **storage** that can hold local models and a personal index;
 - **thermals** that allow sustained bursts without throttling to uselessness;
-- **sensors and hooks** that let Ida know the machine's state honestly.
+- **sensors and hooks** that let Sam know the machine's state honestly.
 
 ## Status
 

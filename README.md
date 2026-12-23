@@ -11,11 +11,9 @@ scratch. It is a long-term personal computing platform: a coherent operating
 system **assembled from proven open-source components**, with its own UX,
 orchestration and system-level software layered on top.
 
-Two separate systems provide its intelligence. **Sam** is the native,
-deterministic search and retrieval service: it answers questions about the
-computer itself. **Ida** is the personal assistant: it understands requests,
-acts through approved tools, converses, reasons and decides where computation
-belongs. They are peers, not one assistant with two names.
+**Sam** is its assistant. One half finds things on the computer, instantly and
+offline. The other half is an agent that remembers, suggests and acts through
+approved tools. They are one name for the person and two processes underneath.
 
 This repository is the **canonical engineering and design record** for the
 project. It holds the vision, the decisions, the roadmap, the brand and the
@@ -29,30 +27,26 @@ public site. The code lives in dedicated repositories, linked below.
         SLATE
           ↓
      Essential OS
-      ├── Sam   (search and retrieval)
-      └── Ida   (personal assistant)
+      └── Sam   (the assistant: search and agent)
 ```
 
 | Layer | What it is | State |
 |---|---|---|
 | **SLATE** | The eventual hardware: an extremely light, thin, modular ultrabook (999 g, ≤13″, Framework-style modularity). *Simple at rest, powerful on demand.* | **Speculative**, a hardware concept, not a product |
 | **Essential OS** | A Linux-based operating system assembled from excellent existing components (kernel, drivers, desktop, networking, audio, graphics, packaging, security), with our own UX and system services on top. | **Prototype**: a preview installs and runs in a virtual machine. Not released |
-| **Sam** | The native search and retrieval service. A deterministic, non-generative engine over a dense registry of domains, intents, retrieval rules and predefined handlers. It knows the computer and its permitted local information, not the outside world. | **Prototype** on one Fedora workstation; its core does the searching in the preview |
-| **Ida** | The personal assistant. Voice-first and local-first: understands intent, resolves context, uses approved tools, executes native actions, converses and escalates complex work to local or cloud models. Uses Sam for local lookup. | **Prototype → early architecture**, Core is real and released |
+| **Sam** | The assistant, in two processes. **Search** is deterministic, offline and always ready. **The agent** converses, remembers in readable files, suggests and acts through approved tools, locally or with a provider the person chose. | Search: **Prototype** on one Fedora workstation, and it does the searching in the preview. Agent: **Planned**, from code released as Ida Core |
 
 The relationship should feel like parts of one universe:
 
 ```text
 ESSENTIAL OS
-  ├── Sam
-  └── Ida
+  └── Sam
 
 SLATE
 ```
 
-Sam and Ida are independent systems with independent roadmaps. Sam is not a tier
-of Ida, and Ida is not a conversational wrapper around Sam. See
-[ADR 0010](docs/decisions/0010-sam-separate-os-search-service.md).
+Until December 2026 the agent was a separate assistant called Ida. That name is
+archived. See [ADR 0015](docs/decisions/0015-sam-is-the-one-assistant.md).
 
 ---
 
@@ -88,7 +82,7 @@ unless it is.
 
 ### Exists now
 
-- **Ida Core**, a keyboard-first *find / launch / ask* panel for Linux, written
+- **Ida Core** (archived name), a keyboard-first *find / launch / ask* panel for Linux, written
   in Rust. It is a real, released application with three tagged releases
   (`v0.0.1`, `v0.0.2`, `v0.0.3`) and a fourth line in progress.
   → [`luishowin/ida`](https://github.com/luishowin/ida)
@@ -100,7 +94,7 @@ unless it is.
   as the `0.0.6` foundation.
 - **A bootable preview**, built as an experiment. It installs from an ISO into a
   virtual machine, then logs in to an Essential desktop and runs all twenty-four
-  app studies in real windows. Fifteen of them work on real data. It is not a release,
+  app studies in real windows. Sixteen of them work on real data. It is not a release,
   it has never run on a real computer, and its code is not published yet.
   → [ADR 0012](docs/decisions/0012-bootable-preview-spike.md) and
   [screenshots](https://luishowin.github.io/essential-os/tour/)
@@ -119,9 +113,7 @@ unless it is.
 
 ### Being explored
 
-- **Sam**, the native search and retrieval engine: specified in
-  `Essential_OS_Sam_and_Ida_Specification_v1.1` and now a Fedora prototype in its
-  own repository. → [`luishowin/sam`](https://github.com/luishowin/sam)
+- **Sam's search half**, now a Fedora prototype in its own repository. → [`luishowin/sam`](https://github.com/luishowin/sam)
 - Local AI infrastructure: small action models, embeddings and semantic
   retrieval, model quantisation, and the split between local and external
   inference.
@@ -133,15 +125,15 @@ unless it is.
 
 ### Planned
 
-- Ida Pro and Ida Max tiers: memory, context, integrations, multi-step
-  planning, goals and verification.
+- Sam's agent: memory in readable files, a daily brief, app methods, multi-step
+  planning and verification.
 - A provider-agnostic model router that decides where computation belongs.
 
 ### Speculative
 
 - **SLATE**, the 999 g modular ultrabook.
 - The personal **computing fabric**: a laptop, a home server and external
-  compute, with Ida deciding where work happens.
+  compute, with Sam deciding where work happens.
 - Distributed workloads and a personal semantic OS layer.
 
 If a thing is speculative, it says so. If a thing is documented but not built,
@@ -153,8 +145,8 @@ it says so. See the status legend in
 ## How this repository is organised
 
 - **This repository** is the canonical engineering and design record.
-- **`luishowin/ida`** owns Ida's implementation and detailed specification.
 - **`luishowin/sam`** owns Sam's architecture, registry design and roadmap.
+- **`luishowin/ida`** holds the archived name's code until the agent has moved into Sam.
 - **The design tool** owns visual exploration; decisions and token values are
   recorded here.
 - **GitHub Issues** own work that needs doing.
@@ -176,15 +168,17 @@ The consolidated spec incorporates the Product Vision Extension, including the
 Store, offline delivery, sample media, accessibility and safe customization.
 These are planned requirements, not claims of shipped functionality.
 
-The authoritative Sam/Ida architecture is
+The intelligence layer is decided in
+[ADR 0015](docs/decisions/0015-sam-is-the-one-assistant.md). The earlier
+Sam and Ida specification is kept as history:
 [`docs/specifications/Essential_OS_Sam_and_Ida_Specification_v1.1.pdf`](docs/specifications/Essential_OS_Sam_and_Ida_Specification_v1.1.pdf)
-(3 November 2026). It supersedes the v1.0 tiered assistant specification.
+(3 November 2026).
 
 ```text
 docs/          the record: vision, architecture, decisions, research
   essential-os-specification.md  the product and technical specification (v0.3)
   specifications/  authoritative standalone specifications
-  ida/           the personal assistant (narrative; detail lives in the ida repo)
+  ida/           Sam's agent, written under its archived name, Ida
   essential-os/  the operating system layer
   slate/         the hardware layer
   decisions/     architecture decision records (ADRs)
@@ -203,9 +197,9 @@ src/           why there is no implementation here
 
 **Implementation repositories:**
 
-- Ida: <https://github.com/luishowin/ida> (Rust: `ida-core`, `ida-linux`,
-  `ida`, `ida-voice`)
 - Sam: <https://github.com/luishowin/sam> (Rust, Fedora prototype)
+- Ida, archived name: <https://github.com/luishowin/ida> (Rust: `ida-core`,
+  `ida-linux`, `ida`, `ida-voice`), the source for Sam's agent
 - Bootable preview: `essential-os-preview` (working tree, not published yet)
 - Essential Desktop: the Fedora/Plasma assembly (working tree, private)
 - Early intent-router experiments: `Labs/jev-routing-test` (TypeScript)

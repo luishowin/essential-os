@@ -16,9 +16,9 @@
 This is the consolidated, editable product specification. It incorporates the
 [Product Vision Extension](Essential%20OS%20%E2%80%94%20Product%20Vision%20Extension.pdf)
 and the [Sam/Ida v1.1 specification](specifications/Essential_OS_Sam_and_Ida_Specification_v1.1.pdf).
-The extension supplies product requirements; v1.1 and
-[ADR 0010](decisions/0010-sam-separate-os-search-service.md) govern the Sam/Ida
-boundary. Accepted ADRs record decisions; older proposals and research remain
+The extension supplies product requirements.
+[ADR 0015](decisions/0015-sam-is-the-one-assistant.md) governs the intelligence layer
+and replaces the two-product split in v1.1. Accepted ADRs record decisions; older proposals and research remain
 historical evidence rather than competing current specifications.
 
 Requirements below are **Planned** unless an implementation status is explicitly
@@ -28,7 +28,7 @@ gates. The [first-preview scope](planning/mvp-scope.md) is the initial release
 cut line; the full ecosystem is not a prerequisite for that preview.
 [Build tracker](status.md) entries are interface prototypes and one bootable
 preview, an experiment; none of them is shipped software.
-Detailed implementation status belongs to the Ida and Sam repositories.
+Detailed implementation status belongs to the Sam repository.
 
 ## 1. Product definition
 
@@ -150,12 +150,10 @@ Intelligent capabilities integrate through structured interfaces and explicit pe
 
 The intelligence layer must never receive unrestricted access to the operating system.
 
-Essential OS separates two systems with different responsibilities:
+Essential OS has one assistant, **Sam**, in two processes:
 
-- **Sam** is the native search and retrieval service. It answers questions about the computer and its permitted local information through a versioned registry, local indexes and deterministic handlers. It uses no generative model, performs no reasoning and keeps no personal memory.
-- **Ida** is the personal assistant. It understands requests, resolves context, uses approved tools, executes native actions, converses, reasons and escalates complex work to local or cloud models through a privacy gate.
-
-They are peers. Sam is not a tier of Ida, and Ida does not own the operating system's search architecture. Ida may call Sam through a typed interface.
+- **Search** answers questions about the computer and its permitted local information through a versioned registry, local indexes and fixed handlers. It keeps no memory and never uses the network.
+- **The agent** understands requests, resolves context, uses apps through approved methods, remembers in readable files, suggests, and passes work to a local model or a provider the person chose.
 
 ## 5. Platform and development strategy
 
@@ -399,64 +397,49 @@ Fedora-compatible packages. Neither workflow guarantees universal compatibility.
 
 ## 8. Intelligent interaction
 
-Essential OS contains two separate intelligent systems. They may share read-only operating-system data services, but they do not share a registry, an interface or a decision policy.
+Sam is the assistant. People meet one name; underneath, two processes keep different promises. [ADR 0015](decisions/0015-sam-is-the-one-assistant.md) holds the reasoning.
 
-| Characteristic | Ida | Sam |
+| Characteristic | Search (`sam`) | Agent (`sam-agent`) |
 |---|---|---|
-| Product role | Personal assistant | OS search assistant |
-| Primary purpose | Understand, assist and act | Retrieve and present OS information |
-| Generative model | Yes, through Tier 2 | No |
-| Reasoning | Yes, through Tier 2 | No |
-| Voice | Voice-first | Primarily search UI; integration as required |
-| Conversational memory | May maintain controlled context | None |
-| Cache | Where useful | Bounded performance cache |
-| Domain | General assistance and computer interaction | The computer itself |
-| Web search | Can request it | Never invokes it itself |
-| Multi-step work | Yes, through Hermes | No |
-| OS integration | Uses approved executors and tools | Uses registered local sources and handlers |
+| Purpose | Find, open, calculate, run fixed actions | Converse, summarise, draft, plan, suggest |
+| Models | None needed; an optional small router proposes one typed call | Local, or a provider the person chose |
+| Memory | None; a bounded performance cache | Short-term context, and long-term facts in readable files |
+| Network | Never | Only for a provider the person turned on |
+| Voice | Local speech to text | Uses the same |
+| Runs | Always ready | Starts when needed, leaves when idle |
+| Domain | The computer itself | The person's work, through app methods |
 
-### Sam: native search and retrieval
+### Search
 
-Sam is the native search assistant embedded in Essential OS. Its knowledge boundary is the computer it runs on: the operating system, installed applications, settings, hardware, devices, services, local documentation, indexed files and other permitted local information.
-
-Sam is not a language model, chatbot, agent or general-purpose assistant. It recognises a supported intent, retrieves the matching registry entry, runs a predefined read-only handler and presents structured results. It does not reason, generate original explanations, hold a conversation or build a personal profile.
-
-**Knowledge domains:** filesystem and local content; applications; settings and OS navigation; hardware and devices; live system state; networking; media and codecs; local documentation; and Essential OS itself.
-
-**Out of domain:** general knowledge, current affairs, external research, open-ended explanation, creative writing, planning, multi-step agent work and general conversation. Sam returns a typed handoff rather than guessing.
+Its knowledge boundary is the computer it runs on: the operating system, installed applications, settings, hardware, devices, services, local documentation, indexed files and other permitted local information. General knowledge, current affairs, writing, planning and conversation are out of domain; search returns a typed handoff instead of guessing.
 
 **Technical direction:**
 
-- deterministic, non-generative runtime;
 - a versioned registry of domains, intents, phrasings, slots, handlers, templates and evaluation cases;
-- hybrid retrieval: exact and lexical matching first, optional compact embeddings when useful, deterministic ranking and calibrated confidence thresholds;
-- predefined, read-only handlers over approved local sources;
-- a bounded operational cache with TTL and dependency invalidation — never personal memory;
-- no network egress and no provider selection;
-- structured results with provenance, freshness and constrained result actions;
+- exact and lexical matching first, optional compact embeddings when useful, deterministic ranking and calibrated confidence thresholds;
+- predefined handlers over approved local sources, and a fixed list of actions;
+- a bounded cache with expiry and invalidation, never personal memory;
+- structured results with provenance and freshness;
 - low resource cost, with 4 GB systems as the compatibility target.
 
 **Status:** Fedora prototype on one workstation. Its core does the searching in the [bootable preview](decisions/0012-bootable-preview-spike.md). See <https://github.com/luishowin/sam>.
 
-### Ida: personal assistant
+### Agent
 
-Ida is the personal assistant and an independent project. It is voice-first and local-first: it understands natural-language requests, resolves context, selects approved tools, controls the system through an executor, converses, reasons and delegates complex work to local or cloud models under a privacy gate.
+- **Memory** is Markdown the person can read, edit and delete. Every fact carries its source and date.
+- **Suggestions** are triggered by rules and may be worded by a model. They appear in one daily brief, off until turned on.
+- **Apps** are used through the methods they already offer, marked read, write or confirm. The same methods may be offered over MCP.
+- **Outside text** (mail, invitations, web pages, shared files) is untrusted. After reading any, sending and deleting each need a click.
+- **Cloud** is off until connected, and Sam shows what will leave the computer before it does.
 
-Ida keeps its Tier 0 (deterministic commands), Tier 1 (small action model) and Tier 2 (advanced intelligence) architecture. Hermes remains the agent loop for multi-step work. Ida is the user-facing assistant and routing layer, not a competing agent framework.
-
-Ida may use Sam as a specialised utility for OS search and information retrieval. Ida interprets Sam's results, explains them conversationally or decides that further reasoning is required.
-
-Essential OS must remain fully usable without Ida. Ida's identity, memory, personal context and roadmap are not tied to Sam. Its personality and voice are its own and are not part of Sam.
-
-**Status:** prototype to early architecture; Ida Core is implemented and released. See <https://github.com/luishowin/ida>.
+**Status:** planned. Most of its parts exist in the released code of Ida Core, an archived name.
 
 ### The boundary
 
-- Sam proposes; the caller validates and acts. Sam has no execution path.
-- Sam never chooses or invokes a web search, local model or cloud model. It returns a typed handoff and the calling layer decides.
-- Ida's executor remains the single policy choke point for state-changing operations.
-- A shared file, application or device catalogue must have one owner and one versioned interface. Sharing an index does not mean sharing memory, registries or policies.
-- Sam and Ida have independent evaluation criteria and independent roadmaps.
+- The agent calls search. Search never calls the agent and never invokes a cloud model or a web search.
+- One policy layer decides on every state-changing action. Models propose; they never approve.
+- A shared file, application or device catalogue has one owner and one versioned interface. Sharing an index does not mean sharing memory.
+- Each process works without the other, and Essential OS works without either.
 
 ## 9. Configuration, reproducibility and recovery
 
@@ -685,7 +668,7 @@ Essential OS will not initially attempt to:
 - Support every hardware configuration at launch.
 - Become a mobile operating system in its first release.
 - Require proprietary cloud services.
-- Depend on Ida to perform ordinary desktop functions.
+- Depend on Sam's agent to perform ordinary desktop functions.
 
 The eventual SLATE ultrabook remains a separate, speculative hardware project.
 
@@ -715,16 +698,15 @@ Decisions should be documented in the architecture decision record system and sh
 | Linux/Fedora direction | Chosen as current foundation |
 | Fedora + KDE desktop assembly | Prototype |
 | Canonical desktop base | Independent shell on Wayfire, [ADR 0013](decisions/0013-independent-shell.md) |
-| Ida Core | Implemented / released |
-| Ida capability and trust architecture | Implemented foundation |
-| Sam architecture and boundary | Specified |
-| Sam implementation | Prototype on one Fedora workstation |
+| Sam's search | Prototype on one Fedora workstation |
+| Sam's agent | Planned |
+| Capability and trust architecture | Implemented foundation, in Ida Core (archived name, released) |
 | Desktop UI discovery | In progress, approximately 20% by current owner estimate |
 | Design system | In progress |
-| First-party application ecosystem | Planned; 24 application UI mockups, not native implementations. Fifteen work on real data, in the bootable preview only |
+| First-party application ecosystem | Planned; 24 application UI mockups, not native implementations. Sixteen work on real data, in the bootable preview only |
 | UI prototype collection | 27 current studies: 24 apps, desktop shell and 2 hardware/UI studies; see [tracker](status.md) |
 | Essential Store, sample media and expanded toolkit | Planned |
-| Public site and Sprite guide | Published; guide is separate from Sam and Ida |
+| Public site and Sprite guide | Published; guide is separate from Sam |
 | RPM packaging and DNF installation | Planned |
 | Configuration restoration pipeline | Planned |
 | Bootable ISO | Planned. An experimental preview installs and runs in a virtual machine; not published, see [ADR 0012](decisions/0012-bootable-preview-spike.md) |

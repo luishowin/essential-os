@@ -67,7 +67,7 @@ builder and the assistant share the same record.
 
 ## Preview aggressively, commit conservatively
 
-A design principle that will run through Ida and through the whole interface:
+A design principle that will run through Sam and through the whole interface:
 the system may speculate visually as fast as the user can type, but destructive
 or irreversible actions must never execute merely because a partial phrase
 resembles an intent.
@@ -79,7 +79,7 @@ pass work outward when a task genuinely needs larger reasoning, current
 information, or a specialised service. The objective is not "never use cloud
 AI." The objective is:
 
-> **Ida decides where computation belongs.**
+> **Sam decides where computation belongs.**
 
 Sensitive data preferentially stays local, and when something is passed outward,
 only the minimum necessary context is shared. See

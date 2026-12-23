@@ -39,7 +39,7 @@ The concept:
 ## Relationship to the other layers
 
 SLATE is not just a host for the software. It is designed around the idea that
-Ida helps the user **exploit the hardware**: deciding when to be quiet and when
+Sam helps the user **exploit the hardware**: deciding when to be quiet and when
 to burst, and eventually deciding where computation belongs across a personal
 computing fabric.
 
@@ -47,6 +47,5 @@ computing fabric.
 SLATE            ← designed around "simple at rest, powerful on demand"
    ↓
 Essential OS     ← assembled, owned, local-first
-   ├── Sam       ← the OS search and retrieval service
-   └── Ida       ← the personal assistant that uses the machine well
+   └── Sam       ← the assistant that uses the machine well
 ```

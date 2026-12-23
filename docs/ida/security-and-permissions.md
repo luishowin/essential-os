@@ -1,5 +1,9 @@
 # Security and Permissions
 
+> **Ida is an archived name.** Since [ADR 0015](../decisions/0015-sam-is-the-one-assistant.md) this describes
+> **Sam's agent**. Where the text says Ida, read *Sam's agent*. Where it says Sam, read
+> *Sam's search*.
+
 **Status:** Architecture + Implemented · **Date:** 2026-10-07
 
 This is where the project is deliberately strict. The single most dangerous
