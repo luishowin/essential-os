@@ -62,10 +62,10 @@
   });
 
   // ── Leave the assistant out ──
-  var ida = one("#ida");
-  if (ida) ida.addEventListener("click", function () {
-    var on = ida.getAttribute("aria-checked") !== "true";
-    ida.setAttribute("aria-checked", String(on)); one(".keeps").classList.toggle("no-ida", !on);
+  var agent = one("#agent");
+  if (agent) agent.addEventListener("click", function () {
+    var on = agent.getAttribute("aria-checked") !== "true";
+    agent.setAttribute("aria-checked", String(on)); one(".keeps").classList.toggle("no-agent", !on);
   });
 
   // ── The search box types only while it is on screen ──
@@ -102,7 +102,7 @@
     steps.forEach(function (s) { mid.observe(one(".step__text", s)); });
   }
 
-  // ── Tour: what Ida would do with a request ──
+  // ── Tour: what Sam would do with a request ──
   var out = one(".ask__out"), asks = all("button[data-ask]");
   asks.forEach(function (b) {
     b.addEventListener("click", function () {

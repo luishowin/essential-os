@@ -101,7 +101,7 @@ window.SPRITE_CONFIG = {
     try: {
       patterns: [/\b(try|test|play with|demo|use it|use essential|see it|look at it|hands on)\b/, /\bwhat can i\b/],
       responses: [
-        say("All 24 apps open in your browser on the " + page("apps/", "Apps page") + ", with made-up data. The 15 marked Works today use real files in the test version; the other 9 are concepts you can click through.", "pointing", ["Can I download it?", "Which apps work?"]),
+        say("All 24 apps open in your browser on the " + page("apps/", "Apps page") + ", with made-up data. The 16 marked Works today use real files in the test version; the other 8 are concepts you can click through.", "pointing", ["Can I download it?", "Which apps work?"]),
         say("The quickest way is the " + page("apps/", "Apps page") + ": every app runs in the browser, nothing to install. For the whole system, the " + page("tour/", "tour") + " has real screenshots.", "directions"),
       ],
     },
@@ -125,9 +125,9 @@ window.SPRITE_CONFIG = {
       ],
     },
     apps: {
-      patterns: [/\b(apps?|applications?|programs?|software|which (ones|apps)|works? today|real data)\b/],
+      patterns: [/\b(apps?|applications?|programs?|software|which (ones|apps)|works? today|real data)\b/, /\b(files|photos|camera|notes|calendar|clock|alarms?|weather|recorder|colou?r picker|health|bible|task manager|calculator)\b/],
       responses: [
-        say("In the test version, 15 apps use real data: Files, Photos, Notes, Calendar, Clock, Weather, Sound Recorder, Color Picker, Help, Health, Bible, Settings, Software, Task Manager and Calculator. Terminal and Firefox are programs that already existed. The other 9 run on sample data, marked Concept on the " + page("apps/", "Apps page") + ".", "presenting", ["Can I download it?", "What is the preview?"]),
+        say("In the test version, 16 apps use real data: Files, Photos, Camera, Notes, Calendar, Clock, Weather, Sound Recorder, Color Picker, Help, Health, Bible, Settings, Software, Task Manager and Calculator. Terminal and Firefox are programs that already existed. The other 8 run on sample data, marked Concept on the " + page("apps/", "Apps page") + ".", "presenting", ["Can I download it?", "What is the preview?"]),
       ],
     },
     preview: {
@@ -161,16 +161,23 @@ window.SPRITE_CONFIG = {
       ],
     },
     ai: {
-      patterns: [/\b(ai|ida|assistant|llm|model|chatgpt|intelligen(t|ce)|agent)\b/],
+      patterns: [/\b(ai|assistant|llm|model|chatgpt|intelligen(t|ce)|agent)\b/],
       responses: [
-        say("Ida is the optional assistant, and it is not the system: files, search, settings and every app must work without it. Today Ida Core is an early keyboard launcher for Fedora, built from source, with no installer. The code is on [GitHub](" + GH + "ida).", "presenting", ["What is Sam?", "Do I have to use AI?"]),
-        say("No, you never have to use AI. Ida is planned and optional, and everything has to work without it.", "acknowledging"),
+        say("Sam is the assistant, in two halves. Search works today and never goes online. The half that would talk with you and act for you is planned and optional: files, search, settings and every app must work without it.", "presenting", ["What is Sam?", "Do I have to use AI?"]),
+        say("No, you never have to use AI. The half of Sam that would act for you is planned and optional, and everything has to work without it.", "acknowledging"),
+      ],
+    },
+    ida: {
+      patterns: [/\bida\b/],
+      weight: 2,
+      responses: [
+        say("Ida is an earlier name. Since December 2026 there is one assistant, called Sam. Ida Core, an early launcher for Fedora, is still on [GitHub](" + GH + "ida), and its code will become the half of Sam that acts for you.", "presenting", ["What is Sam?", "Do I have to use AI?"]),
       ],
     },
     sam: {
       patterns: [/\bsam\b/, /\b(search|find files)\b/],
       responses: [
-        say("Sam is a local search prototype: it answers questions about the computer itself, such as files, apps, settings or Wi-Fi, without a generative model, and names where each answer came from. The test version uses its core to search apps and files. The code is on [GitHub](" + GH + "sam).", "searching"),
+        say("Sam is the assistant, and today the part that works is search: it answers questions about the computer itself, such as files, apps, settings or Wi-Fi, without going online. A second half that acts for you is planned and optional. The code is on [GitHub](" + GH + "sam).", "searching"),
       ],
     },
     slate: {

@@ -1,5 +1,5 @@
 name: Bug report
-description: Something is broken in a mockup, the site, or Ida Core.
+description: Something is broken in a mockup, the site, Sam or Ida Core.
 title: "[bug] "
 labels: ["bug"]
 body:
@@ -18,8 +18,8 @@ body:
       options:
         - The Essential OS website
         - An interface study (mockup)
-        - Ida Core
-        - Sam
+        - Sam's search
+        - Ida Core (archived name)
         - Documentation
         - Something else
     validations:

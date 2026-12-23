@@ -150,7 +150,7 @@ const T=[
 <div class="card"><b>Tip.</b> The <i>Go</i> and <i>View</i> menus hold everything narrow layouts hide, so nothing is out of reach at any window size.</div>`},
 {id:'what',s:'About Essential',t:'What is Essential OS?',tag:['pr','Direction + early build'],b:`<p>An open-source personal computing environment built to be understood, adapted and rebuilt. It joins five things that are usually fragmented: a Linux foundation, integrated applications, a consistent desktop, modular system components and optional intelligent services.</p>
 <p>It is <b>not</b> a distribution with a custom theme. Hardware, software, design, security and ownership are meant to reinforce one another.</p>
-<h2>Two names to know</h2><p><b>Ida</b> is the optional intelligent layer. <b>SLATE</b> is the eventual hardware. Neither is the operating system itself.</p>
+<h2>Two names to know</h2><p><b>Sam</b> is the assistant: search today, and an optional agent later. <b>SLATE</b> is the eventual hardware. Neither is the operating system itself.</p>
 <p><a href="${SITE}" target="_blank" rel="noopener">Read the project journal</a></p>`},
 {id:'apps',s:'App Suite',t:'Applications',tag:['pr','Mockups'],b:`<p>The suite is a direction: Files, Notes, Calendar, Photos, Music, Calculator and more as they mature. What exists today are <b>interface mockups</b>: real interaction in the browser, mocked data and no system integration.</p>
 <div class="grid">${APPS.map(a=>`<a href="${SITE}prototypes/apps/${slug(a)}/" target="_blank" rel="noopener">${a}<small>Prototype</small></a>`).join('')}</div>
@@ -159,26 +159,28 @@ const T=[
 {id:'window',s:'Windows & Shortcuts',t:'Windows & shortcuts',tag:['ok','Prototype'],b:`<p>Drag the empty part of the top bar to move the window; drag any edge or corner to resize (minimum 360 × 300). Double-click the bar to maximize. Dragging a maximized window pulls it free under your pointer.</p>
 <p>The taskbar has presets (Min, Compact, Default, Fill) and a live readout of size and position. Your window rectangle is remembered between visits.</p>
 <div class="card kb"><kbd>/</kbd><span>Focus search</span><kbd>Alt ←  /  →</kbd><span>Previous / next topic</span><kbd>F11</kbd><span>Full screen on and off</span><kbd>Esc</kbd><span>Leave full screen, close menu, clear search</span><kbd>← → ↑ ↓</kbd><span>Move through menus</span></div>`},
-{id:'ida',s:'Ida and Sam',t:'Ida and Sam',tag:['ok','Ida Core: implemented'],b:`<p><b>Ida</b> is the optional assistant: a launcher growing into a system agent. Ida Core (Rust, v0.0.1–v0.0.3) already has a find / launch / ask panel, a capability registry, a trust path and a bounded planner. It is replaceable: use another compatible agent, another model, or none.</p>
-<p><b>Sam</b> is the native search service. It is deterministic: no generative model, fixed intent handlers, every result names its source and freshness, and out-of-domain questions are handed off instead of guessed. Sam works with no Ida present.</p>
+{id:'sam',s:'Sam',t:'Sam, the assistant',tag:['pr','Search: prototype'],b:`<p><b>Sam</b> is the assistant, in two halves that keep different promises. You can have the first without the second.</p>
+<p><b>Search</b> finds files, apps, settings and facts about this computer. It has no memory, never uses the network, and needs no generative model. A question it cannot answer is handed on instead of guessed.</p>
+<p><b>The agent</b> is planned. It would talk with you, remember in files you can read, and act through approved methods. It is optional and replaceable: use another compatible agent, another model, or none.</p>
 <p>The guiding idea: <i>actualise intents as fast as you can type</i>. Preview aggressively, commit conservatively.</p>
-<p><span class="tag pr">Sam: Fedora prototype</span> <a href="https://github.com/luishowin/sam" target="_blank" rel="noopener">Sam repository</a> · <a href="https://github.com/luishowin/ida" target="_blank" rel="noopener">Ida repository</a></p>`},
+<p>Until December 2026 the agent was a separate assistant called Ida. That name is archived.</p>
+<p><span class="tag pr">Search: Fedora prototype</span> <a href="https://github.com/luishowin/sam" target="_blank" rel="noopener">Sam repository</a></p>`},
 {id:'trust',s:'Trust & Permissions',t:'Trust and permissions',tag:['pl','Design target'],b:`<p><b>AI is the tool. The user is the architect and overseer.</b> The system decides; the agent proposes.</p>
 <ul><li>Deterministic checks establish facts; AI interprets and explains.</li><li>Uncertainty is stated, never smoothed over.</li><li>Destructive, private or system-wide changes need stronger authorisation.</li><li>Local processing is preferred; sending anything outside is explicit.</li><li>Security is managed in Settings: no extra app sprawl.</li></ul>
 <p>Honest limit: AI is not an infallible antivirus and not the security boundary. Most unexplained events are bugs or misconfiguration.</p>`},
 {id:'recovery',s:'Ownership & Recovery',t:'Ownership and recovery',tag:['pl','Planned'],b:`<p>Modify, replace, break, recover. The goal is to regenerate the intended system from one configuration entry point, backed by version-controlled files and reproducible package sources.</p>
 <div class="card"><b>Back up your data.</b> A configuration file rebuilds software, not your life. Documents, photos, credentials and private data still need real backups.</div>`},
-{id:'status',s:'What\u2019s Real',t:'What is real?',tag:['ok','Updated Nov 2026'],b:`<p>Early stage. The project journal separates the states like this:</p>
-<h2><span class="tag ok">Implemented</span></h2><p>Ida Core: panel, capability registry, trust path, ephemeral context, planner, verification.</p>
-<h2><span class="tag pr">Prototype</span></h2><p>Essential Desktop (Fedora + KDE Plasma), Ida interaction runtime, local action model (Ollama + FunctionGemma), Sam, and 17 interface studies.</p>
-<h2><span class="tag pl">Planned</span></h2><p>Ida Pro / Max tiers, semantic index, provider-agnostic model router.</p>
+{id:'status',s:'What\u2019s Real',t:'What is real?',tag:['ok','Updated Dec 2026'],b:`<p>Early stage. The project journal separates the states like this:</p>
+<h2><span class="tag ok">Implemented</span></h2><p>Ida Core (archived name): panel, capability registry, trust path, ephemeral context, planner, verification.</p>
+<h2><span class="tag pr">Prototype</span></h2><p>Essential Desktop (Fedora + KDE Plasma), interaction runtime, local action model (Ollama + FunctionGemma), Sam’s search, and 17 interface studies.</p>
+<h2><span class="tag pl">Planned</span></h2><p>Sam’s agent, semantic index, provider-agnostic model router.</p>
 <h2><span class="tag pl">Research</span></h2><p>Small action models, embeddings and retrieval, quantisation, local-vs-external split.</p>
 <p>Open question: GNOME or KDE Plasma as the desktop base. <a href="${REPO}/blob/main/docs/status.md" target="_blank" rel="noopener">Full status record</a></p>`},
 {id:'slate',s:'SLATE Hardware',t:'SLATE hardware',tag:['pl','Concept'],b:`<p>A direction, not a product. Thin, light, modular and repairable, with physical feedback (key feel, acoustics, status LEDs) and software that is quiet at rest and serious when asked.</p>
 <div class="card kb"><b>Mass</b><span>~999 g target</span><b>Display</b><span>≤ 13″ target</span><b>Build</b><span>Repairable, upgradeable</span></div>
 <p>These are design targets, not finished specifications. Target year: 2030.</p>`},
-{id:'faq',s:'Common Questions',t:'FAQ',tag:['ok','Prototype'],b:`<h2>Can I install Essential OS?</h2><p>Not yet. There is no installable release. Ida Core is the released piece.</p>
-<h2>Do I need Ida?</h2><p>No. Basic operation never depends on an AI agent.</p>
+{id:'faq',s:'Common Questions',t:'FAQ',tag:['ok','Prototype'],b:`<h2>Can I install Essential OS?</h2><p>Not yet. There is no installable release.</p>
+<h2>Do I need Sam’s agent?</h2><p>No. Basic operation never depends on an AI agent.</p>
 <h2>Are the app mockups real software?</h2><p>No. Data, files and system integration are mocked.</p>
 <h2>Why no screenshots of a desktop?</h2><p>There is no finished desktop to show honestly.</p>
 <h2>Where do I follow along or contribute?</h2><p><a href="${REPO}" target="_blank" rel="noopener">The essential-os record</a> on GitHub (MIT licence).</p>`}
@@ -189,7 +191,7 @@ start:`<h2>How this help is organised</h2>
 <h2>Reading the status labels</h2>
 <p>A label under a page title tells you how much weight to put on it. <b>Implemented</b> means code exists and runs. <b>Prototype</b> means a working study that is not a finished product. <b>Planned</b> means decided but not built. <b>Research</b> means an open question being explored.</p>
 <h2>Moving around</h2>
-<p>The arrows in the bar below step through the topics in order. The sidebar jumps anywhere. Search looks through every page at once, so a single word like “backup” or “ida” is often the quickest route.</p>
+<p>The arrows in the bar below step through the topics in order. The sidebar jumps anywhere. Search looks through every page at once, so a single word like “backup” or “sam” is often the quickest route.</p>
 <h2>If you get lost</h2>
 <p>Return to this page from the sidebar at any time. Nothing in Help changes your system; it only reads. Closing the window and reopening it from the taskbar brings you back to the same topic.</p>
 <h2>Making it comfortable</h2>
@@ -226,20 +228,20 @@ window:`<h2>The three controls</h2>
 <p>The layout responds to the window, not the screen. As you shrink it, the sidebar tucks away and the topic list moves into a button in the bottom bar, then the menus fold into a single menu button. Nothing is removed; it only moves somewhere closer to hand.</p>
 <h2>What is remembered</h2>
 <p>Window size and position, theme, text size, sidebar state and your last topic are kept in this browser only. Clearing site data resets them.</p>`,
-ida:`<h2>Two different jobs</h2>
-<p>Sam answers questions. Ida acts on intentions. Keeping them separate means a simple lookup never needs a language model, and a bigger task can bring one in only when it helps.</p>
-<h2>How Sam behaves</h2>
-<p>Sam is deterministic. The same question gives the same answer, every result names where it came from and how fresh it is, and if a question is outside what the computer itself can answer, Sam says so and hands it on instead of inventing something.</p>
-<h2>How Ida behaves</h2>
-<p>Ida is a find, launch and ask panel today, with a registry of what the system can do, a trust step before anything runs, and a planner that works within limits. It is meant to grow towards a system agent, but each step is gated by what you have allowed.</p>
+sam:`<h2>One name, two halves</h2>
+<p>Search answers questions. The agent would act on intentions. Keeping them in separate programs means a simple lookup never needs a language model, and a bigger task can bring one in only when it helps.</p>
+<h2>How search behaves</h2>
+<p>The same question gives the same answer, every result names where it came from and how fresh it is, and if a question is outside what the computer itself can answer, search says so and hands it on instead of inventing something.</p>
+<h2>How the agent would behave</h2>
+<p>It starts when you need it and leaves when it is idle. What it remembers is kept in files you can read, edit and delete, each fact with its source and date. Suggestions would come once a day, in one place, and only after you turn them on.</p>
 <h2>Preview first, commit later</h2>
-<p>The working rule is to preview aggressively and commit conservatively. Ida may show you what a change would do before doing it. Anything destructive, private or system-wide asks for stronger confirmation.</p>
+<p>The working rule is to preview aggressively and commit conservatively. Sam may show you what a change would do before doing it. Anything destructive, private or system-wide asks for stronger confirmation.</p>
 <h2>Replaceable by design</h2>
-<p>You can use a different agent, a different model, or none at all. The system exposes capabilities through documented interfaces, so Ida is one client among possible others, not a requirement.</p>
+<p>You can use a different agent, a different model, or none at all. The system exposes capabilities through documented interfaces, so Sam’s agent is one client among possible others, not a requirement.</p>
 <h2>Local first</h2>
-<p>Small local models handle simple actions where they can. Anything that leaves your machine is a deliberate, visible choice, never a quiet default.</p>
+<p>Everything stays on this computer until you connect an outside service. Before anything is sent, you would see exactly what leaves.</p>
 <h2>Current limits</h2>
-<p>Ida Core is real and runs. Larger tiers, a semantic index and a model router are planned, not built. Treat anything beyond Ida Core as direction.</p>`,
+<p>Search is a prototype on one computer. The agent is planned, not built. Most of its parts exist in Ida Core, a released launcher under the archived name.</p>`,
 trust:`<h2>The basic rule</h2>
 <p>The system decides and the agent proposes. An assistant can suggest a change, prepare it and explain it, but permission lives in the system, where you can see and revoke it.</p>
 <h2>Facts versus interpretation</h2>
@@ -299,7 +301,7 @@ faq:`<h2>Can I try it on my own computer?</h2>
 <h2>Why a separate search service?</h2>
 <p>Because most questions a computer gets asked have exact answers that do not need a language model, and a deterministic service is faster, cheaper and easier to trust.</p>
 <h2>Will there be one assistant?</h2>
-<p>There is one default, Ida, but it is meant to be replaceable. You can bring another compatible agent or use none.</p>
+<p>Yes. Sam is the only one, and its agent is meant to be replaceable. You can bring another compatible agent or use none.</p>
 <h2>How do I report a mistake in Help?</h2>
 <p>Use the project record on GitHub. If Help and the record disagree, the record is the one to trust, and a correction here is welcome.</p>`
 };
@@ -319,7 +321,7 @@ const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 function search(){const v=q.value.trim().toLowerCase();if(!v){show(cur);return}
  const hits=T.filter(t=>t.x.toLowerCase().includes(v));
  art.innerHTML=`<p class="eyebrow">Search</p><h1></h1>`;$('h1',art).textContent=hits.length?hits.length+(hits.length>1?' results':' result'):'Nothing found';
- if(!hits.length)art.insertAdjacentHTML('beforeend','<p>Try a shorter word, like “ida”, “backup” or “slate”. Anything outside this computer’s own help is handed off, not guessed.</p>');
+ if(!hits.length)art.insertAdjacentHTML('beforeend','<p>Try a shorter word, like “sam”, “backup” or “slate”. Anything outside this computer’s own help is handed off, not guessed.</p>');
  hits.forEach(t=>{const i=t.x.toLowerCase().indexOf(v),sn=t.x.slice(Math.max(0,i-40),i+90);const b=document.createElement('button');b.className='res';b.dataset.id=t.id;
   b.innerHTML='<b></b><small></small>';b.firstChild.textContent=t.t;b.lastChild.innerHTML=esc(sn).replace(new RegExp(v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'','ig'),m=>'<mark>'+m+'</mark>');b.onclick=()=>go(t.id);art.appendChild(b)});
  scr.scrollTop=0}
@@ -356,7 +358,7 @@ const setTheme=v=>{pref=v;store.set('theme',v);applyPrefs()},setSize=v=>{size=v;
 const fsToggle=()=>fs();
 function defs(){
  const topics=T.map(t=>({label:t.s,checked:t.id===cur,run:()=>go(t.id)}));
- const file=[{label:'Open Essential OS website',run:()=>window.open(SITE,'_blank','noopener')},{label:'Open project record (GitHub)',run:()=>window.open(REPO,'_blank','noopener')},{label:'Ida repository',run:()=>window.open('https://github.com/luishowin/ida','_blank','noopener')},'-',{label:'Search help',kbd:'/',run:()=>q.focus()},'-',{label:'Close Help',run:()=>vis(false)}];
+ const file=[{label:'Open Essential OS website',run:()=>window.open(SITE,'_blank','noopener')},{label:'Open project record (GitHub)',run:()=>window.open(REPO,'_blank','noopener')},{label:'Sam repository',run:()=>window.open('https://github.com/luishowin/sam','_blank','noopener')},'-',{label:'Search help',kbd:'/',run:()=>q.focus()},'-',{label:'Close Help',run:()=>vis(false)}];
  const goM=[{label:'Previous topic',kbd:'Alt ←',disabled:idx()<=0,run:()=>step(-1)},{label:'Next topic',kbd:'Alt →',disabled:idx()>=T.length-1,run:()=>step(1)},'-',{header:1,label:'Topics'},...topics];
  const view=[{label:'Sidebar',checked:sb,run:()=>{sb=!sb;store.set('sidebar',sb);applyPrefs()}},{label:'Text size',sub:[['Small','s'],['Normal','m'],['Large','l']].map(([l,v])=>({label:l,checked:size===v,run:()=>setSize(v)}))},'-',{header:1,label:'Appearance'},...[['Match system','system'],['Light','light'],['Dark','dark']].map(([l,v])=>({label:l,checked:pref===v,run:()=>setTheme(v)})),'-',{label:'Full screen',kbd:'F11',checked:document.body.classList.contains('fs'),run:fsToggle}];
  return{file,go:goM,view,all:[{label:'File',sub:file},{label:'Go',sub:goM},{label:'View',sub:view}]}}

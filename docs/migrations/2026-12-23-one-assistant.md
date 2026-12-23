@@ -3,7 +3,7 @@
 **Date:** 2026-12-23
 **Decision:** [ADR 0015](../decisions/0015-sam-is-the-one-assistant.md)
 **Scope:** Essential OS project record
-**Status:** Current documents updated; no code, site or other repository changed
+**Status:** Current documents and the public site updated; no assistant code changed
 
 ---
 
@@ -22,12 +22,13 @@ process of its own. The Ida name is archived.
 | `docs/essential-os-specification.md` | §4.5, §8 and the status table |
 | `docs/ida/` | A banner on each page; text kept as it was |
 | `docs/brand/`, `docs/slate/`, `docs/planning/README.md`, `docs/status.md`, `CONTRIBUTING.md` | Names and rules |
+| `site/`, `prototypes/apps/help/`, `.github/ISSUE_TEMPLATE/` | The site, the Sprite guide, the Help study and the forms |
 
 ## What did not change
 
 - Older decisions, the project log, `research/ida-history.md` and the v1.1 PDF. They are history.
 - Any code, D-Bus name, package name or folder called `ida`.
-- The public site, the Sprite guide, the Help study and the bug form. They still say Ida.
+- `worker/sprite-proxy.js`, which is disconnected. It still says Ida and needs this change before it is used again.
 
 ## Code to move
 
@@ -52,5 +53,4 @@ and Ida's does not, so Sam's is the one to keep.
    search and must say so.
 5. Give the agent an identity and an `allow` list in the preview's `apps.json`, and mark
    each method read, write or confirm.
-6. Update the public site, the Sprite guide, the Help study and the bug form together.
-7. Rename `docs/ida/`, and archive the Ida repository on GitHub, only after its code has moved.
+6. Rename `docs/ida/`, and archive the Ida repository on GitHub, only after its code has moved.

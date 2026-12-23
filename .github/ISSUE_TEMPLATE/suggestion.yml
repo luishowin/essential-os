@@ -15,8 +15,8 @@ body:
       label: Area
       options:
         - Essential OS (concept, architecture, roadmap)
-        - Ida
-        - Sam
+        - Sam's search
+        - Sam's agent
         - Interface design or UX
         - A specific application study
         - Documentation or translations

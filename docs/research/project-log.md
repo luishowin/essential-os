@@ -580,7 +580,8 @@ stays, as two processes: search without memory or network, and an agent with bot
 **What was learned.** Sam's core began as a copy of Ida's, so the agent is about ten
 files to move, not a rewrite. The policy code exists twice and has drifted.
 
-**What did not change.** No code moved. The public site still describes two systems.
+**What did not change.** No assistant code moved. The site, the Sprite guide, the Help study and
+the forms changed the same day.
 
 **Open.** Where memory files live, whether Sam may save what it worked out for itself,
 the fate of the Core, Pro and Max tiers, and the first rules for the daily brief.

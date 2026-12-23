@@ -17,8 +17,10 @@ team, no commercial support and no release date.
 
 Two names recur:
 
-- **Ida** is the optional intelligent layer: a launcher growing into a system
-  agent. It is not the operating system.
+- **Sam** is the assistant, in two halves. Search works today, offline, without
+  memory. The agent, which would talk, remember and act, is planned and optional.
+  Until December 2026 the agent was a separate assistant called **Ida**; that name
+  is archived.
 - **SLATE** is the eventual hardware expression: a direction, not a product.
 
 Inspiration includes the Omarchy project, particularly the idea that you can fix
@@ -29,16 +31,17 @@ Omarchy.
 
 | Label | What it means here |
 | --- | --- |
-| Implemented | Ida Core, a Rust launcher at v0.0.1 to v0.0.3. |
-| Prototype | The bootable preview; the Essential Desktop assembly; Sam, a local search prototype; 27 interface studies. |
-| Planned | Ida Pro and Ida Max tiers; app APIs; model router; the full application suite. |
+| Implemented | Ida Core (archived name), a Rust launcher at v0.0.1 to v0.0.3. |
+| Prototype | The bootable preview; the Essential Desktop assembly; Sam's search; 27 interface studies. |
+| Planned | Sam's agent; app APIs; model router; the full application suite. |
 | Research | Small action models, embeddings, retrieval, quantisation, local versus external inference. |
 | Open question | Diagnostic commands as capabilities; partial-input actualisation. |
 | Direction | SLATE hardware. |
 
 ## Implemented
 
-**Ida Core** is a keyboard-first command surface for Fedora. Press Super+Space,
+**Ida Core** is a keyboard-first command surface for Fedora, under an archived name.
+Its code will become Sam's agent. Press Super+Space,
 then type. It finds and launches apps, files and settings, does arithmetic and
 unit conversion, and runs quick system commands. It supports natural phrasing
 for some actions and has an optional AI mode that is off each time the panel
@@ -59,9 +62,9 @@ an experiment, not a release.
 - It is built from Fedora 45, the Wayfire window manager and an Essential
   desktop written in Quickshell. This is separate from the KDE Plasma assembly.
 - Files, Photos, Settings, Task Manager, Software, Notes, Calculator, Calendar,
-  Clock, Weather, Health, Bible, Sound Recorder, Color Picker and Help work on
+  Clock, Weather, Health, Bible, Sound Recorder, Color Picker, Help and Camera work on
   real data. Terminal, Firefox and Flathub apps are existing programs. The other
-  9 apps run on sample data and are labelled Preview.
+  8 apps run on sample data and are labelled Preview.
 - Measured in a virtual machine on one laptop: about 8 seconds to
   install, about 7 seconds from power-on to login, 1.3 seconds from password to desktop.
   Apps take about 0.3 seconds to open fully, which misses the 0.2 second target.
@@ -72,7 +75,7 @@ an experiment, not a release.
 - Version 0.1 will be the first stable release. It has no date. It needs ten real
   computers that pass one checklist. The stages are in
   https://github.com/luishowin/essential-os/blob/main/docs/planning/road-to-0.1.md
-- Missing: disk encryption, updates and rollback, dual boot, and Ida. It has
+- Missing: disk encryption, updates and rollback, dual boot, and Sam's agent. It has
   never been tested on a real computer or with accessibility tools.
 - The code and the ISO are not published yet. There is nothing to download.
 - Screenshots: [the tour](https://luishowin.github.io/essential-os/tour/). Details: [Progress](https://luishowin.github.io/essential-os/progress/).
@@ -81,11 +84,11 @@ an experiment, not a release.
 It is an earlier KDE Plasma experiment, not a finished desktop, and there is nothing
 to download. Essential OS now has its own desktop, the one in the bootable preview.
 
-**Sam** is a deterministic local search service prototype: a Fedora build with a
+**Sam's search** is a deterministic local prototype: a Fedora build with a
 GTK4 panel, quick actions and local speech input, running on one workstation. It
 answers questions about the computer itself, such as files, apps, settings,
-memory use or Wi-Fi state. It does not use a generative model, names the source
-of each result and hands off anything outside the computer's domain. The
+memory use or Wi-Fi state. Search needs no generative model, never uses the network,
+names the source of each result and hands off anything outside the computer's domain. The
 bootable preview uses its core to search apps and files; full integration into
 Essential OS does not exist yet. https://github.com/luishowin/sam
 
@@ -101,7 +104,7 @@ from the [Apps page](https://luishowin.github.io/essential-os/apps/).
   has an installer and an ISO, but they are not published.
 - The Essential application suite is a direction, not shipped software.
 - The documented machine interfaces and permissioned app APIs are planned.
-- Ida Pro and Ida Max, memory and multi-step planning, the semantic index and
+- Sam's agent, memory, a daily brief and multi-step planning, the semantic index and
   the provider-agnostic model router are planned or research.
 - SLATE hardware does not exist as a product. Its 999 g mass and 13-inch
   display are design targets.
@@ -113,8 +116,8 @@ from the [Apps page](https://luishowin.github.io/essential-os/apps/).
 The site has five pages:
 
 - [Home](https://luishowin.github.io/essential-os/): what it is, in one look
-- [Tour](https://luishowin.github.io/essential-os/tour/): real screenshots from setup to dark mode; Sam and Ida; plans for undo and recovery
-- [Apps](https://luishowin.github.io/essential-os/apps/): all 24 apps, marked "Works today" (15) or "Concept" (9). Each opens a browser demo with sample data
+- [Tour](https://luishowin.github.io/essential-os/tour/): real screenshots from setup to dark mode; the two halves of Sam; plans for undo and recovery
+- [Apps](https://luishowin.github.io/essential-os/apps/): all 24 apps, marked "Works today" (16) or "Concept" (8). Each opens a browser demo with sample data
 - [Progress](https://luishowin.github.io/essential-os/progress/): what works, what is missing, measurements against goals, the nine stages, and the path to 2030
 - [About](https://luishowin.github.io/essential-os/about/): why it exists, SLATE, common questions, how to help, reporting a problem, links for builders
 
@@ -161,7 +164,7 @@ request" with no technical detail, and wait for a private channel.
 - Lend a Fedora or KDE test machine or VM, GPU optional.
 - GPU time for local model and quantisation evaluations, once the eval suite
   exists.
-- Donated Fireworks inference credits for the Ida and Sprite proxies.
+- Donated Fireworks inference credits for the Sam and Sprite proxies.
 - UX critique and research using the 27 interface studies.
 - Documentation, translations for the eight target languages, and issue triage.
 - Using the work, reading the record and sharing it.
