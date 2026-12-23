@@ -95,7 +95,8 @@ unless it is.
 - **A bootable preview**, built as an experiment. It installs from an ISO into a
   virtual machine, then logs in to an Essential desktop and runs all twenty-four
   app studies in real windows. Sixteen of them work on real data. It is not a release,
-  it has never run on a real computer, and its code is not published yet.
+  and its code is not published yet. The full system has never been installed on a real
+  computer; its desktop runs beside GNOME on one Fedora laptop, in everyday use.
   → [ADR 0012](docs/decisions/0012-bootable-preview-spike.md) and
   [screenshots](https://luishowin.github.io/essential-os/tour/)
 - **Essential Desktop**, a real Fedora + KDE Plasma assembly: shell, app

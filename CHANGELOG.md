@@ -78,6 +78,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ### Changed
 
+- 2026-12-23: the preview's desktop also installs beside GNOME on an ordinary Fedora, and
+  is in everyday use on one laptop. From that use came drag and drop, undo and tabs in
+  Files, tabs and find in Terminal, a dock that makes way for windows and shows them, and
+  menus for sound, Wi-Fi and battery. The build tracker and the README say so.
 - 2026-12-23: Camera uses the real camera in the bootable preview, so sixteen apps
   work on real data, among them every app chosen for 0.1.
 - 2026-12-23: Sam is the one assistant, in two processes: a search that never uses the
