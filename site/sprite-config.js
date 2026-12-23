@@ -101,7 +101,7 @@ window.SPRITE_CONFIG = {
     try: {
       patterns: [/\b(try|test|play with|demo|use it|use essential|see it|look at it|hands on)\b/, /\bwhat can i\b/],
       responses: [
-        say("All 24 apps open in your browser on the " + page("apps/", "Apps page") + ", with made-up data. The 16 marked Works today use real files in the test version; the other 8 are concepts you can click through.", "pointing", ["Can I download it?", "Which apps work?"]),
+        say("All 24 apps open in your browser on the " + page("apps/", "Apps page") + ", with made-up data. The 17 marked Works today use real files or data in the test version; the other 7 are concepts you can click through.", "pointing", ["Can I download it?", "Which apps work?"]),
         say("The quickest way is the " + page("apps/", "Apps page") + ": every app runs in the browser, nothing to install. For the whole system, the " + page("tour/", "tour") + " has real screenshots.", "directions"),
       ],
     },
@@ -127,7 +127,7 @@ window.SPRITE_CONFIG = {
     apps: {
       patterns: [/\b(apps?|applications?|programs?|software|which (ones|apps)|works? today|real data)\b/, /\b(files|photos|camera|notes|calendar|clock|alarms?|weather|recorder|colou?r picker|health|bible|task manager|calculator)\b/],
       responses: [
-        say("In the test version, 16 apps use real data: Files, Photos, Camera, Notes, Calendar, Clock, Weather, Sound Recorder, Color Picker, Help, Health, Bible, Settings, Software, Task Manager and Calculator. Terminal and Firefox are programs that already existed. The other 8 run on sample data, marked Concept on the " + page("apps/", "Apps page") + ".", "presenting", ["Can I download it?", "What is the preview?"]),
+        say("In the test version, 17 apps use real data: Files, Photos, Camera, Notes, Calendar, Clock, Weather, Sound Recorder, Color Picker, Glyphs, Help, Health, Bible, Settings, Software, Task Manager and Calculator. Terminal and Firefox are programs that already existed. The other 7 run on sample data, marked Concept on the " + page("apps/", "Apps page") + ".", "presenting", ["Can I download it?", "What is the preview?"]),
       ],
     },
     preview: {

@@ -585,3 +585,25 @@ the forms changed the same day.
 
 **Open.** Where memory files live, whether Sam may save what it worked out for itself,
 the fate of the Core, Pro and Max tiers, and the first rules for the daily brief.
+
+## 2026-12-23 · Glyphs with every name
+
+**What.** Glyphs in the preview shows 9,073 characters and emoji in 23 groups, and finds
+them by name, by code or by pasting one. Favourites, recently used glyphs and a skin tone
+are kept. Seventeen apps now work with real data. Glyphs was on the list for later, not
+for 0.1.
+
+**How.** The names come from Unicode 18, with its licence kept beside them. A script makes
+the list once, and leaves out what the system's own fonts cannot draw. The other Unicode
+names can still be searched. The app may read and write one file of its own, and nothing
+else.
+
+**What was learned.** The study chose ranges by hand and had no names, so nothing could be
+found by what it is called. Two quick changes could be saved in the wrong order, because the system
+answers calls side by side; the page now waits for one save before it sends the next.
+
+**What did not change.** The study here still has its hand-made ranges. The preview's code
+and disc are not published.
+
+**Open.** It is installed on the project's own laptop, and has not been in daily use yet.
+Nothing has been tried with a screen reader.

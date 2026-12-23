@@ -84,6 +84,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
   menus for sound, Wi-Fi and battery. The build tracker and the README say so.
 - 2026-12-23: Camera uses the real camera in the bootable preview, so sixteen apps
   work on real data, among them every app chosen for 0.1.
+- 2026-12-23: Glyphs finds every character and emoji by its Unicode name in the bootable
+  preview, the seventeenth app with real data. The build tracker, the README and the site
+  say so.
 - 2026-12-23: Sam is the one assistant, in two processes: a search that never uses the
   network, and an agent with memory, suggestions and optional cloud providers. The Ida
   name is archived. ADR 0015 supersedes 0010 and 0007.
