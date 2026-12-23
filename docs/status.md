@@ -77,9 +77,9 @@ measurements.
 | Part | State |
 |---|---|
 | Installer, login, lock, desktop, dock, launcher, search, notifications | Spike, works in a virtual machine |
-| Files, Settings, Task Manager, Software, Notes, Calculator, Photos, Clock, Weather, Health, Bible, Calendar, Sound Recorder, Color Picker, Help, Camera | Spike, real data |
+| Files, Settings, Task Manager, Software, Notes, Calculator, Photos, Clock, Weather, Health, Bible, Calendar, Sound Recorder, Color Picker, Help, Camera, Fonts | Spike, real data |
 | Terminal, Firefox, apps from Flathub | Existing software, integrated |
-| The sixteen real-data apps as packages for an ordinary Fedora with GNOME | Spike, installed on the project's own laptop; an update applies without logging out |
+| The real-data apps as packages for an ordinary Fedora with GNOME | Spike, installed on the project's own laptop (Fonts not yet); an update applies without logging out |
 | The desktop itself as a second desktop on an ordinary Fedora, chosen at the login screen beside GNOME | Spike, in everyday use on the project's own laptop since 2026-12-23. Not tried: a screen connected by cable, Bluetooth pairing |
 | The other eight app studies | Prototype, sample data, labelled Preview in the system |
 | Encryption, updates and rollback, dual boot, real hardware, accessibility, Sam's agent | Not attempted |
@@ -113,7 +113,7 @@ measurements.
 ## What this does not mean
 
 - The mockups are **not** implemented applications. Data, files, media, system
-  integration and persistence beyond local storage are mocked or absent. Sixteen of
+  integration and persistence beyond local storage are mocked or absent. Seventeen of
   them have real-data forks in the bootable preview only.
 - The bootable preview is **not** a release. It has run in one virtual machine
   set-up, and as a second desktop, on one laptop. The full system has never been
