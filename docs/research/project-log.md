@@ -607,3 +607,28 @@ and disc are not published.
 
 **Open.** It is installed on the project's own laptop, and has not been in daily use yet.
 Nothing has been tried with a screen reader.
+
+## 2026-12-23 · Fonts with the fonts really installed
+
+**What.** Fonts in the preview shows every font on the computer, installs new ones, and
+removes or turns off what is not wanted. It shows a font file before it is installed.
+Eighteen apps now work with real data. Fonts was on the list for later, not for 0.1.
+
+**How.** The list comes from fontconfig, Fedora's own font service, so what is installed
+or turned off here counts for every program, GNOME's too. System files are only read. A
+removed font goes to the Trash, and each change can be undone. The fonts the interface is
+written in cannot be turned off.
+
+**What was learned.** The study guessed at a list of names, because a web page may not ask.
+Installed fonts did not always appear: fontconfig compares a folder's date in whole
+seconds, so a second change within one second is never seen, by any program. The host now
+gives the folder a new date after each change. The web engine reads the list only once,
+so newer fonts are shown from their files.
+
+**What did not change.** The study here still guesses its list. The preview's code and
+disc are not published.
+
+**Open.** Tested in containers, also with the 119 system families of the project's own
+laptop, and installed on it the same day, but not in daily use yet. Kinds such as serif
+and handwriting are worked out from what each font says about itself, and a font that says
+nothing counts as sans serif.

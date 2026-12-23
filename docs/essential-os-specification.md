@@ -703,7 +703,7 @@ Decisions should be documented in the architecture decision record system and sh
 | Capability and trust architecture | Implemented foundation, in Ida Core (archived name, released) |
 | Desktop UI discovery | In progress, approximately 20% by current owner estimate |
 | Design system | In progress |
-| First-party application ecosystem | Planned; 24 application UI mockups, not native implementations. Seventeen work on real data, in the bootable preview only |
+| First-party application ecosystem | Planned; 24 application UI mockups, not native implementations. Eighteen work on real data, in the bootable preview only |
 | UI prototype collection | 27 current studies: 24 apps, desktop shell and 2 hardware/UI studies; see [tracker](status.md) |
 | Essential Store, sample media and expanded toolkit | Planned |
 | Public site and Sprite guide | Published; guide is separate from Sam |
