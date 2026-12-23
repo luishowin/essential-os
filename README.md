@@ -223,6 +223,13 @@ src/           why there is no implementation here
 
 ---
 
+## Community collaborators
+
+- **Samuel Kasusya**, photography. Four of his photographs are wallpapers in the
+  preview: Stone Arch, Garden Bridge, Turquoise Stream and Waterfall.
+
+---
+
 ## Documentation principles
 
 Every important architectural decision is recorded in
