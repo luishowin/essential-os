@@ -65,6 +65,9 @@ an experiment, not a release.
   Clock, Weather, Health, Bible, Sound Recorder, Color Picker, Help and Camera work on
   real data. Terminal, Firefox and Flathub apps are existing programs. The other
   8 apps run on sample data and are labelled Preview.
+- The desktop, not the full system, also runs on a real laptop: on ordinary Fedora, chosen
+  at the login screen beside GNOME, in everyday use since 23 December 2026. An extra
+  screen and Bluetooth pairing have not been tried.
 - Measured in a virtual machine on one laptop: about 8 seconds to
   install, about 7 seconds from power-on to login, 1.3 seconds from password to desktop.
   Apps take about 0.3 seconds to open fully, which misses the 0.2 second target.
@@ -75,8 +78,9 @@ an experiment, not a release.
 - Version 0.1 will be the first stable release. It has no date. It needs ten real
   computers that pass one checklist. The stages are in
   https://github.com/luishowin/essential-os/blob/main/docs/planning/road-to-0.1.md
-- Missing: disk encryption, updates and rollback, dual boot, and Sam's agent. It has
-  never been tested on a real computer or with accessibility tools.
+- Missing: disk encryption, updates and rollback, dual boot, and Sam's agent. The full
+  system has never been installed on a real computer, and nothing has been tested with
+  accessibility tools.
 - The code and the ISO are not published yet. There is nothing to download.
 - Screenshots: [the tour](https://luishowin.github.io/essential-os/tour/). Details: [Progress](https://luishowin.github.io/essential-os/progress/).
 
@@ -119,7 +123,7 @@ The site has five pages:
 - [Tour](https://luishowin.github.io/essential-os/tour/): real screenshots from setup to dark mode; the two halves of Sam; plans for undo and recovery
 - [Apps](https://luishowin.github.io/essential-os/apps/): all 24 apps, marked "Works today" (16) or "Concept" (8). Each opens a browser demo with sample data
 - [Progress](https://luishowin.github.io/essential-os/progress/): what works, what is missing, measurements against goals, the nine stages, and the path to 2030
-- [About](https://luishowin.github.io/essential-os/about/): why it exists, SLATE, common questions, how to help, reporting a problem, links for builders
+- [About](https://luishowin.github.io/essential-os/about/): why it exists, SLATE, common questions, how to help, community collaborators (Samuel Kasusya, who took four of the wallpapers), reporting a problem, links for builders
 
 The site uses four plain labels: Works today, Concept, Planned and Idea. "The
 test version" on the site means the bootable preview.

@@ -20,7 +20,7 @@
   <link rel="preload" href="../fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../fonts/sprite.css?family=Oi" />
   <link rel="stylesheet" href="../sprite/sprite.css?v=3" />
-  <link rel="stylesheet" href="../styles.css?v=4" />
+  <link rel="stylesheet" href="../styles.css?v=5" />
   <link rel="icon" href="../eos-icon.svg" type="image/svg+xml" />
 </head>
 <body>
@@ -29,18 +29,18 @@
   <header class="scene" style="--pos:50% 78%">
     <img src="../img/forest-track.webp" srcset="../img/forest-track-1000.webp 1000w, ../img/forest-track.webp 1700w" sizes="100vw" width="1700" height="2267" fetchpriority="high" alt="" />
     <div class="bar"><a class="word" href="../" aria-label="Essential OS, home">Essential OS</a><a class="chip" href="../tour/">Take the tour</a></div>
-    <div class="scene__foot"><h1>The road<br />so far.</h1><p>What works, what is missing, and what has to be true before you can download it. Last updated 21 December 2026.</p></div>
+    <div class="scene__foot"><h1>The road<br />so far.</h1><p>What works, what is missing, and what has to be true before you can download it. Last updated 23 December 2026.</p></div>
   </header>
 
   <main id="main">
     <section class="section wrap" aria-labelledby="h-state">
       <div class="split">
         <h2 class="big rv" id="h-state">It runs. It isn’t ready.</h2>
-        <p class="lead rv" style="--d:70ms">The test version installs, starts and does real work inside a virtual machine, which is a pretend computer inside a real one. There is no download yet.</p>
+        <p class="lead rv" style="--d:70ms">The desktop now runs on a real laptop, in everyday use. The full system installs and starts only inside a virtual machine, which is a pretend computer inside a real one. There is no download yet.</p>
       </div>
       <div class="lists">
-        <div class="list rv"><span class="tag tag--works">Works today</span><h3 class="h3">In the test version</h3><ul><li><b>Setup, sign-in and lock screen</b><span>On an empty disk, start to finish.</span></li><li><b>The desktop</b><span>Windows, dock, launcher, notifications, light and dark.</span></li><li><b>Search</b><span>Apps, files, sums and a few questions about the computer.</span></li><li><b>Sixteen apps with real data</b><span>Files, Photos, Camera, Notes, Calculator, Calendar, Clock, Weather, Health, Bible, Sound Recorder, Color Picker, Help, Settings, Software and Task Manager.</span></li><li><b>Apps from elsewhere</b><span>Firefox, a terminal, and free apps from Flathub.</span></li></ul></div>
-        <div class="list rv" style="--d:60ms"><span class="tag tag--planned">Planned</span><h3 class="h3">Still missing</h3><ul><li><b>Any real computer</b><span>It has only run in a virtual machine so far.</span></li><li><b>Safe updates</b><span>No updates yet, and no way back from a bad one.</span></li><li><b>Disk encryption</b><span>Needed before anyone trusts it with private files.</span></li><li><b>Life next to Windows</b><span>Setup takes the whole disk. Sharing one is not built.</span></li><li><b>Accessibility checks</b><span>It has not been tested with a screen reader or similar tools.</span></li><li><b>Sam as an assistant</b><span>Sam only finds things today. The rest is planned, and optional.</span></li></ul></div>
+        <div class="list rv"><span class="tag tag--works">Works today</span><h3 class="h3">In the test version</h3><ul><li><b>Setup, sign-in and lock screen</b><span>On an empty disk, start to finish.</span></li><li><b>The desktop</b><span>Windows, dock, launcher, notifications, light and dark.</span></li><li><b>The desktop on a real laptop</b><span>On ordinary Fedora Linux, chosen at sign-in. In everyday use since 23 December 2026.</span></li><li><b>Search</b><span>Apps, files, sums and a few questions about the computer.</span></li><li><b>Sixteen apps with real data</b><span>Files, Photos, Camera, Notes, Calculator, Calendar, Clock, Weather, Health, Bible, Sound Recorder, Color Picker, Help, Settings, Software and Task Manager.</span></li><li><b>Apps from elsewhere</b><span>Firefox, a terminal, and free apps from Flathub.</span></li></ul></div>
+        <div class="list rv" style="--d:60ms"><span class="tag tag--planned">Planned</span><h3 class="h3">Still missing</h3><ul><li><b>The full system on a real computer</b><span>The desktop runs on one laptop. Essential OS’s own setup and start-up have only run in a virtual machine.</span></li><li><b>Safe updates</b><span>No updates yet, and no way back from a bad one.</span></li><li><b>Disk encryption</b><span>Needed before anyone trusts it with private files.</span></li><li><b>Life next to Windows</b><span>Setup takes the whole disk. Sharing one is not built.</span></li><li><b>Accessibility checks</b><span>It has not been tested with a screen reader or similar tools.</span></li><li><b>Sam as an assistant</b><span>Sam only finds things today. The rest is planned, and optional.</span></li></ul></div>
       </div>
     </section>
 
@@ -74,7 +74,7 @@
       <ol class="stages">
         <li class="done rv"><span class="stages__line" aria-hidden="true"></span><span class="n" aria-hidden="true">0</span><h3 class="h3"><span>Real photos</span><span class="tag tag--works">Done</span></h3><p>A desktop with real photography.<br /><b>Finished when</b>No generated pictures are left in the test version.</p></li>
         <li class="now rv"><span class="stages__line" aria-hidden="true"></span><span class="n" aria-hidden="true">1</span><h3 class="h3"><span>Everyday apps</span><span class="tag tag--idea">Happening now</span></h3><p>The apps in daily use on an ordinary Linux computer.<br /><b>Finished when</b>Every app chosen for 0.1 uses real data, and each installs and removes cleanly.</p></li>
-        <li class=" rv"><span class="n" aria-hidden="true">2</span><h3 class="h3"><span>A second desktop</span></h3><p>Essential OS as a choice when you sign in to a real computer.<br /><b>Finished when</b>A full working day in it, with an extra screen, and the other desktop untouched.</p></li>
+        <li class="now rv"><span class="stages__line" aria-hidden="true"></span><span class="n" aria-hidden="true">2</span><h3 class="h3"><span>A second desktop</span><span class="tag tag--idea">Happening now</span></h3><p>Essential OS as a choice when you sign in to a real computer. It is in everyday use on one laptop. An extra screen has not been tried.<br /><b>Finished when</b>A full working day in it, with an extra screen, and the other desktop untouched.</p></li>
         <li class=" rv"><span class="n" aria-hidden="true">3</span><h3 class="h3"><span>Starts from USB</span></h3><p>A real laptop running Essential OS from a stick.<br /><b>Finished when</b>Wi-Fi, Bluetooth, sound, camera, brightness and sleep all work, and nothing is written to the laptop.</p></li>
         <li class=" rv"><span class="n" aria-hidden="true">4</span><h3 class="h3"><span>Safe updates</span></h3><p>Breaking an update on purpose, then undoing it.<br /><b>Finished when</b>Updates, going back and disk encryption are tested. A failed start recovers by itself.</p></li>
         <li class=" rv"><span class="n" aria-hidden="true">5</span><h3 class="h3"><span>Moving in</span></h3><p>The first person to live in it.<br /><b>Finished when</b>Thirty days as the only system, without lost data or a failed start.</p></li>
@@ -140,7 +140,7 @@
     // sprite-config.js fails to load the widget must not inherit them.
     window.SPRITE_CONFIG = { apiUrl: "", offline: false, intro: false, offlineText: "I can't reach my brain right now, but the site still works." };
   </script>
-  <script src="../sprite-config.js?v=5"></script>
+  <script src="../sprite-config.js?v=6"></script>
   <script src="../sprite/sprite.js?v=4"></script>
   <script src="../main.js?v=6"></script>
 </body>

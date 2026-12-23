@@ -39,8 +39,8 @@ Rules that keep it honest:
 - Four labels, one meaning each: **Works today** (real data in the preview),
   **Concept** (an interface study), **Planned** and **Idea**.
 - A screenshot means the software ran. A concept gets an icon, not a screenshot.
-- Photographs are the maker's own, landscapes and plants only, also inside
-  screenshots. Names, notes and files in screenshots are made up.
+- Photographs are the maker's own, or a named collaborator's with permission and
+  credit. Landscapes and plants only, also inside screenshots. Names, notes and files in screenshots are made up.
 - Architecture, Rust and the trust model are links to this repository, not chapters.
 - No fonts, scripts or trackers from other companies. The one exception is the
   Sprite chat, which the About page explains.

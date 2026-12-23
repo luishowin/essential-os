@@ -95,7 +95,7 @@ window.SPRITE_CONFIG = {
       patterns: [/\bwhat('s| is)? (essential( os)?|this( project| site)?|it)\b/, /^(explain( it)?|tell me (more|about it)|overview|summary|in short)\b/, /\bessential os\b/],
       responses: [
         say("Essential OS is an open-source computer system built by one person, Luis Howin, toward 2030. Underneath is Fedora Linux; the desktop and the everyday apps on top are its own. It is a personal project, not a product or a company. The " + page("tour/", "tour") + " shows it in pictures.", "presenting", ["What can I try today?", "Is it ready?"]),
-        say("In one line: a computer that is capable without being complicated, and yours without being closed. It runs as a test version in a virtual machine for now. Start with the " + page("tour/", "tour") + ".", "presenting"),
+        say("In one line: a computer that is capable without being complicated, and yours without being closed. Its desktop runs on one real laptop; the full system is a test version in a virtual machine for now. Start with the " + page("tour/", "tour") + ".", "presenting"),
       ],
     },
     try: {
@@ -109,7 +109,7 @@ window.SPRITE_CONFIG = {
       patterns: [/\b(download|install|iso|usb|get it|installer|run it on|put it on)\b/],
       weight: 1.3,
       responses: [
-        say("Not yet. There is no download, because it is not safe to depend on: it has only run in a virtual machine, and it has no disk encryption, updates or rollback. You can " + page("apps/", "try the apps in your browser") + " meanwhile.", "concerned", ["When will it be ready?", "What can I try today?"]),
+        say("Not yet. There is no download, because it is not safe to depend on: the full system has only run in a virtual machine, and it has no disk encryption, updates or rollback. You can " + page("apps/", "try the apps in your browser") + " meanwhile.", "concerned", ["When will it be ready?", "What can I try today?"]),
       ],
     },
     ready: {
@@ -121,7 +121,7 @@ window.SPRITE_CONFIG = {
     computer: {
       patterns: [/\b(my (computer|laptop|pc|machine)|hardware|requirements?|specs?|intel|amd|nvidia|gpu|ram|run on)\b/],
       responses: [
-        say("Nobody knows yet: it has only run in a virtual machine. Before 0.1, ten real computers have to pass the same checklist, including Intel and AMD machines. If you can lend one, there is a [hardware form](" + GH + "essential-os/issues/new?template=hardware_report.yml).", "unsure", ["How can I help?"]),
+        say("Nobody knows yet: the desktop runs on one real laptop, but the full system has only run in a virtual machine. Before 0.1, ten real computers have to pass the same checklist, including Intel and AMD machines. If you can lend one, there is a [hardware form](" + GH + "essential-os/issues/new?template=hardware_report.yml).", "unsure", ["How can I help?"]),
       ],
     },
     apps: {
@@ -133,7 +133,7 @@ window.SPRITE_CONFIG = {
     preview: {
       patterns: [/\b(preview|test version|virtual machine|vm|bootable|desktop|login|wayfire|quickshell)\b/],
       responses: [
-        say("The test version is the newest work, from December 2026. It installs from a disc image in a virtual machine, asks you to log in, and runs its own desktop and 24 apps in real windows. It is an experiment, not a release, and it is not published yet. The " + page("tour/", "tour") + " has screenshots.", "presenting", ["How fast is it?", "Which apps work?"]),
+        say("The test version is the newest work, from December 2026. It installs from a disc image in a virtual machine, asks you to log in, and runs its own desktop and 24 apps in real windows. The desktop on its own is also in everyday use on one real laptop, on ordinary Fedora. It is an experiment, not a release, and it is not published yet. The " + page("tour/", "tour") + " has screenshots.", "presenting", ["How fast is it?", "Which apps work?"]),
       ],
     },
     speed: {
@@ -145,7 +145,7 @@ window.SPRITE_CONFIG = {
     progress: {
       patterns: [/\b(progress|status|how far|what('s| is) (done|missing|left|working)|missing|roadmap|stages?|plan)\b/],
       responses: [
-        say("Working: a test version that installs and runs its own desktop and apps in a virtual machine. Missing: disk encryption, updates and rollback, dual boot, the assistant, and any test on a real computer. " + page("progress/", "Progress") + " has the whole list.", "presenting", ["When will it be ready?"]),
+        say("Working: a test version that installs and runs its own desktop and apps in a virtual machine, and the desktop on its own, in everyday use on a real laptop. Missing: disk encryption, updates and rollback, dual boot, the assistant, and the full system on a real computer. " + page("progress/", "Progress") + " has the whole list.", "presenting", ["When will it be ready?"]),
       ],
     },
     linux: {
