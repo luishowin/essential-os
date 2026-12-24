@@ -222,6 +222,7 @@ html:not(.js) .picks { display: none; }
 .end__pic { position: absolute; inset: 0; z-index: -1; }
 .end__pic img { width: 100%; height: 112%; object-fit: cover; object-position: 50% 40%; }
 .end__pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(5,22,48,.5), rgba(5,22,48,.06) 45%, rgba(6,18,12,.86) 86%); }
+.end__pic--lily::after { background: linear-gradient(rgba(4,14,20,.42), rgba(4,14,20,.04) 48%, rgba(4,14,16,.76) 88%); }
 .end .big { font-size: clamp(3.2rem, 10vw, 9.5rem); line-height: .88; letter-spacing: -.06em; }
 .end__go { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 2rem; }
 .end__go .btn--quiet { background: rgba(14,20,34,.78); color: #fff; } .end__go .btn:not(.btn--quiet) { background: #fff; color: #131315; }
