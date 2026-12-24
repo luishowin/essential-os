@@ -226,7 +226,8 @@ src/           why there is no implementation here
 ## Community collaborators
 
 - **Samuel Kasusya**, photography. Four of his photographs are wallpapers in the
-  preview: Stone Arch, Garden Bridge, Turquoise Stream and Waterfall.
+  preview: Stone Arch, Garden Bridge, Turquoise Stream and Waterfall. A fifth, a
+  dark bay between cliffs, closes every page of the website.
 
 ---
 
