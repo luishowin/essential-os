@@ -94,7 +94,7 @@ unless it is.
   as the `0.0.6` foundation.
 - **A bootable preview**, built as an experiment. It installs from an ISO into a
   virtual machine, then logs in to an Essential desktop and runs all twenty-four
-  app studies in real windows. Eighteen of them work on real data. It is not a release,
+  app studies in real windows. Twenty of them work on real data. It is not a release,
   and its code is not published yet. The full system has never been installed on a real
   computer; its desktop runs beside GNOME on one Fedora laptop, in everyday use.
   → [ADR 0012](docs/decisions/0012-bootable-preview-spike.md) and
@@ -226,7 +226,8 @@ src/           why there is no implementation here
 ## Community collaborators
 
 - **Samuel Kasusya**, photography. Four of his photographs are wallpapers in the
-  preview: Stone Arch, Garden Bridge, Turquoise Stream and Waterfall.
+  preview: Stone Arch, Garden Bridge, Turquoise Stream and Waterfall. A fifth, a
+  dark bay between cliffs, closes every page of the website.
 
 ---
 
