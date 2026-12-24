@@ -632,3 +632,24 @@ disc are not published.
 laptop, and installed on it the same day, but not in daily use yet. Kinds such as serif
 and handwriting are worked out from what each font says about itself, and a font that says
 nothing counts as sans serif.
+
+## 2026-12-24 · Docs and Code with real files
+
+**What.** Docs in the preview writes Word files (`.docx`) on A4 pages, with tables, lists,
+comments, version history and export to PDF. Code edits real folders, with Git, a terminal
+and search in all files. Twenty apps now work with real data. Both were on the list for
+later, not for 0.1.
+
+**How.** Docs keeps the parts of a foreign file that it does not show. If it cannot keep
+something, it says so and saves to a copy. Code uses the Git that is installed. Its
+assistant, Sam, is off until a person connects a model; it can only propose changes, and
+cannot run commands.
+
+**What was learned.** Git's option to take names literally makes a stash leave new files
+behind, so they could not be put back. Nothing was lost, and Code now turns it off there.
+
+**What did not change.** The studies here still use sample data. The preview's code and
+disc are not published. Beam, Maps, Sheets and TV are still concepts.
+
+**Open.** Both are installed on the project's own laptop. Sam in Code has not been tried
+with a real model, only with a stand-in.

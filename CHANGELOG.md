@@ -89,6 +89,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
   say so.
 - 2026-12-23: Fonts shows and manages the fonts really installed in the bootable preview,
   the eighteenth app with real data.
+- 2026-12-24: Docs writes real Word files and Code edits real projects in the bootable
+  preview, the nineteenth and twentieth apps with real data. The build tracker, the README
+  and the site say so. Four studies still use sample data: Beam, Maps, Sheets and TV.
 - 2026-12-23: Sam is the one assistant, in two processes: a search that never uses the
   network, and an agent with memory, suggestions and optional cloud providers. The Ida
   name is archived. ADR 0015 supersedes 0010 and 0007.

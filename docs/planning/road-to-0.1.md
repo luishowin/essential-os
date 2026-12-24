@@ -60,7 +60,7 @@ On 2026-12-21 Sound Recorder, Calendar, Color Picker and Help began to use real 
 and on 2026-12-23 Camera did. Every app chosen for 0.1 now uses real data.
 
 Glyphs and Fonts, on the list for later, began to use real data on 2026-12-23 as
-well. Whether they join 0.1 is not decided.
+well, and Docs and Code on 2026-12-24. Whether they join 0.1 is not decided.
 
 Sam's search is in 0.1, in the launcher. Sam's agent
 ([ADR 0015](../decisions/0015-sam-is-the-one-assistant.md)) comes later and is not.
