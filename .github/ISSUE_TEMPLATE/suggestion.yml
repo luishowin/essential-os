@@ -14,7 +14,7 @@ body:
     attributes:
       label: Area
       options:
-        - Essential OS (concept, architecture, roadmap)
+        - KN001 (concept, architecture, roadmap)
         - Sam's search
         - Sam's agent
         - Interface design or UX
