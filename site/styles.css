@@ -1,9 +1,11 @@
-/* Kiini OS, public site. Five pages share this file.
+/* KN001 by Howin, public site. Five pages share this file.
    Ideas: a framed photo, objects laid out on black, pastel labels, uneven tiles.
    Everything is visible without JavaScript; motion is added on top. */
 
 @font-face { font-family: Inter; src: url(fonts/inter.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: Newsreader; src: url(fonts/newsreader.woff2) format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Libertinus Serif Display"; src: url(fonts/libertinus-serif-display.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Jersey 15"; src: url(fonts/jersey15.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: "JetBrains Mono"; src: url(fonts/jetbrains-mono.woff2) format("woff2"); font-weight: 400 600; font-display: swap; }
 
 :root {
@@ -76,7 +78,11 @@ main { overflow-x: clip; }  /* drifting windows must not widen the page: phones 
 .lead { font-size: clamp(1.15rem, 1.7vw, 1.45rem); line-height: 1.45; letter-spacing: -.012em; color: var(--soft); text-wrap: pretty; max-width: 36em; }
 .mono { font: 400 .78rem/1.55 var(--mono); color: var(--faint); }
 .home { display: inline-block; color: inherit; }
-.logo { display: block; height: clamp(2.1rem, 3vw, 2.75rem); width: auto; }
+/* Placeholder wordmark, in live text. To swap in an SVG: replace each span.logo. */
+.logo { display: inline-flex; align-items: baseline; gap: .55rem; white-space: nowrap; line-height: 1; }
+.logo b { font: 500 clamp(1.9rem, 2.6vw, 2.4rem)/1 var(--mono); letter-spacing: -.06em; }
+.logo small { font: 500 clamp(.9rem, 1.1vw, 1.02rem)/1 var(--sans); letter-spacing: -.01em; opacity: .82; }
+@media (max-width: 23rem) { .bar .logo { flex-direction: column; gap: .3rem; } }  /* leaves room for the button beside it */
 
 /* Labels: one colour, one meaning, on every page */
 .tag { display: inline-block; font: 500 .76rem/1 var(--mono); padding: .5em .7em .52em; border-radius: .55em; white-space: nowrap; background: var(--tile-2); color: var(--soft); }
@@ -98,13 +104,23 @@ main { overflow-x: clip; }  /* drifting windows must not widen the page: phones 
 @media (prefers-reduced-transparency: reduce) { :root { --glass: #1b1b1d; --glass-2: #1b1b1d; --blur: none; } }
 .menu { position: fixed; z-index: 60; left: 50%; bottom: max(calc(var(--origin) - 1.625rem), env(safe-area-inset-bottom)); translate: -50% 0; width: min(23rem, calc(100vw - 2rem)); display: grid; justify-items: center; gap: .6rem; pointer-events: none; }
 .menu > * { pointer-events: auto; }
-.menu__btn { display: inline-flex; align-items: center; gap: .8rem; height: 3.25rem; padding: 0 1.4rem; border: 0; border-radius: 99px; cursor: pointer; background: var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); color: #fff; font-weight: 550; letter-spacing: -.01em; box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 0 0 1px rgba(255,255,255,.08), 0 12px 32px rgba(0,0,0,.34); transition: transform 160ms var(--out); }
+.menu__btn { display: inline-flex; align-items: center; gap: .8rem; height: 3.25rem; padding: 0 1.4rem; border: 0; border-radius: 99px; cursor: pointer; background: var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); color: #fff; font-weight: 550; letter-spacing: -.01em; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 12px 32px rgba(0,0,0,.34); transition: transform 200ms var(--out), background-color 200ms ease; }
 .menu__btn:active { transform: scale(.97); }
 .menu__lines { display: grid; gap: 4px; width: 1.15rem; }
 .menu__lines i { height: 2px; border-radius: 2px; background: currentColor; transition: transform 240ms var(--out), opacity 120ms ease; }
 .menu.is-open .menu__lines i:nth-child(1) { transform: translateY(6px) rotate(45deg); }
 .menu.is-open .menu__lines i:nth-child(2) { opacity: 0; }
 .menu.is-open .menu__lines i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+/* Pointing at it: the pill lifts a little and its lines slide out of step. */
+@media (hover: hover) and (pointer: fine) {
+  .menu__btn:hover { background: var(--glass-2); }
+  @media (prefers-reduced-motion: no-preference) {
+    .menu__btn:hover:not(:active) { transform: scale(1.04); }
+    .menu:not(.is-open) .menu__btn:hover i:nth-child(1) { transform: translateX(-17.5%) scaleX(.65); }
+    .menu:not(.is-open) .menu__btn:hover i:nth-child(2) { transform: translateX(17.5%) scaleX(.65); transition-delay: 40ms; }
+    .menu:not(.is-open) .menu__btn:hover i:nth-child(3) { transform: translateX(-7.5%) scaleX(.85); transition-delay: 80ms; }
+  }
+}
 .menu__panel { width: 100%; padding: .5rem; border-radius: 1.6rem; background: var(--glass-2); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); color: #fff; box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 24px 70px rgba(0,0,0,.5); transform-origin: 50% 100%; transition: opacity 180ms var(--out), transform 220ms var(--out), visibility 0s; }
 .js .menu:not(.is-open) .menu__panel { visibility: hidden; opacity: 0; transform: translateY(10px) scale(.97); transition: opacity 130ms var(--out), transform 130ms var(--out), visibility 0s 130ms; }
 .menu__panel a { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .72rem 1rem; border-radius: 1.1rem; text-decoration: none; font-size: 1.15rem; font-weight: 550; letter-spacing: -.02em; }
@@ -119,15 +135,109 @@ html:not(.js) .menu__btn, html:not(.js) .menu__theme { display: none; }
    the two curves run parallel. On small screens it rests as a round stand. */
 #sprite-widget { --pill: 57px; right: calc(var(--frame-end) + var(--frame-r) - var(--pill) / 2); bottom: calc(var(--origin) - var(--pill) / 2); }
 #sprite-widget .sprite-pill.visible { animation: none; }
+#sprite-widget .sprite-pill { border: 0; background: var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 12px 32px rgba(0,0,0,.34); }
+@media (hover: hover) and (pointer: fine) { #sprite-widget .sprite-pill:hover { background-color: var(--glass-2); } }
 #sprite-widget .sprite-pill .pill-text { font: 550 1rem/1.3 var(--sans); letter-spacing: -.01em; color: #fff; }
-#sprite-widget .sprite-panel { --sw-panel-radius: calc(var(--pill) / 2); max-width: calc(100vw - 2 * (var(--origin) - var(--pill) / 2)); }
+#sprite-widget .sprite-panel { --sw-panel-radius: calc(var(--pill) / 2); box-shadow: none; max-width: calc(100vw - 2 * (var(--origin) - var(--pill) / 2)); }
 @media (max-width: 48rem) {
   #sprite-widget { --pill: 50px; }
   #sprite-widget .sprite-pill { gap: 0; padding: 0; width: var(--pill); justify-content: center; }
   #sprite-widget .sprite-pill .sprite-character { margin: 0 0 8px; flex: none; }
   #sprite-widget .sprite-pill .pill-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
-@media (max-width: 480px) { #sprite-widget { --pill: 46px; } }
+/* ── The window: the pill unfolds into it, and folds back ──
+   One centre rules it all. The window's corner, the header bar and the message box
+   curve around the same point: window radius = bar radius + the gap between them.
+   That point is also the centre of the pill's round end and of the photo's corner,
+   so the pill turns into the message box in place. */
+/* How folded the window is, 1 to 0, on each axis. The window's edges and Sprite both
+   read these two numbers, so he can never slip off the edge he is riding. */
+@property --fold-x { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --fold-y { syntax: "<number>"; inherits: true; initial-value: 1; }
+#sprite-widget {
+  --bar: 57px; --bar-gap: 8px; --give: 1; --pill-w: 245px;  /* main.js measures the real pill */
+  --sprite-x: 5.9px; --sprite-y: -1px;           /* lines him up with himself on the pill */
+  --panel-r: calc(var(--bar) / 2 + var(--bar-gap) + 1px);
+  --over: calc(var(--panel-r) - var(--pill) / 2); /* how far the window reaches past the pill */
+}
+#sprite-widget .sprite-panel {
+  --sw-panel-radius: var(--panel-r);
+  --fold-x: 1; --fold-y: 1;
+  right: calc(-1 * var(--over)); bottom: calc(-1 * var(--over));
+  max-width: calc(100vw - 2 * (var(--origin) - var(--panel-r)));
+  max-height: calc(100dvh - 2 * (var(--origin) - var(--panel-r)));
+  container-type: size; transform-origin: calc(100% - var(--panel-r)) 100%;
+}
+#sprite-widget .sprite-panel.open { --fold-x: 0; --fold-y: 0; }
+#sprite-widget .sprite-panel, #sprite-widget .sprite-panel.open, #sprite-widget .sprite-panel.open.is-settled {
+  clip-path: inset(
+    calc(var(--fold-y) * (100% - var(--over) - var(--pill)))
+    calc(var(--fold-x) * var(--over))
+    calc(var(--fold-y) * var(--over))
+    calc(var(--fold-x) * (100% - var(--over) - var(--pill-w)))
+    round calc(var(--panel-r) - var(--fold-y) * var(--over)));
+}
+
+/* Header bar and message box, both on the shared centre */
+#sprite-widget .sprite-panel > .panel-header { position: relative; z-index: 4; padding: var(--bar-gap) var(--bar-gap) 0; opacity: 1; }
+#sprite-widget .panel-header__bar { height: var(--bar); border-radius: calc(var(--bar) / 2); }
+#sprite-widget .composer { padding: 8px var(--bar-gap) var(--bar-gap); }
+#sprite-widget .composer-shell, #sprite-widget .composer-shell.is-typing { min-height: var(--bar); border-radius: calc(var(--bar) / 2); }
+#sprite-widget .panel-avatar { width: 52.2px; height: 63px; }  /* 10% smaller */
+
+/* Sprite rides the rising edge up from the pill: the header moves him up, its bar across */
+#sprite-widget .panel-header { translate: 0 calc(var(--fold-y) * (100cqh - var(--over) - var(--bar-gap) - var(--bar) + var(--sprite-y))); }
+#sprite-widget .panel-header__bar { translate: calc(var(--fold-x) * (100cqw - var(--over) - var(--pill-w) - var(--bar-gap) + var(--sprite-x))) 0; }
+#sprite-widget .sprite-panel:not(.open) :is(.sprite-name, .sprite-status, .panel-actions) { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.sprite-reduce-motion) #sprite-widget {
+    --rise: linear(0, 0.028, 0.097, 0.19, 0.296, 0.403, 0.507, 0.603, 0.688, 0.762, 0.824, 0.875, 0.916, 0.948, 0.973, 0.991, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1);
+    --drop: cubic-bezier(.32, .72, 0, 1);
+  }
+  /* Folding: it drops, then narrows. !important keeps the widget's script from switching
+     this off, so a press halfway through turns it round instead of making it jump. */
+  html:not(.sprite-reduce-motion) #sprite-widget .sprite-panel { transition: --fold-y 380ms var(--drop), --fold-x 330ms 50ms var(--drop), opacity 120ms 250ms linear !important; }
+  #sprite-widget .sprite-panel :is(.sprite-name, .sprite-status, .panel-actions) { transition: opacity 90ms linear; }
+  #sprite-widget .sprite-panel > :is(.chat-viewport, .quick-chips, .composer) { translate: 0 10px; transition: opacity 100ms linear, translate 260ms var(--drop); }
+
+  /* Unfolding: width leads on a bezier, height follows on a spring that gives a little */
+  html:not(.sprite-reduce-motion) #sprite-widget .sprite-panel.open { animation: sprite-give 640ms linear; transition: --fold-y 640ms var(--rise), --fold-x 420ms var(--out), opacity 70ms linear !important; }
+  #sprite-widget .sprite-panel.open :is(.sprite-name, .sprite-status, .panel-actions) { transition: opacity 220ms 200ms linear; }
+  #sprite-widget .sprite-panel.open > :is(.chat-viewport, .quick-chips, .composer) { translate: 0 0; transition: opacity 200ms linear var(--in, 60ms), translate 520ms var(--out) var(--in, 60ms); }
+  #sprite-widget .sprite-panel > .chat-viewport { --in: 150ms; }
+  #sprite-widget .sprite-panel > .quick-chips { --in: 220ms; }
+  #sprite-widget .sprite-panel > .composer { translate: 0 0; }
+
+  /* The spring's overshoot, as stretch: taller and a touch narrower, then still */
+  @keyframes sprite-give {
+    0%, 46.88%, 100% { transform: none; }
+    50% { transform: scale(calc(1 - 0.0012 * var(--give)), calc(1 + 0.0031 * var(--give))); }
+    56.25% { transform: scale(calc(1 - 0.0058 * var(--give)), calc(1 + 0.0153 * var(--give))); }
+    62.5% { transform: scale(calc(1 - 0.0070 * var(--give)), calc(1 + 0.0183 * var(--give))); }
+    68.75% { transform: scale(calc(1 - 0.0063 * var(--give)), calc(1 + 0.0166 * var(--give))); }
+    75% { transform: scale(calc(1 - 0.0049 * var(--give)), calc(1 + 0.0129 * var(--give))); }
+    81.25% { transform: scale(calc(1 - 0.0034 * var(--give)), calc(1 + 0.0090 * var(--give))); }
+    87.5% { transform: scale(calc(1 - 0.0022 * var(--give)), calc(1 + 0.0057 * var(--give))); }
+    93.75% { transform: scale(calc(1 - 0.0012 * var(--give)), calc(1 + 0.0032 * var(--give))); }
+  }
+
+  /* The pill catches the window: it waits a little small, then springs to size */
+  html:not(.sprite-reduce-motion) #sprite-widget .sprite-pill { transition: opacity 150ms linear, transform 460ms cubic-bezier(.34, 1.56, .64, 1), background-color 200ms ease; }
+  html:not(.sprite-reduce-motion) #sprite-widget .sprite-pill.visible.is-behind { transform: scale(.92); transition: opacity 90ms linear, visibility 0s 90ms, transform 0s 90ms; }
+}
+
+@media (max-width: 48rem) {
+  #sprite-widget { --pill: 50px; --bar: 50px; --sprite-x: -4.5px; --sprite-y: -5px; }
+  #sprite-widget .panel-avatar { width: 45px; height: 54px; }
+  #sprite-widget .composer-shell { padding-block: 5px; }
+  #sprite-widget .chat-input { padding-block: 5px; }
+}
+@media (max-width: 480px) {
+  #sprite-widget { --pill: 46px; --give: .4; }  /* little room above, so it stretches less */
+  #sprite-widget .sprite-panel { width: 100vw; height: 100dvh; }  /* the max sizes keep an even margin */
+}
+@media (max-height: 500px) { #sprite-widget .sprite-panel { height: 100dvh; } }
 
 /* ── Home: framed sky ── */
 .hero { padding: var(--frame) var(--frame-end) var(--frame) var(--frame); }
@@ -141,7 +251,6 @@ html:not(.js) .menu__btn, html:not(.js) .menu__theme { display: none; }
 /* No stacking context here: the headline sits behind the cloud, the paragraph in front of it. */
 .sky__copy { position: absolute; left: clamp(1.1rem, 3vw, 2.9rem); right: 1.1rem; top: var(--top); }
 .sky__title { position: relative; z-index: -2; font-weight: 650; font-size: var(--size); line-height: .86; letter-spacing: -.055em; }
-.sky__bar { position: absolute; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: clamp(1.1rem, 2.4vw, 2rem) clamp(1.2rem, 3vw, 3rem); }
 .sky__lead { position: relative; margin: clamp(1.1rem, 2.6svh, 2rem) 0 0 .1rem; max-width: 21em; font-size: clamp(1.1rem, 1.5vw, 1.45rem); line-height: 1.4; font-weight: 550; letter-spacing: -.015em; text-wrap: pretty; text-shadow: 0 0 1px rgba(10,38,88,.55), 0 0 .4em rgba(10,38,88,.7), 0 0 1em rgba(10,38,88,.75), 0 0 1.6em rgba(10,38,88,.6); }  /* the shadow keeps the words readable over cloud */
 
 /* ── The desktop, with objects laid around it ── */
@@ -247,7 +356,7 @@ html:not(.js) .picks { display: none; }
 .end__pic--bay::after { background: linear-gradient(rgba(4,16,32,.3), rgba(4,16,32,.02) 50%, rgba(3,14,20,.62) 90%); }
 .end .big { font-size: clamp(3.2rem, 10vw, 9.5rem); line-height: .88; letter-spacing: -.06em; }
 .end__go { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 2rem; }
-.end__go .btn--quiet { background: rgba(14,20,34,.78); color: #fff; } .end__go .btn:not(.btn--quiet) { background: #fff; color: #131315; }
+.end__go .btn--quiet { background: var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: 0 0 0 1px rgba(255,255,255,.08); color: #fff; } .end__go .btn:not(.btn--quiet) { background: #fff; color: #131315; }
 .foot { display: flex; flex-wrap: wrap; gap: 1.2rem 3rem; align-items: flex-end; justify-content: space-between; margin-top: 8rem; font-size: .95rem; }
 .foot ul { display: flex; flex-wrap: wrap; gap: .2rem 1.5rem; } .foot a { display: inline-block; padding: .4rem 0; text-decoration: none; }
 .foot .home { display: block; margin-bottom: .9rem; }
@@ -256,7 +365,7 @@ html:not(.js) .picks { display: none; }
 
 @media (hover: hover) and (pointer: fine) {
   .btn:hover { background: color-mix(in srgb, currentColor 14%, var(--fg)); } .btn--yellow:hover { background: #ffe865; } .btn--quiet:hover { background: var(--tile-3); }
-  .end__go .btn:not(.btn--quiet):hover { background: #e9eefc; } .end__go .btn--quiet:hover { background: rgba(14,20,34,.95); }
+  .end__go .btn:not(.btn--quiet):hover { background: #e9eefc; } .end__go .btn--quiet:hover { background: var(--glass-2); }
   .menu__panel a:hover { background: rgba(255,255,255,.08); } .menu__theme:hover, .foot a:hover { color: #fff; text-decoration: underline; } p a:hover, .table__cap a:hover { text-decoration-thickness: 2px; }
 }
 
@@ -264,7 +373,7 @@ html:not(.js) .picks { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   .sky__title { animation: rise 1100ms var(--out) backwards; }
   .sky__front { animation: lift 1400ms var(--out) backwards; }
-  .sky__lead, .sky__bar { animation: fade 900ms 350ms ease backwards; }
+  .sky__lead, .sky__mark { animation: fade 900ms 350ms ease backwards; }
   @keyframes rise { from { opacity: 0; transform: translateY(22%); } }
   @keyframes lift { from { transform: translateY(5%); } }
   @keyframes fade { from { opacity: 0; } }
@@ -320,6 +429,55 @@ html:not(.js) .picks { display: none; }
   .facts { grid-template-columns: 1fr; gap: 2.4rem; } .facts dd { font-size: 6rem; }
   .table { margin-inline: calc(-.5 * var(--pad)); } .obj--calc { width: 24%; bottom: -30%; } .obj--weather { width: 58%; bottom: -36%; } .table__cap { margin-top: 52%; } .note { padding-inline: calc(.5 * var(--pad)); }
   .foot { margin-top: 5rem; }
+}
+
+/* ═══ Home page type ═══
+   Three voices. Libertinus Serif Display speaks: every headline. Jersey 15 counts:
+   the name and the big figures. Inter explains: everything you read or press.
+   Jersey is drawn 27 pixels to the em, so its sizes are multiples of 27px and
+   its steps stay square and sharp. */
+.front { --display: "Libertinus Serif Display", Georgia, "Times New Roman", serif; --pixel: "Jersey 15", var(--sans); --mark: 54px; --figure: 162px; }
+
+.mark { display: block; font: 400 calc(var(--mark) * .613)/1 var(--display); white-space: nowrap; }  /* .613 matches the drawn logo */
+.mark b { font: 400 var(--mark)/1 var(--pixel); margin-right: .1em; }
+
+.front .sky { --size: clamp(4.4rem, min(16.4vw, 25.5svh), 19rem); --inset: clamp(1.4rem, 3.3vw, 3.4rem); --top: min(var(--inset), 4.6svh); }
+.front .sky__back, .front .sky__front { bottom: -37%; }  /* the cloud brushes the last line and no more */
+.front .sky__copy { left: var(--inset); right: var(--inset); }
+.front .sky__mark { position: relative; }
+.front .sky__title { margin: clamp(1.2rem, 3.2svh, 2.6rem) 0 0 -.012em; font: 400 var(--size)/.8 var(--display); letter-spacing: -.035em; }
+.front .sky__title i { margin: 0 -.075em 0 -.045em; font-style: normal; }  /* this font leaves its apostrophe loose */
+.front .sky__lead { margin: clamp(1.6rem, 4svh, 2.6rem) 0 0; max-width: 23em; font-size: clamp(1.08rem, 1.35vw, 1.3rem); line-height: 1.45; font-weight: 500; letter-spacing: -.011em; }
+
+.front .split { align-items: last baseline; }
+.front .big { font: 400 clamp(3.3rem, 8vw, 7.6rem)/.9 var(--display); letter-spacing: -.028em; }
+.front .lead { font-size: clamp(1.1rem, 1.35vw, 1.25rem); line-height: 1.55; letter-spacing: -.011em; max-width: 32em; }
+.front .tile h3 { font: 400 clamp(2rem, 2.85vw, 2.75rem)/1 var(--display); letter-spacing: -.018em; }
+.front .tile p { margin-top: .75rem; line-height: 1.5; }
+.front .note__card b { margin-bottom: .5rem; font: 400 1.6rem/1 var(--display); letter-spacing: -.01em; }
+
+/* Figures borrow the logo: a pixel number, then a serif word */
+.front .tile .num, .front .facts dd { font: 400 var(--figure)/.72 var(--pixel); letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.front .tile .num { --figure: 108px; }
+.front .num small, .front .facts dd small { margin-left: .16em; font: 400 .4em/1 var(--display); letter-spacing: -.015em; }
+.front .facts dd small { margin-left: -.06em; }  /* the markup already has a space */
+.front .facts div { padding-top: 1.6rem; }
+.front .facts dt { margin-top: 1.4rem; line-height: 1.5; }
+
+/* Small print in Inter */
+.front .mono, .front .note__card p { font: 400 .9rem/1.5 var(--sans); letter-spacing: -.003em; }
+.front .tag, .front .keeps li, .front .bars span { font: 550 .8rem/1 var(--sans); letter-spacing: -.003em; }
+
+.front .end .big { font-size: clamp(4.2rem, 12.4vw, 12rem); line-height: .82; letter-spacing: -.035em; }
+.front .foot .mark { color: #fff; }
+.front .spoken { display: block; margin: .5rem 0 1.2rem; font-size: .85rem; line-height: 1; color: rgba(255,255,255,.72); }
+
+@media (max-width: 62rem) { .front { --figure: 108px; } }
+@media (max-width: 42rem) {
+  .front .sky { --size: clamp(4rem, min(23vw, 14svh), 10rem); --top: 1.4rem; }
+  .front .sky__title { margin-top: 1.7rem; line-height: .84; }
+  .front .sky__back, .front .sky__front { bottom: -28%; }
+  .front .end__pic--bay::after { background: linear-gradient(rgba(4,16,32,.3), rgba(4,16,32,.05) 38%, rgba(3,14,20,.72) 66%, rgba(3,14,20,.8)); }
 }
 
 /* ═══ Tour, Apps, Progress, About ═══ */

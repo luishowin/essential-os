@@ -1,4 +1,4 @@
-// Kiini OS, public site. No dependencies. Each part checks that it is needed.
+// KN001 by Howin, public site. No dependencies. Each part checks that it is needed.
 (function () {
   "use strict";
   var root = document.documentElement;
@@ -33,6 +33,14 @@
   // ── The scrollbar sits inside the page margin, so photos stay centred in their frame ──
   var gutter = function () { root.style.setProperty("--sb", Math.max(0, innerWidth - root.clientWidth) + "px"); };
   gutter(); window.addEventListener("resize", gutter);
+
+  // ── Sprite's window unfolds from the launcher, so the styles need its real width ──
+  var measure = function () {
+    var pill = one("#spritePill");
+    if (pill && pill.offsetWidth) one("#sprite-widget").style.setProperty("--pill-w", pill.offsetWidth + "px");
+  };
+  window.addEventListener("load", measure); window.addEventListener("resize", measure);
+  if (document.fonts) document.fonts.ready.then(measure);
 
   // ── Sprite's launcher shows a question. The first press asks it. ──
   document.addEventListener("click", function (e) {
