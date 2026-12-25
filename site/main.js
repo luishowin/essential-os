@@ -1,4 +1,4 @@
-// Essential OS, public site. No dependencies. Each part checks that it is needed.
+// Kiini OS, public site. No dependencies. Each part checks that it is needed.
 (function () {
   "use strict";
   var root = document.documentElement;
@@ -29,6 +29,18 @@
       if (p < 1) requestAnimationFrame(step);
     })(t0);
   }
+
+  // ── The scrollbar sits inside the page margin, so photos stay centred in their frame ──
+  var gutter = function () { root.style.setProperty("--sb", Math.max(0, innerWidth - root.clientWidth) + "px"); };
+  gutter(); window.addEventListener("resize", gutter);
+
+  // ── Sprite's launcher shows a question. The first press asks it. ──
+  document.addEventListener("click", function (e) {
+    var pill = e.target.closest && e.target.closest("#spritePill"), input = one("#chatInput");
+    if (!pill || !input || !window.SpriteChat || one("#chatArea .chat-msg.user")) return;
+    input.value = one(".pill-text__item.is-active", pill).textContent;
+    window.SpriteChat.send();
+  });
 
   // ── Menu and theme ──
   var menu = one(".menu"), btn = one(".menu__btn"), theme = one(".menu__theme");

@@ -1,4 +1,4 @@
-// Essential OS configuration for the vendored Sprite widget.
+// Kiini OS configuration for the vendored Sprite widget.
 //
 // Source: https://github.com/luishowin/sprite (branch site-script, Sprite 3)
 // The widget files in site/sprite/ are unmodified copies. Site-specific copy
@@ -16,7 +16,7 @@ var ESSENTIAL_SITE = new URL(".", document.currentScript.src).href;
 window.SPRITE_CONFIG = {
   apiUrl: "",
 
-  // Essential OS is not Beben Design. Never fall back to that site's
+  // Kiini OS is not Beben Design. Never fall back to that site's
   // dialogue set: the script below replaces it.
   offline: false,
   offlineText:
@@ -28,29 +28,26 @@ window.SPRITE_CONFIG = {
   maxHistory: 12,
 
   greeting:
-    "Hi, I'm Sprite. I can explain Essential OS, point you to what is real " +
+    "Hi, I'm Sprite. I can explain Kiini OS, point you to what is real " +
     "and what is only a study, or show you how to help. Ask me a question.",
 
   // Played once, the first time a visitor opens the chat. The built-in script
   // promises a person to talk to; this project is one person and cannot.
   intro: [
     { emotion: "waving", text: "Hi there. I'm Sprite." },
-    { emotion: "presenting", text: "I know this project: what Essential OS is, what already works, and what is still only an idea." },
+    { emotion: "presenting", text: "I know this project: what Kiini OS is, what already works, and what is still only an idea." },
     { emotion: "directions", text: "Ask in your own words and I'll point you to the right place. I answer from a short script, so if I'm not sure, I'll say so." },
     { emotion: "welcoming", text: "So, where shall we start?" },
   ],
 
   chips: [
-    "What is Essential OS?",
+    "What is Kiini OS?",
     "What can I try today?",
     "How can I help?",
   ],
 
-  pillTexts: [
-    "Ask about Essential OS",
-    "Need a pointer?",
-    "I know this project",
-  ],
+  // The launcher shows one standing question. Pressing it asks it (main.js).
+  pillTexts: ["How far along is it?"],
 
   // Pages used by navigateTo(). Old chapter links are forwarded by theme.js.
   sections: {
@@ -87,15 +84,21 @@ window.SPRITE_CONFIG = {
       patterns: [/^(hey|hello|hi|hiya|howdy|yo|hola|good (morning|afternoon|evening))\b/],
       weight: 0.6,
       responses: [
-        say("Hi! Ask me what Essential OS is, what you can try today, or how to help.", "waving", ["What is Essential OS?", "What can I try today?", "How can I help?"]),
+        say("Hi! Ask me what Kiini OS is, what you can try today, or how to help.", "waving", ["What is Kiini OS?", "What can I try today?", "How can I help?"]),
         say("Hello again. What would you like to know?", "welcoming", ["Is it ready?", "Which apps work?", "Who makes it?"]),
       ],
     },
     what: {
-      patterns: [/\bwhat('s| is)? (essential( os)?|this( project| site)?|it)\b/, /^(explain( it)?|tell me (more|about it)|overview|summary|in short)\b/, /\bessential os\b/],
+      patterns: [/\bwhat('s| is)? (kiini( os)?|essential( os)?|this( project| site)?|it)\b/, /^(explain( it)?|tell me (more|about it)|overview|summary|in short)\b/, /\b(kiini|essential) os\b/],
       responses: [
-        say("Essential OS is an open-source computer system built by one person, Luis Howin, toward 2030. Underneath is Fedora Linux; the desktop and the everyday apps on top are its own. It is a personal project, not a product or a company. The " + page("tour/", "tour") + " shows it in pictures.", "presenting", ["What can I try today?", "Is it ready?"]),
+        say("Kiini OS is an open-source computer system built by one person, Luis Howin, toward 2030. Underneath is Fedora Linux; the desktop and the everyday apps on top are its own. It is a personal project, not a product or a company. The " + page("tour/", "tour") + " shows it in pictures.", "presenting", ["What can I try today?", "Is it ready?"]),
         say("In one line: a computer that is capable without being complicated, and yours without being closed. Its desktop runs on one real laptop; the full system is a test version in a virtual machine for now. Start with the " + page("tour/", "tour") + ".", "presenting"),
+      ],
+    },
+    name: {
+      patterns: [/\b(what does|meaning|mean|called|name|renamed?|pronounce|swahili for)\b/, /\bwhy (is it )?(called )?kiini\b/, /\bused to be\b/],
+      responses: [
+        say("Kiini is Swahili for core, or essence. The project was called Essential OS until December 2026, so the web address and the GitHub pages still use the old name.", "presenting", ["What is Kiini OS?"]),
       ],
     },
     try: {
@@ -151,7 +154,7 @@ window.SPRITE_CONFIG = {
     linux: {
       patterns: [/\b(linux|fedora|distro|distribution|based on|kernel|ubuntu|arch|omarchy|gnome|kde)\b/],
       responses: [
-        say("Yes, it is Linux. Underneath is Fedora, which people have trusted for years; the desktop and the everyday apps on top are Essential OS's own. Omarchy was an inspiration, especially the idea that you can build what you need, but there is no affiliation.", "presenting"),
+        say("Yes, it is Linux. Underneath is Fedora, which people have trusted for years; the desktop and the everyday apps on top are Kiini OS's own. Omarchy was an inspiration, especially the idea that you can build what you need, but there is no affiliation.", "presenting"),
       ],
     },
     cost: {
@@ -273,7 +276,7 @@ window.SPRITE_CONFIG = {
   };
 
   C.fallbacks = [
-    say("I'm not sure about that one, and I'd rather not guess. These I can answer:", "unsure", ["What is Essential OS?", "Is it ready?", "How can I help?"]),
+    say("I'm not sure about that one, and I'd rather not guess. These I can answer:", "unsure", ["What is Kiini OS?", "Is it ready?", "How can I help?"]),
     say("That's outside my script. The pages have more: " + page("progress/", "Progress") + " for where things stand, or [GitHub Issues](https://github.com/luishowin/essential-os/issues) to ask the person who builds it.", "curious"),
     say("I don't know that one. Try asking in other words, or pick one of these:", "confused", ["Which apps work?", "Can I download it?", "Who makes it?"]),
   ];

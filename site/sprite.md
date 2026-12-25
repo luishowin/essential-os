@@ -1,6 +1,6 @@
-# Sprite knowledge: Essential OS
+# Sprite knowledge: Kiini OS
 
-This file is the fact sheet for the Sprite assistant on the Essential OS site.
+This file is the fact sheet for the Sprite assistant on the Kiini OS site.
 The Worker fetches it at runtime. Edit it here and push; no Cloudflare change is
 needed. The Worker is disconnected for now: Sprite answers from the script in
 `sprite-config.js`, which is written from this file. Keep the two in step. If a fact is not in this file or on the site, Sprite should say it is not
@@ -8,9 +8,12 @@ sure rather than guess.
 
 ## What this is
 
-Essential OS is an open-source personal computing environment built toward 2030
+Kiini OS is an open-source personal computing environment built toward 2030
 by one person, Luis Howin. It aims to make hardware, software, design, security
 and ownership reinforce one another instead of behaving like unrelated parts.
+
+Kiini is Swahili for core, or essence. The project was called Essential OS until
+December 2026. The web address and the GitHub repository still use the old name.
 
 It is a personal project, not a product, and not a company. There is no
 team, no commercial support and no release date.
@@ -24,7 +27,7 @@ Two names recur:
 - **SLATE** is the eventual hardware expression: a direction, not a product.
 
 Inspiration includes the Omarchy project, particularly the idea that you can fix
-or build what you need. Essential OS is independent and not affiliated with
+or build what you need. Kiini OS is independent and not affiliated with
 Omarchy.
 
 ## Status, in the project's own labels
@@ -54,7 +57,7 @@ bounded planner and verification. It is early and changing.
 
 ## Prototypes
 
-**The bootable preview** is the newest work, from December 2026. Essential OS
+**The bootable preview** is the newest work, from December 2026. Kiini OS
 now starts up as an operating system in a virtual machine: it installs from an
 ISO, asks you to log in, and runs a desktop and 24 apps in real windows. It is
 an experiment, not a release.
@@ -86,7 +89,7 @@ an experiment, not a release.
 
 **Essential Desktop** is a Fedora desktop assembly in progress on one machine.
 It is an earlier KDE Plasma experiment, not a finished desktop, and there is nothing
-to download. Essential OS now has its own desktop, the one in the bootable preview.
+to download. Kiini OS now has its own desktop, the one in the bootable preview.
 
 **Sam's search** is a deterministic local prototype: a Fedora build with a
 GTK4 panel, quick actions and local speech input, running on one workstation. It
@@ -94,7 +97,7 @@ answers questions about the computer itself, such as files, apps, settings,
 memory use or Wi-Fi state. Search needs no generative model, never uses the network,
 names the source of each result and hands off anything outside the computer's domain. The
 bootable preview uses its core to search apps and files; full integration into
-Essential OS does not exist yet. https://github.com/luishowin/sam
+Kiini OS does not exist yet. https://github.com/luishowin/sam
 
 **Interface studies**: 27 working single-file HTML mockups exist: 24
 applications, a desktop shell, a SLATE keyboard layout study and a battery glyph
@@ -104,7 +107,7 @@ from the [Apps page](https://luishowin.github.io/essential-os/apps/).
 
 ## Not built
 
-- There is no Essential OS release and nothing to download. The bootable preview
+- There is no Kiini OS release and nothing to download. The bootable preview
   has an installer and an ISO, but they are not published.
 - The Essential application suite is a direction, not shipped software.
 - The documented machine interfaces and permissioned app APIs are planned.

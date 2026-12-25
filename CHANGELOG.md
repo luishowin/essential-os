@@ -15,6 +15,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ### Added
 
+- The site is renamed Kiini OS, with a new wordmark and icon, a simpler opening,
+  a translucent menu, and Sprite holding the "How far along is it?" question.
+  Addresses and repository names are unchanged.
 - The repository itself: vision, philosophy and umbrella architecture.
 - `docs/ida/`: the intelligent-layer narrative: roadmap, interaction runtime,
   capability registry, context and entities, model routing, security and
