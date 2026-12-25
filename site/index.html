@@ -3,25 +3,27 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Essential OS: a computer that's yours</title>
-  <meta name="description" content="Essential OS is a calm, open-source operating system you can understand, change and keep. See it running, try the apps in your browser, and follow the progress." />
+  <title>KN001 by Howin: a computer that's yours</title>
+  <meta name="description" content="KN001 is a calm, open-source operating system you can understand, change and keep. See it running, try the apps in your browser, and follow the progress." />
   <link rel="canonical" href="https://luishowin.github.io/essential-os/" />
-  <meta property="og:title" content="Essential OS: a computer that's yours" />
+  <meta property="og:title" content="KN001 by Howin: a computer that's yours" />
   <meta property="og:description" content="A calm, open-source operating system you can understand, change and keep. Explore. Create. Play." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://luishowin.github.io/essential-os/" />
   <meta property="og:image" content="https://luishowin.github.io/essential-os/img/card.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="The Essential OS desktop: white clouds on a blue sky, with Photos and Notes open." />
+  <meta property="og:image:alt" content="The KN001 desktop: white clouds on a blue sky, with Photos and Notes open." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#0b0b0c" />
   <script src="theme.js"></script>
+  <link rel="preload" href="fonts/libertinus-serif-display.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/jersey15.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="fonts/sprite.css?family=Oi" />
   <link rel="stylesheet" href="sprite/sprite.css?v=3" />
-  <link rel="stylesheet" href="styles.css?v=9" />
-  <link rel="icon" href="eos-icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css?v=21" />
+  <link rel="icon" href="kiini-icon.svg" type="image/svg+xml" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -29,24 +31,20 @@
   <header class="hero">
     <div class="sky">
       <div class="sky__layer sky__back"><img src="img/clouds.webp" srcset="img/clouds-1200.webp 1200w, img/clouds.webp 2400w" sizes="max(100vw, 160svh)" width="2400" height="1500" alt="" fetchpriority="high" /></div>
-      <h1 class="sky__title"><span>A computer<br />that’s yours.</span></h1>
+      <div class="sky__copy">
+        <p class="mark sky__mark"><span aria-hidden="true"><b>KN001</b> by Howin</span><span class="sr">K N One by Howin</span></p>
+        <h1 class="sky__title"><span>A computer<br />that<i>’</i>s yours.</span></h1>
+        <p class="sky__lead">KN001 is an open-source operating system. It is calm, free and yours to change. You can’t install it yet, but you can <a href="apps/">try the apps here</a>.</p>
+      </div>
       <div class="sky__layer sky__front"><img src="img/cloud-front.webp" srcset="img/cloud-front-1200.webp 1200w, img/cloud-front.webp 2400w" sizes="max(100vw, 160svh)" width="2400" height="1500" alt="" /></div>
-      <div class="sky__bar">
-        <a class="word" href="./" aria-label="Essential OS, home">Essential OS</a>
-        <a class="sky__chip" href="progress/">How far along is it?</a>
-      </div>
-      <div class="sky__foot">
-        <p>An operating system to explore, create and play on.</p>
-        <p>Calm to look at, open to change, and free. It is early: you can watch it run and try the apps here, but not install it yet.</p>
-      </div>
     </div>
   </header>
 
   <main id="main">
     <section class="section wrap" aria-labelledby="h-see">
       <div class="split">
-        <h2 class="big rv" id="h-see">Here it is, running.</h2>
-        <p class="lead rv" style="--d:70ms">Essential OS replaces what your computer starts up with: the desktop, the apps and the search that ties them together. One person is building it in the open.</p>
+        <h2 class="big rv" id="h-see">Here it is,<br />running.</h2>
+        <p class="lead rv" style="--d:70ms">KN001 replaces what your computer starts up with: the desktop, the apps and the search that ties them together. One person is building it in the open.</p>
       </div>
       <div class="table">
         <div class="note rv">
@@ -56,7 +54,7 @@
           </div>
           <a class="btn btn--yellow" href="tour/">Take the tour <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></a>
         </div>
-        <div class="table__main"><img src="img/desk-work.webp" srcset="img/desk-work-1200.webp 1200w, img/desk-work.webp 2400w" sizes="(min-width: 62rem) 78vw, 100vw" width="2400" height="1350" loading="lazy" alt="The Essential OS desktop with white clouds on a blue sky. Calendar, weather, storage and photo cards sit at the left. Two windows are open: a photo library, and a note called Weekend in the garden." /></div>
+        <div class="table__main"><img src="img/desk-work.webp" srcset="img/desk-work-1200.webp 1200w, img/desk-work.webp 2400w" sizes="(min-width: 62rem) 78vw, 100vw" width="2400" height="1350" loading="lazy" alt="The KN001 desktop with white clouds on a blue sky. Calendar, weather, storage and photo cards sit at the left. Two windows are open: a photo library, and a note called Weekend in the garden." /></div>
         <img class="obj obj--calc" src="img/app/calculator-s.webp" width="315" height="465" loading="lazy" alt="Calculator, showing 1280 times 3 equals 3,840." />
         <img class="obj obj--weather" src="img/app/weather.webp" srcset="img/app/weather-s.webp 735w, img/app/weather.webp 1470w" sizes="(min-width: 42rem) 35vw, 58vw" width="1470" height="990" loading="lazy" alt="Weather, showing light drizzle and 25 degrees in Nairobi." />
       </div>
@@ -149,7 +147,7 @@
             <svg viewBox="0 0 320 260" fill="none">
               <g stroke="var(--tile-3)" stroke-width="5" stroke-linecap="round"><path d="M160 12v16M219 28l-8 14M262 71l-14 8M278 130h-16M262 189l-14-8M219 232l-8-14M160 248v-16M101 232l8-14M58 189l14-8M42 130h16M58 71l14 8M101 28l8 14" /></g>
               <circle cx="160" cy="130" r="84" fill="var(--tile-2)" />
-              <path d="M160 78a52 52 0 1 1-45 26" stroke="var(--mint)" stroke-width="11" stroke-linecap="round" /><path d="m103 84 10 24 25-7" stroke="var(--mint)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M160 78a52 52 0 1 1-47 30" stroke="var(--mint)" stroke-width="11" stroke-linecap="round" /><path d="m103 84 10 24 25-7" stroke="var(--mint)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
               <g class="arm"><path d="M160 130V60" stroke="var(--fg)" stroke-width="7" stroke-linecap="round" /></g><circle cx="160" cy="130" r="10" fill="var(--fg)" />
             </svg>
           </div>
@@ -178,7 +176,7 @@
         <li>Version 0.1</li>
         <li>Version 1.0</li>
       </ol>
-      <div class="road__end"><a class="btn" href="progress/">See all the progress</a><p class="mono">There are no dates. A stage ends when its test passes.</p></div>
+      <div class="road__end"><a class="btn" href="progress/">See all the progress <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l8-8M5.5 4H12v6.5" /></svg></a><p class="mono">There are no dates. A stage ends when its test passes.</p></div>
     </section>
   </main>
 
@@ -187,10 +185,10 @@
       <div class="end__pic end__pic--bay"><img src="img/dark-bay.webp" srcset="img/dark-bay-1200.webp 1200w, img/dark-bay.webp 2400w" sizes="max(100vw, 150svh)" width="2400" height="1800" loading="lazy" alt="" /></div>
       <div>
         <p class="big">Explore.<br />Create.<br />Play.</p>
-        <div class="end__go"><a class="btn" href="apps/">Try the apps</a><a class="btn btn--quiet" href="about/">Help build it</a></div>
+        <div class="end__go"><a class="btn" href="apps/">Try the apps <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l8-8M5.5 4H12v6.5" /></svg></a><a class="btn btn--quiet" href="about/">Help build it <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l8-8M5.5 4H12v6.5" /></svg></a></div>
       </div>
       <div class="foot">
-        <p><span class="word">Essential OS</span><br />Made in the open by Luis Howin. Free to use and change under the MIT licence. Photo by <a href="about/#collaborators">Samuel Kasusya</a>.</p>
+        <p><span class="mark"><span aria-hidden="true"><b>KN001</b> by Howin</span><span class="sr">K N One by Howin</span></span><span class="spoken">say K-N-One</span>Made in the open by Luis Howin. Free to use and change under the MIT licence. Photo by <a href="about/#collaborators">Samuel Kasusya</a>.</p>
         <ul>
           <li><a href="tour/">Tour</a></li><li><a href="apps/">Apps</a></li><li><a href="progress/">Progress</a></li><li><a href="about/">About</a></li>
           <li><a href="https://github.com/luishowin/essential-os">GitHub</a></li><li><a href="https://github.com/sponsors/luishowin">Sponsor</a></li>
@@ -208,7 +206,7 @@
       <a href="about/">About <span>Why, and how to help</span></a>
       <button class="menu__theme" type="button">Switch to light</button>
     </div>
-    <button class="menu__btn" type="button" aria-expanded="false" aria-controls="menu-panel">Menu <span class="menu__dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+    <button class="menu__btn" type="button" aria-expanded="false" aria-controls="menu-panel">Menu <span class="menu__lines" aria-hidden="true"><i></i><i></i><i></i></span></button>
   </nav>
 
   <script>
@@ -216,8 +214,8 @@
     // sprite-config.js fails to load the widget must not inherit them.
     window.SPRITE_CONFIG = { apiUrl: "", offline: false, intro: false, offlineText: "I can't reach my brain right now, but the site still works." };
   </script>
-  <script src="sprite-config.js?v=8"></script>
+  <script src="sprite-config.js?v=10"></script>
   <script src="sprite/sprite.js?v=4"></script>
-  <script src="main.js?v=6"></script>
+  <script src="main.js?v=8"></script>
 </body>
 </html>
