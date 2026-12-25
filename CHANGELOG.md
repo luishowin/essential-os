@@ -19,7 +19,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
   opening, a translucent menu, and Sprite holding the "How far along is it?"
   question. All five pages have the new wordmark and new type: Jersey 15 for the
   name and the figures, Libertinus Serif Display for headlines. Sprite's window
-  unfolds from its launcher. Addresses and repository names are unchanged.
+  unfolds from its launcher. The README, the issue forms and the security policy
+  use the new name too. Addresses and repository names are unchanged.
 - The repository itself: vision, philosophy and umbrella architecture.
 - `docs/ida/`: the intelligent-layer narrative: roadmap, interaction runtime,
   capability registry, context and entities, model routing, security and

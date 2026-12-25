@@ -16,7 +16,7 @@ body:
     attributes:
       label: What is affected?
       options:
-        - The Essential OS website
+        - The KN001 website
         - An interface study (mockup)
         - Sam's search
         - Ida Core (archived name)
