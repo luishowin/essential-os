@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Essential OS sounds</title>
+<style>
+:root{--bg:#f5f5f7;--card:#fff;--fg:#1d1d1f;--mut:#6e6e73;--line:rgba(0,0,0,.09);--hover:rgba(0,0,0,.05);--accent:#ffb31c;--on:#1a1300;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#161618;--card:#212124;--fg:#f5f5f7;--mut:#a1a1a6;--line:rgba(255,255,255,.1);--hover:rgba(255,255,255,.06)}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font:15px/1.45 Inter,system-ui,sans-serif;padding:48px 20px;min-height:100vh}
+main{max-width:760px;margin:auto}
+h1{font-size:26px;font-weight:600;letter-spacing:-.02em}
+.intro{color:var(--mut);margin:4px 0 28px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+.row h2{grid-column:1/-1;font-size:13px;font-weight:500;color:var(--mut)}
+button{font:inherit;color:inherit;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:32px 1fr auto;gap:0 12px;align-items:center;cursor:pointer;position:relative;overflow:hidden}
+button:hover{background:linear-gradient(var(--hover),var(--hover)),var(--card)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ic{width:32px;height:32px;border-radius:50%;background:var(--hover);display:grid;place-items:center}
+.ic svg{width:14px;height:14px;fill:currentColor}
+.on .ic{background:var(--accent);color:var(--on)}
+.nm{font-weight:600}
+.tm{color:var(--mut);font-variant-numeric:tabular-nums;font-size:13px}
+.bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left}
+.bad{color:#d70015}
+@media (max-width:520px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>Essential OS sounds</h1>
+<p class="intro">Notifications on the left play once. Alarms on the right repeat until you stop them.</p>
+<div id="list"></div>
+</main>
+<script>
+const rows = [
+  ['Soft mallet', 'pebble', 'first-light'],
+  ['Glass', 'dew', 'lantern'],
+  ['Pulse and relay', 'dot', 'relay'],
+  ['Tines and wood', 'tine', 'courtyard'],
+  ['Warm synth', 'breath', 'climb']];
+const PLAY = '<svg viewBox="0 0 14 14"><path d="M3 1.2v11.6L12.5 7z"/></svg>', STOP = '<svg viewBox="0 0 14 14"><rect x="2.5" y="2.5" width="9" height="9" rx="1.5"/></svg>';
+const all = [];
+function make(file, alarm) {
+  const name = file.split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' ');
+  const b = document.createElement('button');
+  b.innerHTML = `<span class="ic">${PLAY}</span><span class="nm">${name}</span><span class="tm"></span><span class="bar"></span>`;
+  const a = new Audio(`${alarm ? 'alarms' : 'notifications'}/${file}.oga`), tm = b.querySelector('.tm'), bar = b.querySelector('.bar'), ic = b.querySelector('.ic');
+  a.loop = alarm; a.preload = 'metadata';
+  const s = { a, stop() { a.pause(); a.currentTime = 0; show(); } };
+  function show() {
+    const on = !a.paused && !a.ended;
+    if (b.classList.toggle('on', on) !== s.was) { s.was = on; ic.innerHTML = on ? STOP : PLAY; b.setAttribute('aria-label', `${on ? 'Stop' : 'Play'} ${name}`); }
+    bar.style.transform = `scaleX(${on ? a.currentTime / a.duration : 0})`;
+    if (on) requestAnimationFrame(show);
+  }
+  a.onloadedmetadata = () => { tm.textContent = `${a.duration.toFixed(alarm ? 0 : 1)} s`; };
+  a.onerror = () => { tm.textContent = 'Could not load'; tm.classList.add('bad'); };
+  a.onplay = a.onended = show;
+  b.onclick = () => { const was = !a.paused; all.forEach(o => o.stop()); if (!was || !alarm) a.play(); };
+  all.push(s); show();
+  return b;
+}
+for (const [voice, short, long] of rows) {
+  const r = document.createElement('section'), h = document.createElement('h2');
+  r.className = 'row'; h.textContent = voice;
+  r.append(h, make(short, false), make(long, true));
+  document.getElementById('list').append(r);
+}
+</script>
+</body>
+</html>
