@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Calendar · Essential OS</title>
+<title>Calendar · KN0001</title>
 <style>
 :root{
   --bg:#f7f7f8;--panel:#ffffff;--panel2:#ececef;
@@ -489,11 +489,11 @@ function layout(list) {
 /* ---- .ics export / import ---- */
 const icsEsc = s => String(s).replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
 function toICS() {
-  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Essential OS//Calendar//EN', 'CALSCALE:GREGORIAN'];
+  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//KN0001//Calendar//EN', 'CALSCALE:GREGORIAN'];
   const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
   events.forEach(e => {
     const d = e.date.replace(/-/g, '');
-    L.push('BEGIN:VEVENT', 'UID:' + e.id + '@calendar.essentialos', 'DTSTAMP:' + stamp);
+    L.push('BEGIN:VEVENT', 'UID:' + e.id + '@calendar.kn0001', 'DTSTAMP:' + stamp);
     if (e.allDay) L.push('DTSTART;VALUE=DATE:' + d, 'DTEND;VALUE=DATE:' + ymd(addDays(parse(e.date), 1)).replace(/-/g, ''));
     else L.push('DTSTART:' + d + 'T' + e.start.replace(':', '') + '00', 'DTEND:' + d + 'T' + e.end.replace(':', '') + '00');
     L.push('SUMMARY:' + icsEsc(e.title));

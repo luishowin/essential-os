@@ -1,4 +1,4 @@
-# Essential OS: design principles
+# KN0001: design principles
 
 **Status:** Vision · **Date:** 2026-10-07
 
@@ -70,4 +70,4 @@ handle on the machine.
 
 Understated, technical, mathematical, elegant. No excessive gradients, glowing
 circuitry, robot imagery, or generic "futuristic" aesthetics. The identity
-anchor is typographic: **ESSENTIAL OS**, **Sam**, **SLATE**.
+anchor is typographic: **KN0001**, **Sam**, **SLATE**.

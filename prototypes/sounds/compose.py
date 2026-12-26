@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Composes the Essential OS sounds. Nothing is sampled: every sound is computed here.
+"""Composes the KN0001 sounds. Nothing is sampled: every sound is computed here.
 
     python3 compose.py            all ten, into notifications/ and alarms/
     python3 compose.py dew relay  only these
@@ -516,7 +516,7 @@ def write(name, wav_dir=None):
     head = ['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-']
     title = name.replace('-', ' ').title()
     subprocess.run(head + ['-c:a', 'libvorbis', '-q:a', '6', '-fflags', '+bitexact', '-metadata', f'title={title}',
-                           '-metadata', 'album=Essential OS sounds', '-f', 'ogg', str(out)], input=raw, check=True)
+                           '-metadata', 'album=KN0001 sounds', '-f', 'ogg', str(out)], input=raw, check=True)
     if wav_dir:
         subprocess.run(head + ['-c:a', 'pcm_f32le', f'{wav_dir}/{name}.wav'], input=raw, check=True)
     print(f'{folder}/{name}.oga  {x.shape[1] / SR:.2f} s  {out.stat().st_size // 1024} KB')

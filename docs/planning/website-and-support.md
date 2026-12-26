@@ -15,7 +15,7 @@ The live site is published from [`site/`](../../site/) at
 
 ### Before there is a downloadable build
 - Home: clear product statement, current status and a small number of visuals.
-- Vision / principles: what Essential is trying to improve.
+- Vision / principles: what KN0001 is trying to improve.
 - Progress: phases, recent changes and a public roadmap link.
 - Development: source repository, design notes and contribution expectations.
 - Privacy and security: what is and is not collected; how to report a
@@ -96,7 +96,7 @@ secret keys.
 
 ## Bug report minimum fields
 
-- Essential OS version and image build.
+- KN0001 version and image build.
 - Hardware / VM details and installation method.
 - Expected result and actual result.
 - Steps to reproduce.

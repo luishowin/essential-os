@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Task Manager — Essential OS</title>
+<title>Task Manager — KN0001</title>
 <style>
 :root{
   --bg:#f5f5f7;--panel:#fff;--fg:#1d1d1f;--fg2:#6e6e73;--fg3:#a1a1a6;
@@ -354,7 +354,7 @@ const S = Object.assign({
   view: 'proc', sort: { k: 'cpu', d: -1 }, group: true,
   cols: { pid: true, cpu: true, mem: true, disk: true, net: true },
   speed: 1000, paused: false, overlay: false, theme: 'system', perfSel: 'cpu',
-  startup: { 'Cloud sync': true, 'Essential Music': true, 'Print spooler UI': false, 'Update notifier': true, 'Screenshot helper': false, 'VPN tray': true }
+  startup: { 'Cloud sync': true, 'KN0001 Music': true, 'Print spooler UI': false, 'Update notifier': true, 'Screenshot helper': false, 'VPN tray': true }
 }, store.get('state', {}));
 S.cols = Object.assign({ pid: true, cpu: true, mem: true, disk: true, net: true }, S.cols);
 S.sel = null; S.q = ''; S.mini = false;
@@ -366,8 +366,8 @@ const MEM_TOTAL = 64 * 1024; // simulated 64 GB
 const DISK_TB = 2, DISK_USED_GB = 640;
 const SEED = [
   // name, type, cpu, mem MB, disk MB/s, net Mbps, threads, user, protected
-  ['Essential Editor', 'Apps', 3, 410, .2, 0, 24, 'luis'],
-  ['Essential Music', 'Apps', 4, 280, .4, 1.2, 31, 'luis'],
+  ['KN0001 Editor', 'Apps', 3, 410, .2, 0, 24, 'luis'],
+  ['KN0001 Music', 'Apps', 4, 280, .4, 1.2, 31, 'luis'],
   ['Files', 'Apps', 1, 120, .6, 0, 14, 'luis'],
   ['Terminal', 'Apps', 1.5, 85, .1, 0, 8, 'luis'],
   ['Web Browser', 'Apps', 9, 1450, .8, 6, 78, 'luis'],
@@ -382,7 +382,7 @@ const SEED = [
   ['ssh-agent', 'Background', 0, 4, 0, 0, 1, 'luis'],
   ['cron', 'Background', 0, 3, 0, 0, 1, 'root'],
   ['polkitd', 'Background', .1, 18, 0, 0, 4, 'root'],
-  ['essential-wm', 'System', 4, 340, 0, 0, 16, 'luis', 1],
+  ['kn0001-wm', 'System', 4, 340, 0, 0, 16, 'luis', 1],
   ['systemd', 'System', .2, 24, 0, 0, 1, 'root', 1],
   ['systemd-journald', 'System', .3, 48, .3, 0, 1, 'root', 1],
   ['systemd-udevd', 'System', 0, 11, 0, 0, 1, 'root', 1],
@@ -540,7 +540,7 @@ function renderPerf() {
   $('#pdetail').innerHTML = '<h3>' + m.name + '<small>' + m.sub() + '</small></h3><div class="chart"><span class="cl">60 seconds · max ' + (k === 'disk' ? max + ' MB/s' : k === 'net' ? max + ' Mbps' : '100%') + '</span><svg viewBox="0 0 600 210" preserveAspectRatio="none">' + grid +
     '<path d="' + sparkPath(H[k], max, 600, 210, true) + '" fill="' + m.c + '" opacity=".16"/><path d="' + sparkPath(H[k], max, 600, 210) + '" fill="none" stroke="' + m.c + '" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>' + cap + '<div class="stats">' + st + '</div>' + cores + real;
 }
-const STARTUP = [['Cloud sync', 'Essential Cloud', 'High'], ['Essential Music', 'Essential OS', 'Medium'], ['Print spooler UI', 'CUPS', 'Low'], ['Update notifier', 'Essential OS', 'Low'], ['Screenshot helper', 'Essential OS', 'None'], ['VPN tray', 'WireGuard', 'Medium']];
+const STARTUP = [['Cloud sync', 'KN0001 Cloud', 'High'], ['KN0001 Music', 'KN0001', 'Medium'], ['Print spooler UI', 'CUPS', 'Low'], ['Update notifier', 'KN0001', 'Low'], ['Screenshot helper', 'KN0001', 'None'], ['VPN tray', 'WireGuard', 'Medium']];
 function renderStart() {
   $('#startlist').innerHTML = STARTUP.map(([n, p, i]) => '<div class="srow"><div class="nm"><b>' + n + '</b><small>' + p + '</small></div><span class="imp ' + i + '">' + i + ' impact</span><button class="tg" role="switch" data-su="' + esc(n) + '" aria-checked="' + !!S.startup[n] + '" aria-label="' + esc(n) + '"></button></div>').join('');
 }
@@ -627,7 +627,7 @@ function exportStartupLog() {
   const now = new Date(), pad = n => String(n).padStart(2, '0');
   const stamp = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()) + ' ' + pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds());
   const ms = { High: 1800, Medium: 750, Low: 220, None: 40 };
-  const lines = ['Essential OS — startup log (simulated)', 'Exported: ' + stamp, 'Machine : AMD Ryzen AI 9 HX 375 · 64 GB · Samsung 9100 PRO 2 TB', '', 'Name'.padEnd(22) + 'Publisher'.padEnd(18) + 'Impact'.padEnd(9) + 'State'.padEnd(10) + 'Boot delay'];
+  const lines = ['KN0001 — startup log (simulated)', 'Exported: ' + stamp, 'Machine : AMD Ryzen AI 9 HX 375 · 64 GB · Samsung 9100 PRO 2 TB', '', 'Name'.padEnd(22) + 'Publisher'.padEnd(18) + 'Impact'.padEnd(9) + 'State'.padEnd(10) + 'Boot delay'];
   STARTUP.forEach(([n, p, i]) => lines.push(n.padEnd(22) + p.padEnd(18) + i.padEnd(9) + (S.startup[n] ? 'Enabled' : 'Disabled').padEnd(10) + (S.startup[n] ? ms[i] + ' ms' : '—')));
   const total = STARTUP.reduce((a, [n, , i]) => a + (S.startup[n] ? ms[i] : 0), 0);
   lines.push('', 'Total startup delay: ' + (total / 1000).toFixed(2) + ' s', '');

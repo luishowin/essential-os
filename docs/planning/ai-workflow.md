@@ -62,7 +62,7 @@ the same files concurrently.
 ## Observed tooling: Claude Sonnet 5.5 at medium effort
 
 The November 2026 interface prototype sprint used **Claude Sonnet 5.5 at medium
-effort** together with the included **Essential OS app skill for Claude**
+effort** together with the included **KN0001 app skill for Claude**
 ([`skills/essential-os-app/`](../../skills/essential-os-app/)).
 
 The results were very good and consistent. Fifteen application mockups, a

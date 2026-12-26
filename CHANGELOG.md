@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to the **Essential OS project record** are documented here.
+All notable changes to the **KN0001 project record** are documented here.
 
 This file tracks the umbrella repository: the vision, decisions, docs, brand
 and site. It does **not** track software releases. Sam's live in
@@ -15,7 +15,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ### Added
 
-- The site is renamed KN001 by Howin, said "K-N-One", with a new icon, a simpler
+- The final name is **KN0001 by Howin**, with three zeros, said "K-N-One"
+  ([ADR 0016](docs/decisions/0016-the-name-is-kn0001.md)). The site, the README, the
+  studies and the living documents all use it. New wordmark files. Records of the past
+  keep the name of their time, and addresses are unchanged.
+- The site was renamed, first as KN001 by Howin, said "K-N-One", with a new icon, a simpler
   opening, a translucent menu, and Sprite holding the "How far along is it?"
   question. All five pages have the new wordmark and new type: Jersey 15 for the
   name and the figures, Libertinus Serif Display for headlines. Sprite's window

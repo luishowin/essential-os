@@ -104,7 +104,7 @@ That buys speed, reliability and a far smaller model requirement.
 
 The lookup branch is a boundary, not a duplication. Broad OS search — files,
 applications, settings, hardware, live system information and local
-documentation — belongs to **Sam**, Essential OS's native search service. Ida
+documentation — belongs to **Sam**, KN0001's native search service. Ida
 asks Sam through a typed interface and then decides what to say or do. A narrow
 lookup that is part of an Ida action workflow (`find_file`, `recent_files`) may
 stay in Ida's action registry; it must not grow into a second general search

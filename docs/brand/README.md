@@ -1,6 +1,6 @@
 # Brand
 
-**Status:** Design · **Date:** 2026-10-16 (revised: integrals removed)
+**Status:** Design · **Date:** 2026-12-26 (revised: new name and wordmark)
 
 The visual language of the project. It is intentionally restrained: typography,
 whitespace and precision, not gradients and glow.
@@ -10,9 +10,9 @@ whitespace and precision, not gradients and glow.
 ## The marks
 
 ```text
-ESSENTIAL OS      the operating system
-Sam               the assistant
-SLATE             the hardware
+KN0001   the operating system
+Sam      the assistant
+SLATE    the hardware
 ```
 
 These should feel like parts of the same universe: same typographic
@@ -20,31 +20,38 @@ sensibility, same restraint.
 
 ## The anchor
 
-Plain type. No integral substitution:
+Plain type:
 
-**ESSENTIAL OS**
+**KN0001 by Howin**
+
+Said "K-N-One". All capitals, zeros and not the letter O, no hyphen, and no "OS"
+after it. The full name goes in titles, the logo and the footer. Running text says
+KN0001. It is the product's name, not a version. See
+[ADR 0016](../decisions/0016-the-name-is-kn0001.md).
 
 Sam is just **Sam**. No brackets, no symbol.
 
 **Ida** is an archived name, kept in reserve. Do not use it for anything new
 ([ADR 0015](../decisions/0015-sam-is-the-one-assistant.md)).
 
-The identity is carried by the Geo typeface at 21% tracking, plus the EOS
-block-letter icon.
+The identity is carried by two typefaces: Jersey 15 for KN0001 and Libertinus Serif
+Display for "by Howin". The icon is a white K on black.
 
 ## Contents
 
 | Document | What it covers |
 |---|---|
 | [wordmark.md](wordmark.md) | The wordmark, typography and treatment rules |
-| [essential-os-wordmark.svg](essential-os-wordmark.svg) | The wordmark as a real, usable SVG (Geo, 21% tracking) |
-| [eos-icon.svg](eos-icon.svg) | The EOS icon as a real, usable SVG (`currentColor`) |
+| [kn0001-wordmark.svg](kn0001-wordmark.svg) | The wordmark as outlines, in `currentColor` |
+| [`site/kn0001-icon.svg`](../../site/kn0001-icon.svg) | The K icon |
+| [eos-icon.svg](eos-icon.svg) | The former EOS icon, kept for the record |
 
 ## The rules in brief
 
 - **Typography first.** The identity is carried by type, not imagery.
-- **Geo** for the wordmark, uppercase, with even **21% tracking** (`0.21em`).
-- **EOS icon** in `currentColor` for favicon / app / boot uses.
+- **Jersey 15** for KN0001, at multiples of 27 px, so its squares stay sharp.
+- **Libertinus Serif Display** for "by Howin", at 0.613 of that size.
+- **K icon** for the favicon.
 - **Restrained rhythm**: understated, technical, elegant.
 - **No** generic "AI startup" aesthetics: no excessive gradients, no glowing
   circuitry, no robot imagery, no generic futuristic nonsense.
@@ -52,13 +59,15 @@ block-letter icon.
 
 ## Where it appears
 
-- The public site (`site/`) sets the wordmark in Geo, served from `site/fonts/`.
-  Its headings are Inter, with Newsreader Light on Tour and Apps and JetBrains Mono
-  for captions. Its four pastel colours are status labels, never decoration alone:
+- The public site (`site/`) sets the wordmark in its two typefaces, served from
+  `site/fonts/`. Headlines are Libertinus Serif Display, figures Jersey 15, and
+  everything else Inter.
+- The start-up screen shows KN0001 in Jersey 15, 54 px, white on black.
+- The site's four pastel colours are status labels, never decoration alone:
   mint works today, lilac concept, blue planned, peach idea.
 - The wordmark SVG is the canonical asset; applications may recolour it but not
   restyle the letterforms.
-- The EOS icon is the canonical icon; see `site/eos-icon.svg` for the web copy.
+- The K icon is the canonical icon.
 
 ## Design system and design-tool workflow
 

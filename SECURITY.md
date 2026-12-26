@@ -2,7 +2,7 @@
 
 ## Scope
 
-This repository publishes the KN001 website, its Sprite Worker, and the
+This repository publishes the KN0001 website, its Sprite Worker, and the
 written engineering record. Security reports are welcome for:
 
 - the site at <https://luishowin.github.io/essential-os/> and its assets;

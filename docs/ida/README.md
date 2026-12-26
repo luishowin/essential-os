@@ -4,7 +4,7 @@
 > **Sam's agent**. Where the text says Ida, read *Sam's agent*. Where it says Sam, read
 > *Sam's search*. The two are now one assistant, not separate products.
 
-**The personal assistant of Essential OS.**
+**The personal assistant of KN0001.**
 
 **Status:** Prototype → early architecture · **Date:** 2026-10-07
 
@@ -37,7 +37,7 @@ the search engine.
 
 ## Ida and Sam are separate
 
-Essential OS has two intelligent systems with different jobs:
+KN0001 has two intelligent systems with different jobs:
 
 - **Sam** is the native search and retrieval service. It is deterministic and
   non-generative, knows only the computer and its permitted local information,

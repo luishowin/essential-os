@@ -8,7 +8,7 @@ high-level. Detail lives in the layer documents:
 - Sam, the assistant → [`luishowin/sam`](https://github.com/luishowin/sam), and
   [`ida/architecture.md`](ida/architecture.md) for the agent, written under its
   archived name
-- Essential OS → [`essential-os/architecture.md`](essential-os/architecture.md)
+- KN0001 → [`essential-os/architecture.md`](essential-os/architecture.md)
 - SLATE → [`slate/hardware-requirements.md`](slate/hardware-requirements.md)
 
 ---
@@ -30,7 +30,7 @@ high-level. Detail lives in the layer documents:
                │ typed lookup               │ structured
                ↓                            ↓ capabilities only
 ┌──────────────────────────────┐  ┌───────────────────────┐
-│  Sam's search         (sam)  │  │  Essential OS         │
+│  Sam's search         (sam)  │  │  KN0001               │
 │  registry · indexes ·        │  │  the substrate        │
 │  deterministic handlers      │  │  Linux kernel ·       │
 │  no memory · no network      │  │  drivers · desktop ·  │
@@ -47,7 +47,7 @@ high-level. Detail lives in the layer documents:
 ```
 
 The arrows are one-way on purpose. The agent issues **structured capabilities**;
-Essential OS decides what is permitted and executes. Search reads approved
+KN0001 decides what is permitted and executes. Search reads approved
 local sources, returns structured results and runs a fixed list of actions. The
 intelligence never holds an unrestricted handle on the machine. That boundary is the
 single most important structural idea in the project, and it is the reason the layers
@@ -62,7 +62,7 @@ People meet one assistant. Underneath, two programs keep different promises:
 - **The agent** converses, remembers, drafts, plans and suggests. It may use a local
   model, or a cloud provider the person turned on.
 - The agent calls search. Search never calls the agent; it returns a typed handoff.
-- Each works without the other, and Essential OS works without either.
+- Each works without the other, and KN0001 works without either.
 
 See [ADR 0015](decisions/0015-sam-is-the-one-assistant.md) and the
 [boundary document](essential-os/architecture.md#the-intelligence-layer).
@@ -77,7 +77,7 @@ the thermal and compute headroom to become serious when a workload requires it.
 Sam is not merely software shipped with SLATE; Sam is the thing that helps the
 user exploit the hardware. **Status: speculative.**
 
-### Essential OS: the substrate
+### KN0001: the substrate
 
 A coherent operating system **assembled from excellent existing components**
 rather than written from scratch. Kernel, drivers, utilities, desktop
@@ -137,7 +137,7 @@ These hold across all layers and are recorded as ADRs:
 | Local-first, not local-only | [0003](decisions/0003-local-first-model-routing.md) |
 | Memory is readable files; rules decide when to suggest | [0015](decisions/0015-sam-is-the-one-assistant.md) |
 | The agent is a runtime, not merely a router | [0002](decisions/0002-ida-runtime-vs-router.md) |
-| Essential OS has its own shell | [0013](decisions/0013-independent-shell.md) |
+| KN0001 has its own shell | [0013](decisions/0013-independent-shell.md) |
 
 ## Technical architecture plan
 
@@ -145,20 +145,20 @@ These hold across all layers and are recorded as ADRs:
 
 ### Architecture posture
 
-Build on mature Linux foundations. Essential's value is its experience,
+Build on mature Linux foundations. KN0001's value is its experience,
 integration, defaults, first-party applications, update/recovery experience and
 quality, not the number of foundational components rewritten.
 
 ### Target shape (subject to proof)
 
 ```text
-Essential OS image / installable release
+KN0001 image / installable release
 ├── Fedora-based userspace and repositories
 ├── Linux kernel + upstream drivers
 ├── system services: systemd, logind, NetworkManager, UPower, etc.
 ├── Wayland session and compositor/window-management layer [decision required]
-├── Essential shell: panel, launcher, overview, notification/control surfaces
-├── Essential settings and shared component library
+├── KN0001 shell: panel, launcher, overview, notification/control surfaces
+├── KN0001 settings and shared component library
 ├── first-party utilities and applications
 ├── GTK / Qt / icon / cursor theme integration
 ├── portals and sandbox integration

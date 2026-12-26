@@ -14,7 +14,7 @@ body:
     attributes:
       label: Area
       options:
-        - KN001 (concept, architecture, roadmap)
+        - KN0001 (concept, architecture, roadmap)
         - Sam's search
         - Sam's agent
         - Interface design or UX

@@ -1,6 +1,6 @@
 # Decisions
 
-Architecture Decision Records (ADRs) for the Essential OS project.
+Architecture Decision Records (ADRs) for the KN0001 project.
 
 **Status:** Living record · **Date:** 2026-10-07
 
@@ -56,11 +56,13 @@ Consequences
 | [0010](0010-sam-separate-os-search-service.md) | Sam is a separate OS search service, not an Ida tier | Superseded by [0015](0015-sam-is-the-one-assistant.md) |
 | [0011](0011-sprite-as-site-guide.md) | Sprite is the site guide, with a Worker-held brain | Accepted |
 | [0012](0012-bootable-preview-spike.md) | A bootable preview, built as a spike | Accepted |
-| [0013](0013-independent-shell.md) | Essential OS has its own shell | Accepted |
+| [0013](0013-independent-shell.md) | KN0001 has its own shell | Accepted |
 | [0014](0014-photos-searches-pictures.md) | Photos finds pictures by what they show | Accepted |
 | [0015](0015-sam-is-the-one-assistant.md) | Sam is the one assistant, in two processes | Accepted |
+| [0016](0016-the-name-is-kn0001.md) | The name is KN0001 | Accepted |
 
-Records before 0015 use the name Ida. Read it as *Sam's agent*.
+Records before 0015 use the name Ida. Read it as *Sam's agent*. Records before 0016 say
+Essential OS. Read it as *KN0001*.
 
 ## Decision template
 

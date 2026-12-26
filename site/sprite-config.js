@@ -1,4 +1,4 @@
-// KN001 configuration for the vendored Sprite widget.
+// KN0001 configuration for the vendored Sprite widget.
 //
 // Source: https://github.com/luishowin/sprite (branch site-script, Sprite 3)
 // The widget files in site/sprite/ are unmodified copies. Site-specific copy
@@ -16,7 +16,7 @@ var ESSENTIAL_SITE = new URL(".", document.currentScript.src).href;
 window.SPRITE_CONFIG = {
   apiUrl: "",
 
-  // KN001 is not Beben Design. Never fall back to that site's
+  // KN0001 is not Beben Design. Never fall back to that site's
   // dialogue set: the script below replaces it.
   offline: false,
   offlineText:
@@ -28,20 +28,20 @@ window.SPRITE_CONFIG = {
   maxHistory: 12,
 
   greeting:
-    "Hi, I'm Sprite. I can explain KN001, point you to what is real " +
+    "Hi, I'm Sprite. I can explain KN0001, point you to what is real " +
     "and what is only a study, or show you how to help. Ask me a question.",
 
   // Played once, the first time a visitor opens the chat. The built-in script
   // promises a person to talk to; this project is one person and cannot.
   intro: [
     { emotion: "waving", text: "Hi there. I'm Sprite." },
-    { emotion: "presenting", text: "I know this project: what KN001 is, what already works, and what is still only an idea." },
+    { emotion: "presenting", text: "I know this project: what KN0001 is, what already works, and what is still only an idea." },
     { emotion: "directions", text: "Ask in your own words and I'll point you to the right place. I answer from a short script, so if I'm not sure, I'll say so." },
     { emotion: "welcoming", text: "So, where shall we start?" },
   ],
 
   chips: [
-    "What is KN001?",
+    "What is KN0001?",
     "What can I try today?",
     "How can I help?",
   ],
@@ -84,21 +84,21 @@ window.SPRITE_CONFIG = {
       patterns: [/^(hey|hello|hi|hiya|howdy|yo|hola|good (morning|afternoon|evening))\b/],
       weight: 0.6,
       responses: [
-        say("Hi! Ask me what KN001 is, what you can try today, or how to help.", "waving", ["What is KN001?", "What can I try today?", "How can I help?"]),
+        say("Hi! Ask me what KN0001 is, what you can try today, or how to help.", "waving", ["What is KN0001?", "What can I try today?", "How can I help?"]),
         say("Hello again. What would you like to know?", "welcoming", ["Is it ready?", "Which apps work?", "Who makes it?"]),
       ],
     },
     what: {
-      patterns: [/\bwhat('s| is)? (k[ -]?n[ -]?(001|one)|essential( os)?|this( project| site)?|it)\b/, /^(explain( it)?|tell me (more|about it)|overview|summary|in short)\b/, /\b(k[ -]?n[ -]?(001|one)|essential os)\b/],
+      patterns: [/\bwhat('s| is)? (k[ -]?n[ -]?(0*1|one)|essential( os)?|this( project| site)?|it)\b/, /^(explain( it)?|tell me (more|about it)|overview|summary|in short)\b/, /\b(k[ -]?n[ -]?(0*1|one)|essential os)\b/],
       responses: [
-        say("KN001 is an open-source computer system built by one person, Luis Howin, toward 2030. Underneath is Fedora Linux; the desktop and the everyday apps on top are its own. It is a personal project, not a product or a company. The " + page("tour/", "tour") + " shows it in pictures.", "presenting", ["What can I try today?", "Is it ready?"]),
+        say("KN0001 is an open-source computer system built by one person, Luis Howin, toward 2030. Underneath is Fedora Linux; the desktop and the everyday apps on top are its own. It is a personal project, not a product or a company. The " + page("tour/", "tour") + " shows it in pictures.", "presenting", ["What can I try today?", "Is it ready?"]),
         say("In one line: a computer that is capable without being complicated, and yours without being closed. Its desktop runs on one real laptop; the full system is a test version in a virtual machine for now. Start with the " + page("tour/", "tour") + ".", "presenting"),
       ],
     },
     name: {
-      patterns: [/\b(what does|meaning of|mean(ing)? by|pronounce|say|why) (k[ -]?n[ -]?(001|one)|essential os)\b/, /\bk[ -]?n[ -]?(001|one) (means?|stands? for)\b/, /\bwhat does (it|the name|this name) (mean|stand for)\b/, /\b(the|its|old|new|former|project'?s?) name\b/, /\bwhy (is|was) (it|this|the project) (called|renamed)\b/, /\b(renamed|used to be( called)?( essential( os)?)?|formerly)\b/, /\bwhat('s| is) it called\b/, /\bpronounce\b/],
+      patterns: [/\b(what does|meaning of|mean(ing)? by|pronounce|say|why) (k[ -]?n[ -]?(0*1|one)|essential os)\b/, /\bk[ -]?n[ -]?(0*1|one) (means?|stands? for)\b/, /\bwhat does (it|the name|this name) (mean|stand for)\b/, /\b(the|its|old|new|former|project'?s?) name\b/, /\bwhy (is|was) (it|this|the project) (called|renamed)\b/, /\b(renamed|used to be( called)?( essential( os)?)?|formerly)\b/, /\bwhat('s| is) it called\b/, /\bpronounce\b/],
       responses: [
-        say("It's KN001, said K-N-One, and it's made by Howin. It used to be called Essential OS.", "presenting", ["What is KN001?"]),
+        say("It's KN0001, said K-N-One, and it's made by Howin. It used to be called Essential OS.", "presenting", ["What is KN0001?"]),
       ],
     },
     try: {
@@ -148,13 +148,13 @@ window.SPRITE_CONFIG = {
     progress: {
       patterns: [/\b(progress|status|how far|what('s| is) (done|missing|left|working)|missing|roadmap|stages?|plan)\b/],
       responses: [
-        say("KN001 is still a test version. Working: it installs and runs its own desktop and apps in a virtual machine, and the desktop on its own is in everyday use on a real laptop. Missing: disk encryption, updates and rollback, dual boot, the assistant, and the full system on a real computer. " + page("progress/", "Progress") + " has the whole list.", "presenting", ["When will it be ready?"]),
+        say("KN0001 is still a test version. Working: it installs and runs its own desktop and apps in a virtual machine, and the desktop on its own is in everyday use on a real laptop. Missing: disk encryption, updates and rollback, dual boot, the assistant, and the full system on a real computer. " + page("progress/", "Progress") + " has the whole list.", "presenting", ["When will it be ready?"]),
       ],
     },
     linux: {
       patterns: [/\b(linux|fedora|distro|distribution|based on|kernel|ubuntu|arch|omarchy|gnome|kde)\b/],
       responses: [
-        say("Yes, it is Linux. Underneath is Fedora, which people have trusted for years; the desktop and the everyday apps on top are KN001's own. Omarchy was an inspiration, especially the idea that you can build what you need, but there is no affiliation.", "presenting"),
+        say("Yes, it is Linux. Underneath is Fedora, which people have trusted for years; the desktop and the everyday apps on top are KN0001's own. Omarchy was an inspiration, especially the idea that you can build what you need, but there is no affiliation.", "presenting"),
       ],
     },
     cost: {
@@ -276,7 +276,7 @@ window.SPRITE_CONFIG = {
   };
 
   C.fallbacks = [
-    say("I'm not sure about that one, and I'd rather not guess. These I can answer:", "unsure", ["What is KN001?", "Is it ready?", "How can I help?"]),
+    say("I'm not sure about that one, and I'd rather not guess. These I can answer:", "unsure", ["What is KN0001?", "Is it ready?", "How can I help?"]),
     say("That's outside my script. The pages have more: " + page("progress/", "Progress") + " for where things stand, or [GitHub Issues](https://github.com/luishowin/essential-os/issues) to ask the person who builds it.", "curious"),
     say("I don't know that one. Try asking in other words, or pick one of these:", "confused", ["Which apps work?", "Can I download it?", "Who makes it?"]),
   ];

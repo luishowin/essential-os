@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Essential Software</title>
+<title>KN0001 Software</title>
 <style>
 :root{
   --bg:#f5f5f7;--panel:#fff;--panel2:#f0f0f3;--ink:#131316;--ink2:#5d6068;--ink3:#8b8e96;
@@ -423,7 +423,7 @@ button.tile{display:flex;flex-direction:column;justify-content:flex-start;width:
 </defs></svg>
 
 <div class="desktop" id="desk">
- <div class="window" id="win" aria-label="Essential Software window">
+ <div class="window" id="win" aria-label="KN0001 Software window">
   <i class="rz n" data-d="n"></i><i class="rz s" data-d="s"></i><i class="rz e" data-d="e"></i><i class="rz w" data-d="w"></i>
   <i class="rz ne" data-d="ne"></i><i class="rz nw" data-d="nw"></i><i class="rz se" data-d="se"></i><i class="rz sw" data-d="sw"></i>
   <div class="app" id="app">
@@ -458,7 +458,7 @@ button.tile{display:flex;flex-direction:column;justify-content:flex-start;width:
  </div>
 </div>
 <div class="taskbar" id="task">
- <button class="tchip on" id="tChip"><span class="mk"><svg class="ic"><use href="#i-mark"/></svg></span>Essential Software</button>
+ <button class="tchip on" id="tChip"><span class="mk"><svg class="ic"><use href="#i-mark"/></svg></span>KN0001 Software</button>
  <div class="tpre" id="tPre"><button data-p="min">Min</button><button data-p="compact">Compact</button><button data-p="def">Default</button><button data-p="fill">Fill</button></div>
  <span class="thud" id="hud"></span>
 </div>
@@ -478,21 +478,21 @@ const stars=r=>{const f=Math.round(r);return `<span class="stars" aria-label="${
 const PERM={net:'Network',home:'Home folder',fs:'All files',cam:'Camera',mic:'Microphone',scr:'Screen capture',usb:'USB devices',bt:'Bluetooth',gpu:'GPU acceleration',notif:'Notifications',bg:'Background activity',aud:'Audio'};
 const HIGH=['fs','cam','mic','scr'];
 const SRC={
-  er:{n:'Essential Repo',d:'Signed, first-party mirror. Best integration.',m:1},
+  er:{n:'KN0001 Repo',d:'Signed, first-party mirror. Best integration.',m:1},
   rpm:{n:'Fedora RPM',d:'Native package, shared libraries, smallest size.',m:.8},
   fp:{n:'Flathub (Flatpak)',d:'Sandboxed with per-app permissions. Bundles runtimes.',m:1.35},
   ai:{n:'AppImage',d:'Single portable file. No auto-update without a helper.',m:1.15},
   src:{n:'Build from source',d:'Compiled locally. Slow, but fully auditable.',m:.4}
 };
-const CATS=['Essential','Internet','Development','Media','Graphics & Photo','Office','Games','System','Utilities'];
+const CATS=['KN0001','Internet','Development','Media','Graphics & Photo','Office','Games','System','Utilities'];
 const REG={};
 const mk=(id,name,cat,dev,ver,size,rate,sum,desc,src,perm,dep,x={})=>(REG[id]={id,name,cat,dev,ver,size,rate,sum,desc,src:src.split(','),perm:perm?perm.split(','):[],dep:dep?dep.split(','):[],kind:'app',...x});
 const APPS=[
- mk('esw','Essential Software','Essential','Essential OS','1.0.0',38,5,'This app. Software and system management.','Discover, install, update and diagnose everything on your Essential OS machine from one place.','er','net,notif','gtk4',{sys:1}),
- mk('ef','Essential Files','Essential','Essential OS','1.2.0',44,5,'The file manager that stays out of your way.','Fast, keyboard-first file manager with tabs, previews and a calm interface.','er','home,fs','gtk4',{sys:1}),
- mk('ee','Essential Editor','Essential','Essential OS','0.8.3',29,5,'Tabbed text editor with a one-canvas layout.','A lightweight editor with a floating toolbar, tabs and local-only storage.','er','home','gtk4',{sys:1}),
- mk('em','Essential Music','Essential','Essential OS','0.7.1',52,5,'Local-only music player with a floating pill.','Plays your own library. No accounts, no streaming, no telemetry.','er','home,aud,bg','gtk4,gstreamer',{sys:1}),
- mk('es','Essential Settings','Essential','Essential OS','1.0.0',31,5,'Appearance, devices, network and privacy.','Central control for your desktop. Part of the system and cannot be removed.','er','fs,usb,bt','gtk4',{sys:1}),
+ mk('esw','KN0001 Software','KN0001','KN0001','1.0.0',38,5,'This app. Software and system management.','Discover, install, update and diagnose everything on your KN0001 machine from one place.','er','net,notif','gtk4',{sys:1}),
+ mk('ef','KN0001 Files','KN0001','KN0001','1.2.0',44,5,'The file manager that stays out of your way.','Fast, keyboard-first file manager with tabs, previews and a calm interface.','er','home,fs','gtk4',{sys:1}),
+ mk('ee','KN0001 Editor','KN0001','KN0001','0.8.3',29,5,'Tabbed text editor with a one-canvas layout.','A lightweight editor with a floating toolbar, tabs and local-only storage.','er','home','gtk4',{sys:1}),
+ mk('em','KN0001 Music','KN0001','KN0001','0.7.1',52,5,'Local-only music player with a floating pill.','Plays your own library. No accounts, no streaming, no telemetry.','er','home,aud,bg','gtk4,gstreamer',{sys:1}),
+ mk('es','KN0001 Settings','KN0001','KN0001','1.0.0',31,5,'Appearance, devices, network and privacy.','Central control for your desktop. Part of the system and cannot be removed.','er','fs,usb,bt','gtk4',{sys:1}),
  mk('firefox','Firefox','Internet','Mozilla','134.0',286,4.6,'Fast, private web browser.','Independent browser with strong tracking protection, containers and a huge extension catalogue.','er,rpm,fp,ai','net,cam,mic,scr,notif,gpu,aud','gtk4,ffmpeg',{feat:1}),
  mk('thunderbird','Thunderbird','Internet','MZLA','128.4',226,4.3,'Email, calendar and contacts.','Unified inbox, calendar, tasks and OpenPGP built in.','rpm,fp','net,notif,home','gtk4,openssl'),
  mk('transmission','Transmission','Internet','Transmission Project','4.0.6',9,4.4,'Light BitTorrent client.','A quiet torrent client with a tiny memory footprint and a web interface.','rpm,fp','net,home,bg','openssl'),
@@ -608,7 +608,7 @@ const UPD=[
  {id:'u-krita',type:'app',ref:'krita',name:'Krita',to:'5.2.9',size:76,sev:'bugfix',notes:'Brush engine fixes and tablet pressure curve update.'},
  {id:'u-kernel',type:'system',name:'Linux kernel',from:'6.18.44',to:'6.18.52',size:148,sev:'security',notes:'Scheduler, filesystem and driver fixes.',reboot:1},
  {id:'u-mesa',type:'system',name:'Mesa graphics stack',from:'25.1.2',to:'25.1.4',size:64,sev:'bugfix',notes:'Vulkan driver fixes for recent games.'},
- {id:'u-shell',type:'system',name:'Essential Shell',from:'0.9.1',to:'0.9.2',size:22,sev:'feature',notes:'Menu bar polish and faster app launch.'},
+ {id:'u-shell',type:'system',name:'KN0001 Shell',from:'0.9.1',to:'0.9.2',size:22,sev:'feature',notes:'Menu bar polish and faster app launch.'},
  {id:'u-systemd',type:'system',name:'systemd',from:'256.8',to:'256.9',size:18,sev:'security',notes:'Fixes a privilege escalation in a helper.',reboot:1},
  {id:'u-uefi',type:'firmware',name:'UEFI firmware',from:'1.14.2',to:'1.15.0',size:16,sev:'security',notes:'Updates Secure Boot keys and fixes S3 resume.',reboot:1},
  {id:'u-nvme',type:'firmware',name:'NVMe SSD firmware',from:'EXA7',to:'EXA9',size:4,sev:'bugfix',notes:'Improves sustained write behaviour.',reboot:1},
@@ -820,7 +820,7 @@ function drawD(){
   if(!q&&S.cat==='All'&&S.srcF==='any'){
     const f=['blender','obs','gimp'].map(id=>REG[id]);
     el.innerHTML=`<div class="sec-h"><h2 class="h2">Featured</h2></div><div class="hero">${f.map(a=>{const t=FEAT_TINT[a.id];return `<button class="feat${t?' fl':''}" style="--h:${hue(a.id)}${t?`;--t1:${t[0]};--t2:${t[1]}`:''}" data-act="app" data-id="${a.id}">${iconHtml(a,44)}<span class="k">${esc(a.cat)}</span><span class="t">${esc(a.name)}</span><span class="d">${esc(a.sum)}</span></button>`}).join('')}</div>
-    <div class="sec-h"><h2 class="h2">Made for Essential OS</h2><span class="sub">First-party</span></div><div class="grid">${APPS.filter(a=>a.sys).map(aCard).join('')}</div>
+    <div class="sec-h"><h2 class="h2">Made for KN0001</h2><span class="sub">First-party</span></div><div class="grid">${APPS.filter(a=>a.sys).map(aCard).join('')}</div>
     <div class="sec-h"><h2 class="h2">All apps</h2><span class="sub">${APPS.filter(a=>!a.sys).length} apps</span></div><div class="grid">${APPS.filter(a=>!a.sys).map(aCard).join('')}</div>`;
   }else{
     el.innerHTML=`<div class="sec-h" style="margin-top:6px"><h2 class="h2">${L.length} result${L.length===1?'':'s'}</h2><button class="btn sm" data-act="clear">Clear filters</button></div>`+(L.length?`<div class="grid">${L.map(aCard).join('')}</div>`:`<div class="empty">${ic('search')}<p><b>No apps match.</b></p><p>Try a different word, or enable more sources in Store → Sources.</p></div>`);
@@ -851,7 +851,7 @@ function iRow(id){
   const r=REG[id],ins=S.inst[id],t=taskFor(id),u=UPD.find(x=>x.ref===id&&!S.done.includes(x.id)),open=S.open[id];
   return `<div class="rowwrap"><div class="row"><div class="who">${iconHtml(r,40)}<div class="tx"><b>${esc(r.name)} ${u?`<span class="chip acc" style="height:18px;font-size:10.5px">Update</span>`:''}</b><small>${esc(r.cat)}${r.sys?' · System':''}</small></div></div>
   <div class="col-sz mono mut">${fmtMB(srcSize(id,ins.src))}</div><div class="col-src"><span class="mono">${esc(ins.ver)}</span><br><small class="mut">${esc(SRC[ins.src].n)}</small></div>
-  <div class="ra">${t?`<div class="prog" data-prog="${id}" style="width:120px"><div class="bar"><i style="width:${t.pct}%"></i></div></div>`:`<button class="btn sm" data-act="itoggle" data-id="${id}" aria-expanded="${!!open}">${open?'Hide':'Details'}</button>${r.sys?`<button class="btn sm" disabled title="Part of Essential OS">${ic('lock','sm')}</button>`:`<button class="btn sm dng" data-act="uninst" data-id="${id}" aria-label="Uninstall ${esc(r.name)}">${ic('trash','sm')}<span>Uninstall</span></button>`}`}</div></div>
+  <div class="ra">${t?`<div class="prog" data-prog="${id}" style="width:120px"><div class="bar"><i style="width:${t.pct}%"></i></div></div>`:`<button class="btn sm" data-act="itoggle" data-id="${id}" aria-expanded="${!!open}">${open?'Hide':'Details'}</button>${r.sys?`<button class="btn sm" disabled title="Part of KN0001">${ic('lock','sm')}</button>`:`<button class="btn sm dng" data-act="uninst" data-id="${id}" aria-label="Uninstall ${esc(r.name)}">${ic('trash','sm')}<span>Uninstall</span></button>`}`}</div></div>
   ${open?`<div class="xp"><div><div class="h3">Permissions</div>${r.perm.length?r.perm.map(k=>`<div class="perm"><div class="t">${PERM[k]}${HIGH.includes(k)?' <span class="chip warn" style="height:18px;font-size:10.5px">Sensitive</span>':''}</div><button class="tg" role="switch" aria-checked="${permOn(id,k)}" aria-label="${PERM[k]}" data-act="perm" data-id="${id}" data-k="${k}" ${r.sys?'disabled':''}></button></div>`).join(''):'<p class="mut">No special permissions.</p>'}</div>
   <div><div class="h3">Dependencies</div><div class="chips">${r.dep.length?r.dep.map(d=>`<span class="chip ok">${esc(REG[d]?REG[d].name:d)}</span>`).join(''):'<span class="mut">None</span>'}</div>
   <div class="h3">Installed</div><p class="sub">${new Date(ins.at).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'})} from ${esc(SRC[ins.src].n)}</p>
@@ -909,10 +909,10 @@ S.svc=[
  {u:'bluetooth.service',d:'Bluetooth daemon',st:'active'},{u:'pipewire.service',d:'Audio and video server',st:'active'},
  {u:'power-profiles-daemon.service',d:'Power profiles',st:'active'},{u:'firewalld.service',d:'Firewall',st:'active'},
  {u:'fwupd.service',d:'Firmware update daemon',st:'active'},{u:'cups.service',d:'Printing',st:'active'},
- {u:'essential-indexer.service',d:'File search index',st:'failed'},{u:'sshd.service',d:'Remote login',st:'inactive'}
+ {u:'kn0001-indexer.service',d:'File search index',st:'failed'},{u:'sshd.service',d:'Remote login',st:'inactive'}
 ].map((s,i)=>({...s,i,up:s.st==='active'?Math.floor(rnd(3,70))+'h':'-'}));
 const VOLS=[['/','nvme0n1p2 · 512 GB',41,'ok'],['/home','nvme0n1p3 · 1.8 TB',82,'warn'],['/boot/efi','nvme0n1p1 · 1 GB',9,'ok']];
-const LOGT=[['INFO','NetworkManager','wlan0: roamed to access point, signal -58 dBm'],['INFO','systemd','Started Session 12 of User luis.'],['DBG','pipewire','node 54 changed state: running -> idle'],['WARN','kernel','nvme0: I/O 412 QID 3 timeout, completion polled'],['ERR','essential-indexer','failed to open /home/luis/.cache/index.db: database is locked'],['INFO','fwupd','Found 4 devices with pending firmware updates'],['WARN','bluetooth','a2dp-sink profile connect failed for 4C:..:9E: Protocol not available'],['INFO','firewalld','Reloaded zone configuration'],['DBG','power-profiles','profile balanced active'],['INFO','NetworkManager','dhcp4 (wlan0): state changed bound -> bound, lease 24h'],['WARN','systemd-resolved','Server 192.168.1.1 does not support EDNS0, retrying'],['INFO','kernel','audit: type=1400 apparmor=STATUS operation="profile_load"'],['ERR','kernel','iwlwifi: Microcode SW error detected. Restarting 0x0.'],['INFO','gnome-shell','Window manager warning: Overwriting existing binding']];
+const LOGT=[['INFO','NetworkManager','wlan0: roamed to access point, signal -58 dBm'],['INFO','systemd','Started Session 12 of User luis.'],['DBG','pipewire','node 54 changed state: running -> idle'],['WARN','kernel','nvme0: I/O 412 QID 3 timeout, completion polled'],['ERR','kn0001-indexer','failed to open /home/luis/.cache/index.db: database is locked'],['INFO','fwupd','Found 4 devices with pending firmware updates'],['WARN','bluetooth','a2dp-sink profile connect failed for 4C:..:9E: Protocol not available'],['INFO','firewalld','Reloaded zone configuration'],['DBG','power-profiles','profile balanced active'],['INFO','NetworkManager','dhcp4 (wlan0): state changed bound -> bound, lease 24h'],['WARN','systemd-resolved','Server 192.168.1.1 does not support EDNS0, retrying'],['INFO','kernel','audit: type=1400 apparmor=STATUS operation="profile_load"'],['ERR','kernel','iwlwifi: Microcode SW error detected. Restarting 0x0.'],['INFO','gnome-shell','Window manager warning: Overwriting existing binding']];
 let LOGS=[];const addLog=()=>{const t=LOGT[Math.floor(Math.random()*LOGT.length)];LOGS.push({t:new Date(),l:t[0],u:t[1],m:t[2]});if(LOGS.length>400)LOGS.shift()};
 for(let i=0;i<60;i++){addLog();LOGS[LOGS.length-1].t=new Date(Date.now()-(60-i)*37000)}
 const bar=(p,c)=>`<div class="bar ${c||(p>85?'bad':p>70?'warn':'')}"><i style="width:${p}%"></i></div>`;
@@ -979,7 +979,7 @@ const FL={
   e2:{k:'end',title:'Likely cause: power saving and roaming',s:'The adapter sleeps between packets and hops access points often. Turn off power save and update the firmware.',a:[['Turn off Wi-Fi power save','toast:Wi-Fi power save off'],['Update Wi-Fi firmware','go:updates']]}}},
  battery:{t:'Battery drains too fast',d:'Find what is eating power while idle or under load.',i:'battery',start:'a',n:{
   a:{k:'ask',q:'When does it drain?',o:[['While idle or asleep','i'],['Under load','l']]},
-  i:{k:'scan',title:'Checking idle drain',it:[['Sleep state','warn','Uses s2idle. About 1.8 W while asleep.'],['Background wakeups','warn','essential-indexer wakes the CPU 40 times a minute.'],['Screen brightness','ok','60%.'],['Battery health','ok','91% of design capacity.']],next:'e1'},
+  i:{k:'scan',title:'Checking idle drain',it:[['Sleep state','warn','Uses s2idle. About 1.8 W while asleep.'],['Background wakeups','warn','kn0001-indexer wakes the CPU 40 times a minute.'],['Screen brightness','ok','60%.'],['Battery health','ok','91% of design capacity.']],next:'e1'},
   l:{k:'scan',title:'Checking load',it:[['Power profile','ok','Balanced.'],['GPU mode','warn','Discrete GPU is active for the browser.'],['CPU boost','ok','Normal.'],['Battery health','ok','91% of design capacity.']],next:'e2'},
   e1:{k:'end',title:'Likely cause: a failing indexer wakes the CPU',s:'The file indexer has failed and keeps retrying. Restart it, or stop it until the next update.',a:[['Open Services','tab:services'],['Switch to deep sleep','toast:Sleep mode set to deep']]},
   e2:{k:'end',title:'Likely cause: GPU running when it need not',s:'Use the integrated GPU for everyday apps and keep the discrete one for heavy work.',a:[['Use integrated GPU by default','toast:GPU preference saved'],['Set Power saver profile','toast:Power saver profile on']]}}},
@@ -990,7 +990,7 @@ const FL={
   a:{k:'ask',q:'What happens?',o:[['It crashes on launch','c'],['It freezes','f'],["It won't install",'n']]},
   c:{k:'scan',title:'Checking crashes',it:[['Crash reports','warn','GPU process crashed twice this week.'],['Permissions','ok','Nothing missing.'],['Sandbox','warn','GPU access is off for the Flatpak build.'],['Libraries','ok','All dependencies present.']],next:'e1'},
   f:{k:'scan',title:'Checking resources',it:[['Memory','ok','9.4 of 32 GB used.'],['Disk I/O','warn','High wait time on /home.'],['Swap','ok','Barely used.']],next:'e2'},
-  n:{k:'scan',title:'Checking installation',it:[['Free space','ok','Plenty on /.'],['Sources','ok','Essential Repo reachable.'],['Signatures','ok','Keys valid.'],['Network','ok','Connected.']],next:'e3'},
+  n:{k:'scan',title:'Checking installation',it:[['Free space','ok','Plenty on /.'],['Sources','ok','KN0001 Repo reachable.'],['Signatures','ok','Keys valid.'],['Network','ok','Connected.']],next:'e3'},
   e1:{k:'end',title:'Likely cause: GPU access is blocked',s:'Allow GPU acceleration for the app, or install the native package.',a:[['Open Installed','go:installed']]},
   e2:{k:'end',title:'Likely cause: a busy disk',s:'The /home volume is nearly full and slow. Free some space.',a:[['Disk is nearly full flow','flow:storage']]},
   e3:{k:'end',title:'No fault found',s:'The system looks fine. Try another source for the app.',a:[['Browse Discover','go:discover']]}}}

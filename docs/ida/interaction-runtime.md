@@ -75,7 +75,7 @@ Ida determines what kind of interaction is required.
 
 The runtime does not contain the operating system's search engine. Broad local
 lookup — files, applications, settings, hardware, live system state and local
-documentation — is handled by **Sam**, a separate Essential OS service.
+documentation — is handled by **Sam**, a separate KN0001 service.
 
 The runtime may call Sam through a typed interface when a request needs local
 information. Sam returns structured data; the runtime decides how to present it

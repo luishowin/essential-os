@@ -1,4 +1,4 @@
-# KN001 by Howin
+# KN0001 by Howin
 
 **A personal computing system I'm building toward 2030.**
 
@@ -6,7 +6,7 @@
 
 **Project site:** <https://luishowin.github.io/essential-os/>
 
-KN001 (say "K-N-One") is not an AI app and not a Linux distribution written from
+KN0001 (say "K-N-One") is not an AI app and not a Linux distribution written from
 scratch. It is a long-term personal computing platform: a coherent operating
 system **assembled from proven open-source components**, with its own UX,
 orchestration and system-level software layered on top.
@@ -29,20 +29,20 @@ public site. The code lives in dedicated repositories, linked below.
 ```text
         SLATE
           ↓
-        KN001
+        KN0001
          └── Sam   (the assistant: search and agent)
 ```
 
 | Layer | What it is | State |
 |---|---|---|
 | **SLATE** | The eventual hardware: an extremely light, thin, modular ultrabook (999 g, ≤13″, Framework-style modularity). *Simple at rest, powerful on demand.* | **Speculative**, a hardware concept, not a product |
-| **KN001** | A Linux-based operating system assembled from excellent existing components (kernel, drivers, desktop, networking, audio, graphics, packaging, security), with our own UX and system services on top. | **Prototype**: a preview installs and runs in a virtual machine. Not released |
+| **KN0001** | A Linux-based operating system assembled from excellent existing components (kernel, drivers, desktop, networking, audio, graphics, packaging, security), with our own UX and system services on top. | **Prototype**: a preview installs and runs in a virtual machine. Not released |
 | **Sam** | The assistant, in two processes. **Search** is deterministic, offline and always ready. **The agent** converses, remembers in readable files, suggests and acts through approved tools, locally or with a provider the person chose. | Search: **Prototype** on one Fedora workstation, and it does the searching in the preview. Agent: **Planned**, from code released as Ida Core |
 
 The relationship should feel like parts of one universe:
 
 ```text
-KN001
+KN0001
   └── Sam
 
 SLATE
@@ -96,7 +96,7 @@ unless it is.
   local action model (Ollama + FunctionGemma), and verification, implemented
   as the `0.0.6` foundation.
 - **A bootable preview**, built as an experiment. It installs from an ISO into a
-  virtual machine, then logs in to an Essential desktop and runs all twenty-four
+  virtual machine, then logs in to a KN0001 desktop and runs all twenty-four
   app studies in real windows. Twenty of them work on real data. It is not a release,
   and its code is not published yet. The full system has never been installed on a real
   computer; its desktop runs beside GNOME on one Fedora laptop, in everyday use.
@@ -192,7 +192,7 @@ docs/          the record: vision, architecture, decisions, research
   brand/         the visual language and wordmark
   status.md    what has been built, with status and links
 prototypes/    hosted single-file application, desktop, hardware and UI studies
-skills/        the KN001 app skill for Claude
+skills/        the KN0001 app skill for Claude
 contract/      language-neutral interface schemas and conformance fixtures
 site/          the five-page project site, the Sprite guide and its fact sheet
 worker/        the Cloudflare proxy for Sprite, disconnected for now

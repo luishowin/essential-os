@@ -1,4 +1,4 @@
-# Essential OS
+# KN0001
 
 **The substrate of the platform.**
 
@@ -13,7 +13,7 @@ document.
 
 ## What it is
 
-Essential OS is a coherent, Linux-based operating system **assembled from
+KN0001 is a coherent, Linux-based operating system **assembled from
 excellent existing components** rather than written from scratch.
 
 ```text
@@ -34,7 +34,7 @@ project and produce something worse than what already exists. The realistic and
 more interesting move is to stand on that engineering and concentrate effort on
 the layer the user actually touches.
 
-Essential OS is the **substrate**. Sam is the **intelligence**: one
+KN0001 is the **substrate**. Sam is the **intelligence**: one
 assistant, with a search process that is fast and offline and an agent process that
 remembers and acts.
 
@@ -52,7 +52,7 @@ There is already a real assembly in progress: an **Essential Desktop** working
 tree: a Fedora + KDE Plasma environment with a defined shell, application
 presentation, visual language, energy policy and interaction model, plus
 documented invariants, rollback and audit. It is a strong concrete basis for
-Essential OS, and it is where the desktop layer is actually being tested.
+KN0001, and it is where the desktop layer is actually being tested.
 
 It is not yet a distributable operating system: it is a carefully assembled and
 documented desktop. **Status: Prototype.**
@@ -63,7 +63,7 @@ documented desktop. **Status: Prototype.**
 
 ### Working description
 
-Essential OS is an open-source, Linux-based desktop operating system designed to
+KN0001 is an open-source, Linux-based desktop operating system designed to
 make everyday computing feel coherent and approachable without hiding the
 flexibility of a real computer. Its experience emphasises **exploration,
 creation and play** through a consistent visual language, considered motion,
@@ -77,7 +77,7 @@ polishing the website around it.
 Linux offers capable software and a flexible foundation, but the experience can
 feel fragmented: applications use different design conventions, setup and system
 tasks vary in quality, and a user must assemble many independent parts to get a
-desktop that feels intentionally designed. Essential OS should reduce that
+desktop that feels intentionally designed. KN0001 should reduce that
 fragmentation without trying to control every application or rebuilding mature
 infrastructure unnecessarily.
 
@@ -110,7 +110,7 @@ a Linux OS because they admire the aesthetic.
 
 ### Product boundary
 
-Essential OS is initially a Fedora-based operating system and desktop experience.
+KN0001 is initially a Fedora-based operating system and desktop experience.
 It reuses the Linux kernel, drivers, packaging/build infrastructure and mature
 system services. Essential may replace the shell and first-party applications
 over time, but will not rewrite the kernel, hardware drivers, package manager or
@@ -140,7 +140,7 @@ try the first preview and prove it.
 
 ### Success hypothesis
 
-People choose Essential OS because the desktop feels coherent and dependable,
+People choose KN0001 because the desktop feels coherent and dependable,
 not only because screenshots look attractive. The first preview should prove that
 a small set of daily workflows is easier, clearer or more satisfying than the
 user's current setup.
@@ -162,7 +162,7 @@ user's current setup.
 
 ## The desktop base
 
-Essential OS has its own shell, on the Wayfire compositor. ADR
+KN0001 has its own shell, on the Wayfire compositor. ADR
 [0013](../decisions/0013-independent-shell.md) records the choice and what was not
 compared. The Plasma assembly, and Ida's port from GNOME to Plasma, remain
 experiments.

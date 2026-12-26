@@ -1,23 +1,23 @@
-# Essential OS Release and Support Policy
+# KN0001 Release and Support Policy
 
 **Document status:** Draft for project adoption  
 **Version:** 0.2  
 **Last updated:** 16 December 2026  
-**Applies to:** Essential OS distributions, desktop components, first-party applications, package repositories, installers and supported release branches
+**Applies to:** KN0001 distributions, desktop components, first-party applications, package repositories, installers and supported release branches
 
 > A stable release should be dependable without becoming technologically frozen.
 
 ## 1. Purpose
 
-This policy defines Essential OS release channels, versioning, release qualification, LTS support, security maintenance, platform updates and end-of-life handling.
+This policy defines KN0001 release channels, versioning, release qualification, LTS support, security maintenance, platform updates and end-of-life handling.
 
-Essential OS aims to let users choose how quickly they adopt change. Users who enjoy frequent improvements can use Canary or Beta. Users who prioritise predictability can use Stable. Users who want to remain on a major release can use its LTS maintenance branch for the published support period without being forced to adopt the next major release immediately.
+KN0001 aims to let users choose how quickly they adopt change. Users who enjoy frequent improvements can use Canary or Beta. Users who prioritise predictability can use Stable. Users who want to remain on a major release can use its LTS maintenance branch for the published support period without being forced to adopt the next major release immediately.
 
 The project must not promise a support period that it cannot realistically maintain. Every published LTS commitment must have a named owner, a supported platform strategy and a documented end-of-life date.
 
 ## 2. Release model
 
-Essential OS uses three release channels: Canary, Beta and Stable. LTS is a support designation applied to every declared major Stable release; it is not a fourth channel.
+KN0001 uses three release channels: Canary, Beta and Stable. LTS is a support designation applied to every declared major Stable release; it is not a fourth channel.
 
 | Channel/designation | Purpose | Audience | Change profile |
 |---|---|---|---|
@@ -56,13 +56,13 @@ The project may revise this scheme before the first public Stable release. Once 
 
 ### 3.2 Product version versus platform version
 
-The Essential OS product version is distinct from the underlying Linux platform, Fedora base, kernel, desktop infrastructure and application versions.
+The KN0001 product version is distinct from the underlying Linux platform, Fedora base, kernel, desktop infrastructure and application versions.
 
-For example, Essential OS 1 LTS may receive a supported platform refresh while retaining its product identity, desktop interaction commitments and application compatibility expectations.
+For example, KN0001 1 LTS may receive a supported platform refresh while retaining its product identity, desktop interaction commitments and application compatibility expectations.
 
 Release notes must clearly identify both:
 
-- Essential OS product release and package versions.
+- KN0001 product release and package versions.
 - Underlying platform/base version, kernel track and major system component versions.
 
 Do not imply that an LTS release uses the same kernel or userspace forever.
@@ -196,11 +196,11 @@ Each LTS release page must state:
 
 During the published support period, the project intends to provide:
 
-- Security updates for Essential OS-maintained packages.
+- Security updates for KN0001-maintained packages.
 - Security updates for supported underlying platform components through supported upstream updates, backports or controlled platform refreshes.
 - Kernel updates through a supported kernel track or tested platform migration.
 - Critical and high-severity fixes affecting supported configurations.
-- Maintenance of the Essential OS session, services, package metadata and update mechanisms.
+- Maintenance of the KN0001 session, services, package metadata and update mechanisms.
 - Documentation for supported upgrades and recovery.
 - Public release notes and security advisories.
 
@@ -227,13 +227,13 @@ The platform strategy must separate stable product behaviour from the underlying
 
 ### 8.1 Platform refreshes within an LTS
 
-Where the underlying Fedora release or another platform component approaches end of support, Essential OS must choose one of the following before upstream support ends:
+Where the underlying Fedora release or another platform component approaches end of support, KN0001 must choose one of the following before upstream support ends:
 
-1. Migrate the LTS to a newer supported platform base while preserving the Essential OS compatibility contract; or
+1. Migrate the LTS to a newer supported platform base while preserving the KN0001 compatibility contract; or
 2. Maintain the required components through a documented backport and security-maintenance programme; or
 3. Declare that the component or configuration cannot remain supported and provide a clear migration path.
 
-A platform refresh within an LTS is allowed when it preserves the user's Essential OS experience and passes qualification tests. It must be versioned and documented as a platform maintenance update, not silently presented as a trivial patch.
+A platform refresh within an LTS is allowed when it preserves the user's KN0001 experience and passes qualification tests. It must be versioned and documented as a platform maintenance update, not silently presented as a trivial patch.
 
 ### 8.2 Compatibility contract
 
@@ -424,4 +424,4 @@ The project owner must approve policy revisions. Published support commitments m
 
 ---
 
-**Essential OS commitment:** Users should be able to choose stability without being abandoned on obsolete or vulnerable components. Essential OS will preserve the product experience where practical, maintain the underlying platform responsibly and be honest about the limits of its support capacity.
+**KN0001 commitment:** Users should be able to choose stability without being abandoned on obsolete or vulnerable components. KN0001 will preserve the product experience where practical, maintain the underlying platform responsibly and be honest about the limits of its support capacity.

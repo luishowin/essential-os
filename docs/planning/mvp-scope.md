@@ -4,7 +4,7 @@
 
 ## Product slice to prove
 
-The first Essential OS preview should prove that a custom, coherent desktop
+The first KN0001 preview should prove that a custom, coherent desktop
 experience can be delivered on a maintainable Linux foundation. It is not a
 proof that one person can rebuild every layer of a commercial operating system
 at once.
@@ -13,7 +13,7 @@ at once.
 
 ### Essential
 - Boots and reaches a usable desktop session in a VM.
-- Distinctive Essential visual system: palette, typography, icon direction,
+- Distinctive KN0001 visual system: palette, typography, icon direction,
   spacing, shapes, motion and window/panel behaviour.
 - Application launcher and basic window switching.
 - One consistent system/control surface and a small, functional Settings area.
@@ -37,7 +37,7 @@ at once.
 
 - A new Linux kernel, driver stack, display server, package manager or init
   system.
-- A universal guarantee that every third-party app adopts Essential's full
+- A universal guarantee that every third-party app adopts KN0001's full
   styling.
 - An original replacement for every GNOME/KDE/system utility.
 - A full creative suite (Artcraft / Rawmakase included) unless a minimal

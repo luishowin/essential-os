@@ -4,7 +4,7 @@
 
 Where the interface experiments live. The single-file HTML mockups in this
 directory are part of the record: they are the current visual evidence for how
-Essential OS applications should look, feel and respond. They are **mockups, not
+KN0001 applications should look, feel and respond. They are **mockups, not
 shipped software**.
 
 Each mockup is one self-contained `.html` file: CSS and JavaScript inline, no
@@ -42,7 +42,7 @@ The status of every prototype is tracked in
 | **Software** | The application store and update surface. | [`apps/software/`](apps/software/) |
 | **Sound Recorder** | Single-file recording, live level and a recordings list. | [`apps/sound-recorder/`](apps/sound-recorder/) |
 | **Task Manager** | Processes, resource graphs and per-app detail. | [`apps/task-manager/`](apps/task-manager/) |
-| **TV** | Essential TV: library, live channels and a channel studio. | [`apps/tv/`](apps/tv/) |
+| **TV** | KN0001 TV: library, live channels and a channel studio. | [`apps/tv/`](apps/tv/) |
 | **Weather** | Current conditions, hourly and daily forecast. | [`apps/weather/`](apps/weather/) |
 | **Desktop shell** | Window chrome, taskbar, presets, drag and resize behaviour. | [`desktop/`](desktop/) |
 | **Keyboard** | The SLATE laptop keyboard layout study. | [`hardware/keyboard/`](hardware/keyboard/) |

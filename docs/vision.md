@@ -14,12 +14,12 @@ This project is three layers maturing together, not one feature:
 ```text
         SLATE            the hardware
           ↓
-     Essential OS        the operating system
-       └── Sam           the assistant: search and agent
+        KN0001           the operating system
+         └── Sam         the assistant: search and agent
 ```
 
 The layers reinforce one another but remain independently useful. Sam is interesting because it
-lives *inside* the system rather than inside an app. Essential OS is interesting
+lives *inside* the system rather than inside an app. KN0001 is interesting
 because it has an intelligence layer that can act on it safely. SLATE is
 interesting because it is designed around the idea that a machine can be simple
 at rest and powerful on demand, and around an agent that knows how to exploit
@@ -52,7 +52,7 @@ stops making sense, it changes, and the change is recorded.
 Foundation
   ├── assistant architecture, capability system
   ├── local AI research
-  ├── Essential OS research
+  ├── KN0001 research
   └── repository + record
 
 2027–28
@@ -70,7 +70,7 @@ Computing fabric
 2030
 SLATE
   ├── hardware
-  ├── Essential OS
+  ├── KN0001
   └── Sam
 ```
 

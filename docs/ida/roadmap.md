@@ -22,7 +22,7 @@ axis:
 Core today resolves common requests deterministically and with a small local
 action model. Pro and Max add memory, integrations, planning and delegation.
 Tier 0, Tier 1 and Tier 2 describe *how one request is processed*, not which
-product was purchased. Sam is neither axis: it is a separate Essential OS
+product was purchased. Sam is neither axis: it is a separate KN0001
 service, not an Ida tier.
 
 ## The tiers
@@ -65,7 +65,7 @@ action, and tells me what happened."*
 ```text
 2026   Foundation
        Ida architecture, capability system, local AI research,
-       Essential OS research, this record
+       KN0001 research, this record
 
 2027–28  Agent
        natural language, real-time intent, voice, context,
@@ -75,7 +75,7 @@ action, and tells me what happened."*
        model routing, personal servers, distributed workloads
 
 2030   SLATE
-       hardware + Essential OS + Ida
+       hardware + KN0001 + Ida
 ```
 
 **This is an intended trajectory, not a promise.** The project favours reality
