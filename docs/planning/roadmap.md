@@ -92,7 +92,7 @@ existing foundations cannot meet the product needs.
 
 ### Scope
 - Repeatable image build and boot in a VM.
-- Essential branding, login/greeter path using existing secure infrastructure,
+- KN0001 branding, login/greeter path using existing secure infrastructure,
   desktop session, application launcher, basic panel/system menu, window
   management and settings entry point.
 - One first-party utility with real system data.
@@ -119,7 +119,7 @@ in [the road to 0.1](road-to-0.1.md).
 Deliver one coherent daily-use journey rather than a large menu of mostly
 decorative features. Suggested journey:
 
-1. User starts Essential OS and reaches a usable session.
+1. User starts KN0001 and reaches a usable session.
 2. Opens an application, switches windows and uses the notification/control
    surface.
 3. Changes appearance or a common system setting.
@@ -129,7 +129,7 @@ decorative features. Suggested journey:
 6. Encounters an error and can find a clear recovery or help path.
 
 ### Candidate first-party scope
-- Essential shell and shared component library.
+- KN0001 shell and shared component library.
 - Settings: appearance, display/scaling, keyboard, network entry points, power,
   accessibility and About.
 - A basic system monitor / device overview or storage utility.

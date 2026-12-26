@@ -46,6 +46,6 @@ computing fabric.
 ```text
 SLATE            ← designed around "simple at rest, powerful on demand"
    ↓
-Essential OS     ← assembled, owned, local-first
+KN0001           ← assembled, owned, local-first
    └── Sam       ← the assistant that uses the machine well
 ```

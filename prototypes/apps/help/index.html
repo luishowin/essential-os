@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Help · Essential OS</title>
+<title>Help · KN0001</title>
 <style>
 :root{--bg:#fbfbfc;--fg:#1d1d1f;--mut:#6e6e73;--line:rgba(0,0,0,.09);--glass:rgba(255,255,255,.72);--card:#fff;--hov:rgba(0,0,0,.06);--acc:#fa2d48;--desk:#e8e8ed;--grid:rgba(0,0,0,.05);--sh:0 20px 60px rgba(0,0,0,.22),0 2px 8px rgba(0,0,0,.1);--font:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1c1c1e;--fg:#f2f2f4;--mut:#98989f;--line:rgba(255,255,255,.1);--glass:rgba(44,44,48,.72);--card:#2a2a2d;--hov:rgba(255,255,255,.08);--desk:#0f0f11;--grid:rgba(255,255,255,.05);--sh:0 20px 60px rgba(0,0,0,.6),0 2px 8px rgba(0,0,0,.4);color-scheme:dark}}
@@ -144,11 +144,11 @@ const SITE='https://luishowin.github.io/essential-os/', REPO='https://github.com
 const APPS=['Beam','Calculator','Calendar','Camera','Clock','Color Picker','Docs','Files','Fonts','Glyphs','Health','Help','IDE','Maps','Notes','Photos','Settings','Sheets','Software','Sound Recorder','Task Manager','TV','Weather'];
 const slug=n=>n.toLowerCase().replace(/ /g,'-');
 const T=[
-{id:'start',s:'Getting Started',t:'Welcome to Essential OS',tag:['ok','Prototype'],b:`<p>This is the Help app for Essential OS: a computer meant to be yours to understand, adapt and rebuild. Start here, then step through the topics with the arrows in the bar below, or pick one from the sidebar.</p>
+{id:'start',s:'Getting Started',t:'Welcome to KN0001',tag:['ok','Prototype'],b:`<p>This is the Help app for KN0001: a computer meant to be yours to understand, adapt and rebuild. Start here, then step through the topics with the arrows in the bar below, or pick one from the sidebar.</p>
 <p>Press <kbd>/</kbd> to search. Results filter as you type and <kbd>Enter</kbd> opens the first one.</p>
 <p>Every page carries an honest status label: <b>Implemented</b>, <b>Prototype</b>, <b>Planned</b> or <b>Research</b>. If something is a direction and not shipped, Help says so.</p>
 <div class="card"><b>Tip.</b> The <i>Go</i> and <i>View</i> menus hold everything narrow layouts hide, so nothing is out of reach at any window size.</div>`},
-{id:'what',s:'About Essential',t:'What is Essential OS?',tag:['pr','Direction + early build'],b:`<p>An open-source personal computing environment built to be understood, adapted and rebuilt. It joins five things that are usually fragmented: a Linux foundation, integrated applications, a consistent desktop, modular system components and optional intelligent services.</p>
+{id:'what',s:'About KN0001',t:'What is KN0001?',tag:['pr','Direction + early build'],b:`<p>An open-source personal computing environment built to be understood, adapted and rebuilt. It joins five things that are usually fragmented: a Linux foundation, integrated applications, a consistent desktop, modular system components and optional intelligent services.</p>
 <p>It is <b>not</b> a distribution with a custom theme. Hardware, software, design, security and ownership are meant to reinforce one another.</p>
 <h2>Two names to know</h2><p><b>Sam</b> is the assistant: search today, and an optional agent later. <b>SLATE</b> is the eventual hardware. Neither is the operating system itself.</p>
 <p><a href="${SITE}" target="_blank" rel="noopener">Read the project journal</a></p>`},
@@ -179,7 +179,7 @@ const T=[
 {id:'slate',s:'SLATE Hardware',t:'SLATE hardware',tag:['pl','Concept'],b:`<p>A direction, not a product. Thin, light, modular and repairable, with physical feedback (key feel, acoustics, status LEDs) and software that is quiet at rest and serious when asked.</p>
 <div class="card kb"><b>Mass</b><span>~999 g target</span><b>Display</b><span>≤ 13″ target</span><b>Build</b><span>Repairable, upgradeable</span></div>
 <p>These are design targets, not finished specifications. Target year: 2030.</p>`},
-{id:'faq',s:'Common Questions',t:'FAQ',tag:['ok','Prototype'],b:`<h2>Can I install Essential OS?</h2><p>Not yet. There is no installable release.</p>
+{id:'faq',s:'Common Questions',t:'FAQ',tag:['ok','Prototype'],b:`<h2>Can I install KN0001?</h2><p>Not yet. There is no installable release.</p>
 <h2>Do I need Sam’s agent?</h2><p>No. Basic operation never depends on an AI agent.</p>
 <h2>Are the app mockups real software?</h2><p>No. Data, files and system integration are mocked.</p>
 <h2>Why no screenshots of a desktop?</h2><p>There is no finished desktop to show honestly.</p>
@@ -187,7 +187,7 @@ const T=[
 ];
 const X={
 start:`<h2>How this help is organised</h2>
-<p>Topics run from the broad to the specific. The first few explain what Essential OS is and what exists today. The middle ones cover how the pieces behave: windows, the assistant, trust. The last ones are the honest ones: what is real, what is only a design target, and the questions people ask most.</p>
+<p>Topics run from the broad to the specific. The first few explain what KN0001 is and what exists today. The middle ones cover how the pieces behave: windows, the assistant, trust. The last ones are the honest ones: what is real, what is only a design target, and the questions people ask most.</p>
 <h2>Reading the status labels</h2>
 <p>A label under a page title tells you how much weight to put on it. <b>Implemented</b> means code exists and runs. <b>Prototype</b> means a working study that is not a finished product. <b>Planned</b> means decided but not built. <b>Research</b> means an open question being explored.</p>
 <h2>Moving around</h2>
@@ -197,7 +197,7 @@ start:`<h2>How this help is organised</h2>
 <h2>Making it comfortable</h2>
 <p>Under <i>View</i> you can switch between light and dark appearance, pick a text size, and hide the sidebar. Those choices are remembered in this browser.</p>`,
 what:`<h2>The problem it answers</h2>
-<p>Most personal computers are assembled from parts that were never designed to agree: a kernel from one place, a desktop from another, apps with their own conventions, settings scattered across a dozen panels. Essential OS starts from the opposite end. It asks what a coherent personal computer would look like if it were designed as one thing and stayed open to change.</p>
+<p>Most personal computers are assembled from parts that were never designed to agree: a kernel from one place, a desktop from another, apps with their own conventions, settings scattered across a dozen panels. KN0001 starts from the opposite end. It asks what a coherent personal computer would look like if it were designed as one thing and stayed open to change.</p>
 <h2>Five parts, one intent</h2>
 <p>A Linux foundation gives it a solid base. Integrated applications give it daily usefulness. A consistent desktop makes it learnable. Modular system components keep it adaptable. Optional intelligent services make it faster to use without making it dependent on them.</p>
 <h2>What “yours” means</h2>
@@ -358,7 +358,7 @@ const setTheme=v=>{pref=v;store.set('theme',v);applyPrefs()},setSize=v=>{size=v;
 const fsToggle=()=>fs();
 function defs(){
  const topics=T.map(t=>({label:t.s,checked:t.id===cur,run:()=>go(t.id)}));
- const file=[{label:'Open Essential OS website',run:()=>window.open(SITE,'_blank','noopener')},{label:'Open project record (GitHub)',run:()=>window.open(REPO,'_blank','noopener')},{label:'Sam repository',run:()=>window.open('https://github.com/luishowin/sam','_blank','noopener')},'-',{label:'Search help',kbd:'/',run:()=>q.focus()},'-',{label:'Close Help',run:()=>vis(false)}];
+ const file=[{label:'Open KN0001 website',run:()=>window.open(SITE,'_blank','noopener')},{label:'Open project record (GitHub)',run:()=>window.open(REPO,'_blank','noopener')},{label:'Sam repository',run:()=>window.open('https://github.com/luishowin/sam','_blank','noopener')},'-',{label:'Search help',kbd:'/',run:()=>q.focus()},'-',{label:'Close Help',run:()=>vis(false)}];
  const goM=[{label:'Previous topic',kbd:'Alt ←',disabled:idx()<=0,run:()=>step(-1)},{label:'Next topic',kbd:'Alt →',disabled:idx()>=T.length-1,run:()=>step(1)},'-',{header:1,label:'Topics'},...topics];
  const view=[{label:'Sidebar',checked:sb,run:()=>{sb=!sb;store.set('sidebar',sb);applyPrefs()}},{label:'Text size',sub:[['Small','s'],['Normal','m'],['Large','l']].map(([l,v])=>({label:l,checked:size===v,run:()=>setSize(v)}))},'-',{header:1,label:'Appearance'},...[['Match system','system'],['Light','light'],['Dark','dark']].map(([l,v])=>({label:l,checked:pref===v,run:()=>setTheme(v)})),'-',{label:'Full screen',kbd:'F11',checked:document.body.classList.contains('fs'),run:fsToggle}];
  return{file,go:goM,view,all:[{label:'File',sub:file},{label:'Go',sub:goM},{label:'View',sub:view}]}}

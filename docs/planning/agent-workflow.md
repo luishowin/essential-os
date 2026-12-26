@@ -1,16 +1,16 @@
-# Essential OS Agent Workflow
+# KN0001 Agent Workflow
 
 **Document status:** Draft for project adoption  
 **Version:** 0.1  
 **Last updated:** 31 October 2026  
-**Applies to:** Essential OS repositories, packages, applications, documentation, build pipelines and release operations  
-**Authority:** Subordinate to the Essential OS product specification, accepted architecture decisions and security policy
+**Applies to:** KN0001 repositories, packages, applications, documentation, build pipelines and release operations  
+**Authority:** Subordinate to the KN0001 product specification, accepted architecture decisions and security policy
 
 > Agents increase the project's capacity. They do not become the project's owners.
 
 ## 1. Purpose
 
-This document defines how automated agents and conventional automation help develop, test and maintain Essential OS. It establishes responsibilities, handoffs, permissions, evidence requirements and points where Luis, acting as Head of Product and Quality, must make a decision.
+This document defines how automated agents and conventional automation help develop, test and maintain KN0001. It establishes responsibilities, handoffs, permissions, evidence requirements and points where Luis, acting as Head of Product and Quality, must make a decision.
 
 The intended operating model is a small, AI-assisted software organisation. Agents should reduce the time spent monitoring repositories, investigating reports, writing implementation plans, fixing well-understood defects and exercising the product. Human attention should be reserved for product direction, consequential technical decisions, quality judgement and release approval.
 
@@ -40,7 +40,7 @@ Roles are responsibilities, not necessarily separate always-running models. A si
 Responsibilities:
 
 - Maintain product vision, principles, scope and roadmap.
-- Decide whether a feature request belongs in Essential OS.
+- Decide whether a feature request belongs in KN0001.
 - Approve material changes to architecture, product behaviour, permissions, data handling, supported hardware or compatibility commitments.
 - Set priorities when trade-offs affect user experience, project capacity or long-term maintenance.
 - Resolve disagreements between product value, implementation cost and technical risk.
@@ -318,7 +318,7 @@ A UX report should include:
 - Impact on discoverability, efficiency, comprehension, accessibility or error recovery.
 - A proposed improvement, clearly labelled as a recommendation.
 
-Agents should not infer user preferences from a single test run. UX recommendations need a reasoned connection to Essential OS principles and, where possible, validation with people.
+Agents should not infer user preferences from a single test run. UX recommendations need a reasoned connection to KN0001 principles and, where possible, validation with people.
 
 ## 8. Builder task and pull-request contract
 
@@ -367,7 +367,7 @@ A task is not complete merely because code has been written. It is complete when
 Sentinel should maintain an inventory of important dependencies, including:
 
 - Name, version and upstream project.
-- Purpose within Essential OS.
+- Purpose within KN0001.
 - License and redistribution conditions.
 - Upstream support or end-of-life status.
 - Security advisory source.
@@ -457,4 +457,4 @@ Changes to agent permissions, approval boundaries or release authority require a
 
 ---
 
-**Project rule:** Agents may increase the pace of Essential OS development. They must not reduce the owner's control over what Essential OS becomes or the user's trust in what gets shipped.
+**Project rule:** Agents may increase the pace of KN0001 development. They must not reduce the owner's control over what KN0001 becomes or the user's trust in what gets shipped.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Essential OS · Desktop</title>
+<title>KN0001 · Desktop</title>
 <style>
 :root{
   --bar-h:28px;
@@ -566,23 +566,23 @@ function buildFiles(w,opts){
 /* Terminal */
 function buildTerm(w){
   const b=w.body;b.classList.add('term');
-  b.innerHTML=`<div class="tout"></div><label class="tin"><span>user@essential:~$</span><input spellcheck="false" autocomplete="off" autocapitalize="off"></label>`;
+  b.innerHTML=`<div class="tout"></div><label class="tin"><span>user@kn0001:~$</span><input spellcheck="false" autocomplete="off" autocapitalize="off"></label>`;
   const out=$('.tout',b),inp=$('input',b),hist=[];let hi=0;
   const say=(t,c)=>{const d=document.createElement('div');if(c)d.className=c;d.textContent=t;out.append(d)};
-  say('Essential OS terminal (simulated). Type "help".','tc');
+  say('KN0001 terminal (simulated). Type "help".','tc');
   const C={
     help:()=>say('help  ls  pwd  whoami  date  uname  neofetch  echo  clear  sudo'),
     ls:()=>say('Documents  Downloads  Music  Pictures  Projects  todo.txt'),
     pwd:()=>say('/home/user'),whoami:()=>say('user'),
     date:()=>say(new Date().toString()),
-    uname:()=>say('Linux essential x86_64 (simulated)'),
-    neofetch:()=>say(['user@essential','--------------','OS:      Essential OS (Fedora base)','Shell:   essential-shell','Theme:   Night / Teal','Widgets: 4','Status:  mostly a web page'].join('\n')),
+    uname:()=>say('Linux kn0001 x86_64 (simulated)'),
+    neofetch:()=>say(['user@kn0001','--------------','OS:      KN0001 (Fedora base)','Shell:   kn0001-shell','Theme:   Night / Teal','Widgets: 4','Status:  mostly a web page'].join('\n')),
     echo:a=>say(a.join(' ')),
     clear:()=>{out.innerHTML=''},
     sudo:()=>say('user is not in the sudoers file. This incident will be reported.','te')
   };
   inp.addEventListener('keydown',e=>{
-    if(e.key==='Enter'){const v=inp.value.trim();say('user@essential:~$ '+v,'tc');if(v){hist.push(v);hi=hist.length;
+    if(e.key==='Enter'){const v=inp.value.trim();say('user@kn0001:~$ '+v,'tc');if(v){hist.push(v);hi=hist.length;
       const [c,...a]=v.split(/\s+/);if(/^rm\s+-rf\s+\/?\s*$/.test(v))say('Nice try.','te');else if(C[c])C[c](a);else say(c+': command not found','te')}
       inp.value='';b.scrollTop=b.scrollHeight}
     else if(e.key==='ArrowUp'){if(hi>0){hi--;inp.value=hist[hi];e.preventDefault()}}
@@ -601,7 +601,7 @@ function buildStore(w){
 
 /* Browser */
 function buildBrowser(w){
-  w.body.innerHTML=`<div class="br"><div class="br-bar"><button class="nb" disabled>‹</button><button class="nb" disabled>›</button><input value="essential://start" readonly></div>
+  w.body.innerHTML=`<div class="br"><div class="br-bar"><button class="nb" disabled>‹</button><button class="nb" disabled>›</button><input value="kn0001://start" readonly></div>
   <div class="br-page"><div><h1>Search the web</h1><form><input name="q" placeholder="Search DuckDuckGo" autocomplete="off"></form><small>Real pages can’t render inside this mockup — searches open in a new tab.</small></div></div></div>`;
   $('form',w.body).onsubmit=e=>{e.preventDefault();const q=e.target.q.value.trim();if(q)window.open('https://duckduckgo.com/?q='+encodeURIComponent(q),'_blank','noopener')};
 }
@@ -609,7 +609,7 @@ function buildBrowser(w){
 /* Notes */
 function buildNotes(w){
   const t=document.createElement('textarea');t.className='notes';t.spellcheck=false;
-  t.value=store.get('notes','Essential OS — scratchpad\n\n• Dock: magnification feels right at ~1.5×\n• Menu bar: keep it quiet\n• Widgets: calm, not busy\n');
+  t.value=store.get('notes','KN0001 — scratchpad\n\n• Dock: magnification feels right at ~1.5×\n• Menu bar: keep it quiet\n• Widgets: calm, not busy\n');
   let tm;t.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>store.set('notes',t.value),300)});
   w.body.append(t);setTimeout(()=>t.focus(),50);
 }
@@ -777,7 +777,7 @@ function menuDefs(){
     ],
     help:[
       {label:'Keyboard Shortcuts',fn:()=>toast('Shortcuts','Ctrl+Space — launcher · Esc — dismiss · double-click a title bar — maximise')},
-      {label:'About Essential OS',fn:()=>toast('Essential OS · desktop exploration','A web page pretending very hard to be a desktop environment.')}
+      {label:'About KN0001',fn:()=>toast('KN0001 · desktop exploration','A web page pretending very hard to be a desktop environment.')}
     ]
   };
 }
@@ -912,7 +912,7 @@ function notify(app,title,body){
 function renderNotes(){
   const box=$('#dc-nl');
   box.innerHTML=NOTES.length?NOTES.map(n=>{
-    const a=APPS[n.app],name=a?a.name:'Essential OS',ico=a?iconHTML(n.app):`<div class="ico t-sys">${SPARK}</div>`;
+    const a=APPS[n.app],name=a?a.name:'KN0001',ico=a?iconHTML(n.app):`<div class="ico t-sys">${SPARK}</div>`;
     return `<div class="nc" data-id="${n.id}"><div class="nc-h">${ico}<b>${esc(name)}</b><span class="nc-time">${relTime(n.ts)}</span><span class="sp"></span><button class="nc-btn nc-e" aria-label="Expand">${CHEV}</button><button class="nc-btn nc-x" aria-label="Dismiss">${XICO}</button></div><div class="nc-b">${ico}<div class="nc-t"><b>${esc(n.title)}</b><span>${esc(n.body)}</span></div></div></div>`;
   }).join(''):'<div class="dc-none">No Notifications</div>';
   $('#dc-clear').hidden=!NOTES.length;
@@ -951,7 +951,7 @@ function renderDc(){
 function dcOpen(){$('#toast').classList.remove('show');const t=new Date();DC.y=t.getFullYear();DC.m=t.getMonth();DC.sel=ymd(t);$('#t-clock').classList.remove('unread');renderDc()}
 function dcTick(){if($('#dc').classList.contains('show')){renderClocks();renderWxStrip();renderNotes()}}
 function initDc(){
-  NOTES.push({id:++noteId,app:'system',title:'Welcome to Essential OS',body:'Right-click the desktop to change the wallpaper.',ts:Date.now()-60*60*1000});
+  NOTES.push({id:++noteId,app:'system',title:'Welcome to KN0001',body:'Right-click the desktop to change the wallpaper.',ts:Date.now()-60*60*1000});
   $('#dc-prev').onclick=()=>{DC.m--;if(DC.m<0){DC.m=11;DC.y--}renderDc()};
   $('#dc-next').onclick=()=>{DC.m++;if(DC.m>11){DC.m=0;DC.y++}renderDc()};
   $('#dc-mt').onclick=dcOpen;

@@ -1,4 +1,4 @@
-# ESSENTIAL OS
+# KN0001
 ## Product & Technical Specification
 
 **Version:** 0.3  
@@ -32,13 +32,13 @@ Detailed implementation status belongs to the Sam repository.
 
 ## 1. Product definition
 
-Essential OS is an open-source, Linux-based personal computing environment assembled from proven open-source technologies and developed around a cohesive desktop experience.
+KN0001 is an open-source, Linux-based personal computing environment assembled from proven open-source technologies and developed around a cohesive desktop experience.
 
 It combines a carefully designed desktop environment, an integrated collection of productivity and creative applications, useful system utilities, local-first functionality and an optional intelligent interaction layer.
 
 The objective is to make a computer feel complete from the first boot: capable, approachable, enjoyable and independently maintainable.
 
-Essential OS is not a Linux distribution written from scratch. It is a deliberately assembled computing platform that owns its experience while reusing mature infrastructure wherever practical.
+KN0001 is not a Linux distribution written from scratch. It is a deliberately assembled computing platform that owns its experience while reusing mature infrastructure wherever practical.
 
 **Core philosophy:**
 
@@ -52,7 +52,7 @@ Essential OS is not a Linux distribution written from scratch. It is a deliberat
 
 ## 2. Product objectives
 
-Essential OS should:
+KN0001 should:
 
 1. Provide a distinctive, cohesive desktop experience.
 2. Make everyday computing intuitive without hiding advanced functionality.
@@ -76,7 +76,7 @@ ecosystem ambition; it does not imply every workflow is supported at launch.
 The experience aims for the coherence and approachability of leading consumer
 platforms while preserving inspectability, modification and ownership.
 
-Essential OS should not assume that its users are Linux experts.
+KN0001 should not assume that its users are Linux experts.
 
 The system should offer sensible defaults while allowing advanced users to explore and modify its underlying components.
 
@@ -84,7 +84,7 @@ Initial development should prioritize x86-64 desktop and laptop computers. Broad
 
 ## 4. System architecture
 
-Essential OS consists of five interacting layers.
+KN0001 consists of five interacting layers.
 
 ### 4.1 Foundation
 
@@ -150,7 +150,7 @@ Intelligent capabilities integrate through structured interfaces and explicit pe
 
 The intelligence layer must never receive unrestricted access to the operating system.
 
-Essential OS has one assistant, **Sam**, in two processes:
+KN0001 has one assistant, **Sam**, in two processes:
 
 - **Search** answers questions about the computer and its permitted local information through a versioned registry, local indexes and fixed handlers. It keeps no memory and never uses the network.
 - **The agent** understands requests, resolves context, uses apps through approved methods, remembers in readable files, suggests, and passes work to a local model or a provider the person chose.
@@ -173,11 +173,11 @@ The intended installation experience:
 
 `sudo dnf install essential-os`
 
-This installs the Essential OS desktop session and its required components through a dedicated package repository.
+This installs the KN0001 desktop session and its required components through a dedicated package repository.
 
-The user should be able to select Essential OS at the login screen alongside existing GNOME and KDE sessions.
+The user should be able to select KN0001 at the login screen alongside existing GNOME and KDE sessions.
 
-Installing or removing Essential OS must not unnecessarily overwrite or damage other desktop environments.
+Installing or removing KN0001 must not unnecessarily overwrite or damage other desktop environments.
 
 System services already provided by Fedora should be reused rather than duplicated.
 
@@ -189,7 +189,7 @@ Proposed package groups:
 
 - `essential-os`: top-level installation package
 - `essential-session`: desktop session definition
-- `essential-shell`: desktop shell
+- `kn0001-shell`: desktop shell
 - `essential-system`: integration services and utilities
 - `essential-settings`: system configuration interface
 - `essential-theme`: visual assets and appearance defaults
@@ -223,7 +223,7 @@ The desktop should feel intentional, responsive and consistent.
 
 ### Visual identity
 
-The visual language should follow the existing Essential OS brand direction:
+The visual language should follow the existing KN0001 brand direction:
 
 - Restrained, technical and elegant.
 - Strong typography and deliberate spacing.
@@ -263,7 +263,7 @@ Accessibility requirements include:
 
 ## 7. Application ecosystem
 
-Essential OS should ship with a curated collection of useful software rather than presenting an empty desktop.
+KN0001 should ship with a curated collection of useful software rather than presenting an empty desktop.
 
 The aim is to reduce the amount of installation and configuration needed after first boot.
 
@@ -298,7 +298,7 @@ Default applications should be available immediately after installation.
 
 ### 7.3 System tools and utilities
 
-Essential OS should provide practical tools for understanding and maintaining a computer.
+KN0001 should provide practical tools for understanding and maintaining a computer.
 
 Priority areas:
 
@@ -439,7 +439,7 @@ Its knowledge boundary is the computer it runs on: the operating system, install
 - The agent calls search. Search never calls the agent and never invokes a cloud model or a web search.
 - One policy layer decides on every state-changing action. Models propose; they never approve.
 - A shared file, application or device catalogue has one owner and one versioned interface. Sharing an index does not mean sharing memory.
-- Each process works without the other, and Essential OS works without either.
+- Each process works without the other, and KN0001 works without either.
 
 ## 9. Configuration, reproducibility and recovery
 
@@ -465,7 +465,7 @@ Potential tools include Ansible and chezmoi, subject to evaluation.
 
 A user should be able to:
 
-- Back up their Essential OS configuration.
+- Back up their KN0001 configuration.
 - Reinstall the operating system.
 - Restore their previous desktop preferences.
 - Recreate their installed application collection.
@@ -475,7 +475,7 @@ A clean restore should not depend on blindly copying an old `/etc` directory or 
 
 Sensitive credentials must not be stored in public configuration repositories.
 
-**Target:** Restore a prepared personal configuration profile in approximately one minute after a compatible Essential OS installation, excluding personal data transfer and any missing software downloads.
+**Target:** Restore a prepared personal configuration profile in approximately one minute after a compatible KN0001 installation, excluding personal data transfer and any missing software downloads.
 
 Configuration restoration should be idempotent, documented and reversible.
 
@@ -495,13 +495,13 @@ a proprietary development environment.
 
 ## 10. Distribution and installation
 
-Essential OS should eventually be available as a complete bootable installation image.
+KN0001 should eventually be available as a complete bootable installation image.
 
 ### Distribution approach
 
 Build the distribution using Fedora's established image composition and installation infrastructure.
 
-The ISO should contain the same Essential OS packages and configuration used during development.
+The ISO should contain the same KN0001 packages and configuration used during development.
 
 The initial image should provide an offline installation experience.
 
@@ -539,7 +539,7 @@ The installation-time target must be benchmarked on defined reference hardware, 
 
 ## 11. Security and privacy
 
-Essential OS should preserve the security benefits of its underlying distribution.
+KN0001 should preserve the security benefits of its underlying distribution.
 
 Requirements:
 
@@ -558,7 +558,7 @@ System changes should be understandable and reversible wherever practical.
 
 ## 12. Performance and reliability
 
-Essential OS should be efficient at rest and responsive under normal workloads.
+KN0001 should be efficient at rest and responsive under normal workloads.
 
 Performance targets should be established using repeatable measurements.
 
@@ -582,7 +582,7 @@ Do not publish battery-life or performance claims without comparable measurement
 
 ### Phase 1: Essential Desktop
 
-Build and test Essential OS as a desktop session on Fedora.
+Build and test KN0001 as a desktop session on Fedora.
 
 Deliverables:
 - Installable RPM packages.
@@ -594,14 +594,14 @@ Deliverables:
 - System integration.
 - Shared design system.
 
-Exit condition: Essential OS can be installed, selected at login, used and removed without damaging existing desktop sessions.
+Exit condition: KN0001 can be installed, selected at login, used and removed without damaging existing desktop sessions.
 
 ### Phase 2: Essential Environment
 
 Integrate the core application ecosystem.
 
 Deliverables:
-- Essential Files and system utilities.
+- KN0001 Files and system utilities.
 - Appearance integration.
 - Office applications.
 - Core creative tools.
@@ -625,7 +625,7 @@ Deliverables:
 
 Exit condition: The operating environment has a useful, cohesive application ecosystem.
 
-### Phase 4: Essential OS Distribution
+### Phase 4: KN0001 Distribution
 
 Create the bootable installation image.
 
@@ -638,7 +638,7 @@ Deliverables:
 - Package signing and verification.
 - Installation and recovery documentation.
 
-Exit condition: A clean installation can reliably produce a working Essential OS system within the established installation and image-size targets.
+Exit condition: A clean installation can reliably produce a working KN0001 system within the established installation and image-size targets.
 
 ### Phase 5: Public preview and maintenance
 
@@ -655,7 +655,7 @@ Exit condition: The project can responsibly maintain the system it releases.
 
 ## 14. Non-goals
 
-Essential OS will not initially attempt to:
+KN0001 will not initially attempt to:
 
 - Write a new Linux kernel.
 - Replace the existing Linux driver ecosystem.
@@ -716,10 +716,10 @@ Decisions should be documented in the architecture decision record system and sh
 
 ## Product success statement
 
-Essential OS succeeds when a person can install it, boot into a coherent desktop, explore their computer, create useful work, enjoy their free time and maintain their system without having to assemble the experience themselves.
+KN0001 succeeds when a person can install it, boot into a coherent desktop, explore their computer, create useful work, enjoy their free time and maintain their system without having to assemble the experience themselves.
 
 The computer should feel complete without feeling restrictive.
 
-**ESSENTIAL OS**
+**KN0001**
 
 *Exploration. Creation. Play.*

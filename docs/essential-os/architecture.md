@@ -1,4 +1,4 @@
-# Essential OS: architecture
+# KN0001: architecture
 
 **Status:** Vision + research · **Date:** 2026-10-07
 
@@ -82,7 +82,7 @@ Ida Core, which holds most of its parts, is released.
 
 ## The desktop base
 
-Essential OS has its own shell, written in Quickshell on the Wayfire compositor,
+KN0001 has its own shell, written in Quickshell on the Wayfire compositor,
 as decided in ADR [0013](../decisions/0013-independent-shell.md). Two earlier
 paths stay documented as experiments:
 
@@ -93,7 +93,7 @@ They were not given the same test as the independent shell, and the ADR says so.
 
 ## Relationship to Sam
 
-Essential OS does not depend on Sam to function. The dependency runs the other way:
+KN0001 does not depend on Sam to function. The dependency runs the other way:
 the agent depends on the system exposing **structured capabilities**. The richer and
 more consistent that surface is, the more the agent can do, safely.
 
@@ -112,5 +112,5 @@ affecting search.
 | Intelligence, Sam's search | Fedora prototype; its core does the searching in the bootable preview · **Prototype** (see [`luishowin/sam`](https://github.com/luishowin/sam)) |
 
 The bootable preview has an installer and an image, for a virtual machine only.
-There is no release and no distribution. **Essential OS is a research project with
+There is no release and no distribution. **KN0001 is a research project with
 working prototypes, not a shipping OS.**

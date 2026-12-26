@@ -1,9 +1,9 @@
 ---
 name: "essential-os-app"
-description: "a skill to design and build html app mockups in the essential os style"
+description: "a skill to design and build html app mockups in the KN0001 style"
 ---
 
-# Essential OS app pattern
+# KN0001 app pattern
 
 Use this when Luis asks for a new app "in the same style" as the Editor and Music apps, or for any UI experiment for his custom Linux desktop environment. Output is ONE static `.html` file (CSS and JS inline, no build step for the user, no external deps, works from `file://` and GitHub Pages).
 

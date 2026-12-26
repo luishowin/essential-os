@@ -33,9 +33,9 @@ The memory target replaces nothing: idle memory is still measured and reported.
 | Stage | Something to enjoy | Done when |
 |---|---|---|
 | **0. Real photos** | A desktop with real photography | No generated pictures are left in the preview |
-| **1. Apps on Fedora** | Essential apps in an ordinary Fedora menu, used daily | RPMs install and remove cleanly; every app chosen for 0.1 uses real data |
-| **2. Second desktop** | Essential OS as a choice on Fedora's login screen, on real graphics | A full working day in it, with an external display, and the other desktop untouched |
-| **3. First light** | A real laptop starting Essential OS from USB | Wi-Fi, Bluetooth, sound, camera, brightness and sleep work, and nothing is written to its disk |
+| **1. Apps on Fedora** | KN0001 apps in an ordinary Fedora menu, used daily | RPMs install and remove cleanly; every app chosen for 0.1 uses real data |
+| **2. Second desktop** | KN0001 as a choice on Fedora's login screen, on real graphics | A full working day in it, with an external display, and the other desktop untouched |
+| **3. First light** | A real laptop starting KN0001 from USB | Wi-Fi, Bluetooth, sound, camera, brightness and sleep work, and nothing is written to its disk |
 | **4. Safe to live in** | Breaking an update on purpose, then undoing it | Updates, rollback and disk encryption are tested; a failed start falls back by itself |
 | **5. Moving day** | The first user | Installed on an external disk, then on the reference laptop after a tested backup. 30 days as the only system without data loss or a failed start |
 | **6. Ten computers** | Watching someone else log in | Ten computers pass one checklist, including Intel, AMD, a desktop and two displays |

@@ -2,7 +2,7 @@
 
 **Status:** Living plan · **Date:** 2026-10-31
 
-The working plan for Essential OS: how the project advances, what the first
+The working plan for KN0001: how the project advances, what the first
 release contains, how success is judged, and how work is tracked. These
 documents came from the internal planning kit of 2026-10-27; the technical
 material is merged here so GitHub remains the single canonical record.

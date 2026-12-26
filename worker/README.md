@@ -37,7 +37,7 @@ returns `{ reply, emotion }`.
 curl -s -X POST 'https://essential-os-sprite.howin329.workers.dev' \
   -H 'Content-Type: application/json' \
   -H 'Origin: https://luishowin.github.io' \
-  -d '{"messages":[{"role":"user","content":"What is Essential OS?"}],"page":{"path":"/essential-os/"}}'
+  -d '{"messages":[{"role":"user","content":"What is KN0001?"}],"page":{"path":"/essential-os/"}}'
 ```
 
 Expected: `{"reply":"...","emotion":"..."}`. A disallowed `Origin` returns

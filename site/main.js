@@ -1,4 +1,4 @@
-// KN001 by Howin, public site. No dependencies. Each part checks that it is needed.
+// KN0001 by Howin, public site. No dependencies. Each part checks that it is needed.
 (function () {
   "use strict";
   var root = document.documentElement;

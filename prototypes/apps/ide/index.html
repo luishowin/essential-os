@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Essential IDE</title>
+<title>KN0001 IDE</title>
 <style>
 *{box-sizing:border-box;margin:0}
 :root{--bg:#fff;--fg:#1d1d1f;--mut:#86868b;--line:rgba(0,0,0,.09);--glass:rgba(255,255,255,.74);--hov:rgba(0,0,0,.06);--acc:#196aff;--wall:#e9eaee;--grid:rgba(0,0,0,.06);--pad:16px;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -202,7 +202,7 @@ html[data-skin=gh][data-theme=light]{--bg:#fff;--fg:#1f2328;--mut:#656d76;--line
         <div class="tabs" id="tabs"></div>
         <div class="ew" id="ew" hidden><pre class="gut" id="gut"></pre><div class="cw"><pre id="hl" aria-hidden="true"></pre><textarea id="code" spellcheck="false" aria-label="Editor"></textarea></div></div>
         <div class="wel" id="wel">
-          <h1>Essential IDE</h1><p>Editing, minimal.</p>
+          <h1>KN0001 IDE</h1><p>Editing, minimal.</p>
           <h3>Start</h3>
           <button data-a="new">New File…</button>
           <button data-a="open">Open File…</button>
@@ -257,11 +257,11 @@ const applyTheme=()=>{const d=document.documentElement,gh=String(theme).startsWi
 mq.addEventListener('change',applyTheme);applyTheme();
 
 /* data */
-const names=['clock app essential os','files app essential os','fonts app essential os','glyphs app for essential os','photos app for essential os','settings app for essential os','settings for essential os','taskmanager for essential os'];
+const names=['clock app KN0001','files app KN0001','fonts app KN0001','glyphs app for KN0001','photos app for KN0001','settings app for KN0001','settings for KN0001','taskmanager for KN0001'];
 const FILES={};
 names.forEach(n=>{const t=n.split(' ')[0];
 FILES[n+'/index.html']='<!doctype html>\n<html>\n<head>\n  <title>'+t+'</title>\n  <link rel="stylesheet" href="style.css">\n</head>\n<body>\n  <main class="app"></main>\n  <script src="app.js"><\/script>\n</body>\n</html>\n';
-FILES[n+'/app.js']='// '+t+' for Essential OS\nconst app = document.querySelector(".app");\napp.textContent = "'+t+'";\n';});
+FILES[n+'/app.js']='// '+t+' for KN0001\nconst app = document.querySelector(".app");\napp.textContent = "'+t+'";\n';});
 FILES['arcadia.jpg']=null;
 let tabs=[],active=null,buf=sg('edits',{}),dirty=new Set(),op=new Set(),qs='',xq='';
 const nm=p=>p.split('/').pop();
@@ -348,7 +348,7 @@ addEventListener('mousedown',e=>{if(agOpen&&!menus.length&&!e.target.closest('#a
 paintAg();chipsR();
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=h;return e};
 const rid=()=>(Math.random().toString(16)+'0000000').slice(2,9);
-const G=Object.assign({branch:'main',branches:['main','dev'],ahead:1,behind:0,stash:[],msg:'',changes:[{p:'clock app essential os/app.js',s:'M',st:false},{p:'fonts app essential os/index.html',s:'M',st:false},{p:'files app essential os/app.js',s:'M',st:true}],log:[{h:'a3f9c21',m:'Add taskmanager for essential os',t:'2 days ago'},{h:'7be41d0',m:'Add settings app',t:'4 days ago'},{h:'1c08e5a',m:'Initial commit',t:'last week'}]},sg('git2',{}));
+const G=Object.assign({branch:'main',branches:['main','dev'],ahead:1,behind:0,stash:[],msg:'',changes:[{p:'clock app KN0001/app.js',s:'M',st:false},{p:'fonts app KN0001/index.html',s:'M',st:false},{p:'files app KN0001/app.js',s:'M',st:true}],log:[{h:'a3f9c21',m:'Add taskmanager for KN0001',t:'2 days ago'},{h:'7be41d0',m:'Add settings app',t:'4 days ago'},{h:'1c08e5a',m:'Initial commit',t:'last week'}]},sg('git2',{}));
 G.changes=G.changes.filter(c=>FILES[c.p]!==undefined);
 function badge(){const b=$('#gbd');b.textContent=G.changes.length;b.hidden=!G.changes.length}
 function gsave(){ss('git2',G);badge();if(st.view==='git')sbRender()}
@@ -390,12 +390,12 @@ function gitR(sb){
 }
 const EXT0=[
  {id:'gh-theme',n:'GitHub Theme',p:'GitHub',d:'GitHub Light and Dark themes for the editor and syntax colours.',c:'#24292f',l:'G'},
- {id:'c-lint',n:'C Linter',p:'Essential Labs',d:'Static checks for C and C++: unused variables, unsafe calls, style.',c:'#00599c',l:'C'},
- {id:'py-tools',n:'Python Tools',p:'Essential Labs',d:'Linting, formatting and virtual environment helpers for Python.',c:'#3776ab',l:'Py'},
- {id:'js-lint',n:'JS Linter',p:'Essential Labs',d:'Catch common JavaScript mistakes as you type.',c:'#7b61ff',l:'JS'},
- {id:'fmt',n:'Code Formatter',p:'Essential Labs',d:'Format on save for HTML, CSS, JS and JSON.',c:'#d1478b',l:'Fm'},
- {id:'blame',n:'Git Blame Lens',p:'Essential Labs',d:'Inline author and date for the current line.',c:'#e8590c',l:'Gb'},
- {id:'docker',n:'Docker Tools',p:'Essential Labs',d:'Dockerfile support and container management.',c:'#2496ed',l:'Dk'}];
+ {id:'c-lint',n:'C Linter',p:'KN0001 Labs',d:'Static checks for C and C++: unused variables, unsafe calls, style.',c:'#00599c',l:'C'},
+ {id:'py-tools',n:'Python Tools',p:'KN0001 Labs',d:'Linting, formatting and virtual environment helpers for Python.',c:'#3776ab',l:'Py'},
+ {id:'js-lint',n:'JS Linter',p:'KN0001 Labs',d:'Catch common JavaScript mistakes as you type.',c:'#7b61ff',l:'JS'},
+ {id:'fmt',n:'Code Formatter',p:'KN0001 Labs',d:'Format on save for HTML, CSS, JS and JSON.',c:'#d1478b',l:'Fm'},
+ {id:'blame',n:'Git Blame Lens',p:'KN0001 Labs',d:'Inline author and date for the current line.',c:'#e8590c',l:'Gb'},
+ {id:'docker',n:'Docker Tools',p:'KN0001 Labs',d:'Dockerfile support and container management.',c:'#2496ed',l:'Dk'}];
 const X=sg('ext2',null)||{inst:{},cus:[]};
 const ghOn=()=>X.inst['gh-theme']==='on';
 function xsave(){ss('ext2',X);if(st.view==='ext')sbRender()}

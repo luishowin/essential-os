@@ -55,7 +55,7 @@ Published version: <https://luishowin.github.io/essential-os/progress/>
 | **Software** | Application store and update surface | Prototype | 2026-11-08 | [`apps/software/`](../prototypes/apps/software/) |
 | **Sound Recorder** | Single-file recording, live level and a recordings list | Prototype | 2026-11-13 | [`apps/sound-recorder/`](../prototypes/apps/sound-recorder/) |
 | **Task Manager** | Processes, resource graphs, per-app detail | Prototype | 2026-11-08 | [`apps/task-manager/`](../prototypes/apps/task-manager/) |
-| **TV** | Essential TV: library, live channels and a channel studio | Prototype | 2026-11-13 | [`apps/tv/`](../prototypes/apps/tv/) |
+| **TV** | KN0001 TV: library, live channels and a channel studio | Prototype | 2026-11-13 | [`apps/tv/`](../prototypes/apps/tv/) |
 | **Weather** | Current conditions, hourly and daily forecast | Prototype | 2026-11-13 | [`apps/weather/`](../prototypes/apps/weather/) |
 
 ## Desktop and hardware studies
@@ -100,7 +100,7 @@ measurements.
 
 | Item | What it is | Status | File |
 |---|---|---|---|
-| **Essential OS app skill for Claude** | A Claude plugin that encodes the app pattern: single-file output, shared tokens, container-based responsiveness, menu engine and a test checklist | Tooling | [`skills/essential-os-app/`](../skills/essential-os-app/) |
+| **KN0001 app skill for Claude** | A Claude plugin that encodes the app pattern: single-file output, shared tokens, container-based responsiveness, menu engine and a test checklist | Tooling | [`skills/essential-os-app/`](../skills/essential-os-app/) |
 
 ## What this proves
 
@@ -125,7 +125,7 @@ measurements.
 ## Tooling note
 
 The 2026-11 prototype sprint used **Claude Sonnet 5.5 at medium effort** with
-the included **Essential OS app skill for Claude**. The results were very good
+the included **KN0001 app skill for Claude**. The results were very good
 and consistent: applications shared the same tokens, window behaviour,
 responsive tiers and command surfaces, and each delivery included a test pass.
 That is an observation about prototype production, not a claim that model output

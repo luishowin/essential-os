@@ -21,7 +21,7 @@ simply to make the metrics easy to measure.
 | Measure | Initial target before public preview | How to measure |
 |---|---|---|
 | Clean VM build/install/boot | 10 consecutive successful trials before calling the process repeatable | Run and log clean VM tests |
-| Core-session stability | 2-hour smoke test with no Essential-induced session crash | Repeat test; preserve logs |
+| Core-session stability | 2-hour smoke test with no KN0001-induced session crash | Repeat test; preserve logs |
 | Data-loss defects | Zero known open critical/high-severity defects that can destroy user data | Issue severity triage |
 | Update/recovery | Every supported update-failure and rollback path tested on VM before claiming support | Record expected and actual results |
 | Startup and responsiveness | Define a target on one named reference device, then measure median across 5 cold boots | Controlled benchmark, same conditions |

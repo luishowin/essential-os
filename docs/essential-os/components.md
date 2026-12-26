@@ -1,4 +1,4 @@
-# Essential OS: components
+# KN0001: components
 
 **Status:** Research · **Date:** 2026-10-07
 
@@ -42,7 +42,7 @@ See [ADR 0015](../decisions/0015-sam-is-the-one-assistant.md).
 | Desktop | Visual language | **build** | colour, type, motion, icons | Prototype |
 | Desktop | Keyboard model | **build (config)** | global shortcuts, interaction model | Prototype |
 | Experience | App family | choose + configure | Files, Photos, Music, Notes, Terminal, Settings… | Prototype |
-| Experience | Design system | **build** | the ESSENTIAL OS language | Design |
+| Experience | Design system | **build** | the KN0001 language | Design |
 | Intelligence | Assistant runtime | **build** | Sam's agent: context, memory, executor, routing | Planned, from the released Ida Core |
 | Intelligence | OS search & retrieval | **build** | Sam's search: registry, indexes, deterministic handlers, cache | Prototype |
 | Intelligence | Capability layer | **build** | the capability registry and trust path | Implemented |
