@@ -12,7 +12,7 @@
   --hover:rgba(68,71,70,.08); --hover2:rgba(68,71,70,.12); --on:#d3e3fd; --sep:#c4c7c5;
   --accent:#0b57d0; --share:#c2e7ff; --share-t:#001d35; --upg:#d3e3fd; --upg-t:#0842a0;
   --icon:#444746; --margin:#e1e5ea; --send:#c4c7c5;
-  --r-pill:999px; --r-sm:4px;
+  --r-pill:999px; --r-sm:4px; --r-menu:8px;
   --ui:"Google Sans","Product Sans",Roboto,"Segoe UI",system-ui,sans-serif;
 }
 :root[data-theme=dark]{
@@ -30,7 +30,7 @@ svg.i{width:20px;height:20px;fill:var(--icon);display:block;flex:none}
 
 /* ---------- Top bar ---------- */
 .top{display:flex;align-items:flex-start;height:66px;padding:8px 16px 0 20px;flex:none}
-.logo{margin:2px 16px 0 0}
+.logo{flex:none;margin:1px 12px 0 -4px}
 .tw{flex:1;min-width:0}
 .tr{display:flex;align-items:center;height:28px;font-size:18px}
 #title{padding:0 6px;margin-left:-6px;border-radius:var(--r-sm);outline:0;min-width:40px;white-space:nowrap;cursor:text;user-select:text}
@@ -108,7 +108,7 @@ svg.i{width:20px;height:20px;fill:var(--icon);display:block;flex:none}
 .send.ready{background:var(--accent);color:var(--page)}
 
 /* ---------- Popup menu + toast ---------- */
-.pop{position:fixed;z-index:50;display:none;min-width:200px;max-height:80vh;overflow:auto;padding:8px 0;border-radius:var(--r-sm);background:var(--surface);box-shadow:0 2px 6px rgba(0,0,0,.2),0 8px 24px rgba(0,0,0,.15)}
+.pop{position:fixed;z-index:50;display:none;min-width:200px;max-height:80vh;overflow:auto;padding:8px 0;border-radius:var(--r-menu);background:var(--surface);box-shadow:0 2px 6px rgba(0,0,0,.2),0 8px 24px rgba(0,0,0,.15)}
 .pop.wide{min-width:322px}
 .pop button{display:flex;align-items:center;gap:8px;width:100%;height:32px;padding:0 16px;text-align:left;white-space:nowrap}
 .pop button:hover:not(:disabled),.pop button.hl{background:var(--hover)}
@@ -209,7 +209,7 @@ svg.i{width:20px;height:20px;fill:var(--icon);display:block;flex:none}
 
 <!-- Title + menu bar -->
 <header class="top">
-  <svg class="logo" width="24" height="32" viewBox="0 0 24 32"><path d="M3 0h12l9 9v20a3 3 0 01-3 3H3a3 3 0 01-3-3V3a3 3 0 013-3z" fill="#4285f4"/><path d="M15 0l9 9h-6a3 3 0 01-3-3z" fill="#a1c2fa"/><path d="M6 17h12v2H6zm0 4h12v2H6zm0 4h8v2H6z" fill="#fff"/></svg>
+  <svg class="logo" width="34" height="34" viewBox="0 0 256 256" fill="none" aria-hidden="true"><defs><clipPath id="logo-tile"><rect width="256" height="256" rx="56"/></clipPath><linearGradient id="logo-a" x1="0" y1="251" x2="230" y2="39" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2468E0"/><stop offset="1" stop-color="#5A9BF5"/></linearGradient><linearGradient id="logo-b" x1="170" y1="74" x2="206" y2="37" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#86BBFF"/><stop offset="1" stop-color="#2E68C8"/></linearGradient><linearGradient id="logo-c" x1="256" y1="12" x2="211" y2="53" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3F78CF"/><stop offset="1" stop-color="#1A469C"/></linearGradient></defs><g clip-path="url(#logo-tile)"><rect width="256" height="256" fill="url(#logo-a)"/><path d="M166 0H256V90Z" fill="url(#logo-c)"/><path d="M166 0L256 90H196C179.400 90 166 76.600 166 60Z" fill="url(#logo-b)"/><path d="M174 164C183 164 190 168 190 176C190 168 197 164 206 164M190 176V204M174 216C183 216 190 212 190 204C190 212 197 216 206 216" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="1.5" y="1.5" width="253" height="253" rx="54.5" stroke="#fff" stroke-opacity=".12" stroke-width="3"/></svg>
   <div class="tw">
     <div class="tr"><span id="title" contenteditable="plaintext-only" spellcheck="false">Untitled document</span>
       <button class="star" id="star" title="Star"><svg class="i"><use href="#i-star"/></svg></button></div>
