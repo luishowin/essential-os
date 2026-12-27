@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1=".33" y1="0" x2=".67" y2="1"><stop offset="0" stop-color="#ff9a76"/><stop offset="1" stop-color="#d8467f"/></linearGradient></defs><rect x=".5" y=".5" width="63" height="63" rx="14.5" fill="url(#g)"/><rect x=".9" y=".9" width="62.2" height="62.2" rx="14.1" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width=".8"/><g transform="translate(12.8 12.8) scale(1.6)"><circle cx="16.4" cy="8" r="2.1" fill="#fff"/><path d="M3.5 18.5l5.6-8 4.2 5.6 2-2.4 5.2 4.8z" fill="#fff"/></g></svg>
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs><clipPath id="tile"><rect width="256" height="256" rx="56"/></clipPath><linearGradient id="a" x1="66" y1="131" x2="235" y2="259" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#80B759"/><stop offset="1" stop-color="#4A873A"/></linearGradient></defs>
+<g clip-path="url(#tile)">
+<rect width="256" height="256" fill="#fff"/>
+<path transform="translate(-20 -8)" d="M185.078 86.7691C192.888 78.9587 205.552 78.9589 213.362 86.7691L319.379 192.786C327.189 200.596 327.189 213.26 319.379 221.07L213.362 327.086C205.552 334.896 192.888 334.896 185.078 327.086L169.783 311.791L79.0623 402.512C71.2518 410.322 58.5885 410.322 50.7781 402.512L-55.2375 296.496C-63.048 288.685 -63.048 276.022 -55.2375 268.211L50.7781 162.196C58.5886 154.385 71.2518 154.385 79.0623 162.196L94.3562 177.49L185.078 86.7691Z" fill="url(#a)"/>
+</g>
+<rect x="1.5" y="1.5" width="253" height="253" rx="54.5" stroke="#000" stroke-opacity=".12" stroke-width="3"/>
+</svg>

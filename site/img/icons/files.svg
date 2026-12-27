@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1=".33" y1="0" x2=".67" y2="1"><stop offset="0" stop-color="#6cc4ff"/><stop offset="1" stop-color="#1f78ff"/></linearGradient></defs><rect x=".5" y=".5" width="63" height="63" rx="14.5" fill="url(#g)"/><rect x=".9" y=".9" width="62.2" height="62.2" rx="14.1" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width=".8"/><g transform="translate(12.8 12.8) scale(1.6)"><path d="M3 7.5a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="#fff"/></g></svg>
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs><clipPath id="tile"><rect width="256" height="256" rx="56"/></clipPath></defs>
+<g clip-path="url(#tile)">
+<rect width="256" height="256" fill="#fff"/>
+<path d="M42 74C42 62.4 51.4 53 63 53H98C101.300 53 104.600 53.800 107.500 55.400L130.500 68.100C133.400 69.700 136.700 70.500 140 70.500H193C204.600 70.500 214 79.900 214 91.500V182C214 193.600 204.600 203 193 203H63C51.400 203 42 193.600 42 182Z" fill="#1C78F1"/>
+</g>
+<rect x="1.5" y="1.5" width="253" height="253" rx="54.5" stroke="#000" stroke-opacity=".12" stroke-width="3"/>
+</svg>

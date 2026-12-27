@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1=".33" y1="0" x2=".67" y2="1"><stop offset="0" stop-color="#ff8fa8"/><stop offset="1" stop-color="#fa2d58"/></linearGradient></defs><rect x=".5" y=".5" width="63" height="63" rx="14.5" fill="url(#g)"/><rect x=".9" y=".9" width="62.2" height="62.2" rx="14.1" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width=".8"/><g transform="translate(12.8 12.8) scale(1.6)"><path d="M12 20s-7.5-4.6-7.5-10.4A4.3 4.3 0 0 1 12 6.9a4.3 4.3 0 0 1 7.5 2.7C19.5 15.4 12 20 12 20z" fill="#fff"/></g></svg>
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs><clipPath id="tile"><rect width="256" height="256" rx="56"/></clipPath><linearGradient id="a" x1="34" y1="26" x2="236" y2="270" gradientUnits="userSpaceOnUse"><stop stop-color="#DF1E56"/><stop offset="1" stop-color="#89071D"/></linearGradient></defs>
+<g clip-path="url(#tile)">
+<rect width="256" height="256" fill="url(#a)"/><path d="M152.0 172.0L174.0 194.0L196.0 172.0" stroke="#fff" stroke-width="48.0" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="1.5" y="1.5" width="253" height="253" rx="54.5" stroke="#fff" stroke-opacity=".12" stroke-width="3"/>
+</svg>
